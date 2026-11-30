@@ -1,0 +1,2331 @@
+ {%- render 'section-spacing-collapsing' -%}
+{% if template.suffix == "new-pdp-1"  %}
+ <style>
+     .loop-widget-purchase-options-container > div:first-child::after{
+          content: unset!important; 
+      }
+      .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons form button {
+      width: 100%;
+      padding: 0;
+      /* border-radius: 4px; */
+    }
+      </style>
+{% endif %}
+
+{% if template.suffix contains 'new-pdp' %}
+<style>
+   .image_move_right, .image_move_left {
+      display: none;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons #quantity {
+      display: none;
+    }
+</style>
+  {%endif %}
+{% if template.suffix contains 'new-pdp' or template.suffix == blank %}
+   <style>
+  .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values.variant-size-2 > * {
+      flex: 0 0 50% !important;
+      max-width: calc(50% - 8px) !important;
+    }
+    {% if product.handle == 'ashwagandha-coffee-40-servings' %}
+     .shopify-section--main-product .loop-widget-container .loop-widget-spg-label-discount-wrapper .loop-hide, .shopify-section--main-product .loop-widget-purchase-options-container .loop-widget-spg-container .loop-widget-sp-selector-wrapper{
+        display: none;
+      }
+      .shopify-section--main-product .loop-widget-spg-container, .shopify-section--main-product .loop-widget-spg-container .loop-widget-sp-selector-description-wrapper{
+        display: block;
+      }
+      .shopify-section--main-product .loop-widget-purchase-options-container > div:nth-child(1)::after{
+        display: none;
+      }
+    {% endif %}
+
+    section.section.reels-section .reels-section-container .carousel-container .carousel-item .thumbnail img {
+      border-radius: 0 !important;
+    }
+    
+    .shopify-section--main-product .section .product .product-gallery__ar-wrapper {
+      padding: 0;
+    }
+    .product-gallery__media-list {
+      gap: 12px;
+    }
+    .product-gallery__media-list .product-gallery__media, .product-gallery__media-list .product-gallery__media img, .product-gallery__thumbnail img {
+      /* border-radius: 4px; */
+    }
+    .shopify-section--main-product .section {
+       padding: 12px;
+    }
+    .shopify-section--main-product .section .product {
+      gap: 24px;
+    }
+    .shopify-section--main-product .section .product .product-gallery {
+      gap: 8px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__rating {
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      gap: 8px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__rating .text-divs{
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__rating span.text-sm, .shopify-section--main-product .section .product safe-sticky .product-info__rating .text-divs .new-text-sm{
+      font-size: 12px;
+      line-height: 16px; 
+      color: #AB8744;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__rating:empty {
+      margin: 0;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__rating span.text-sm {
+      margin-left: 6px;
+      /* font-size: 14px;
+      line-height: 16px; */
+    }
+     .shopify-section--main-product .section .product safe-sticky .product-info__rating .rating {
+      gap: 2px !important;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__title {
+      margin: 0 0 var(--spacing-4-5); 
+      line-height: 32px;
+      font-size: 28px;
+      /* color: #004A2B; */
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__text {
+      margin: 0 0 16px;
+      /* color: #004A2B; */
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .icon_wrapper_new_pdp.golden-img-block {
+      display: inline-block;
+      /* width: calc(50% - 16px); */width: calc(100% - 16px);
+      margin: 0 0 4px;
+    }
+    /* .icon_wrapper_new_pdp:nth-child(odd) {
+      margin-right: 0;
+    }
+    .icon_wrapper_new_pdp:nth-child(even) {
+      margin-right: 8px;
+    } */
+    .icon_wrapper_new_pdp.golden-img-block .small-image-icon {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon_wrapper_new_pdp.golden-img-block .small-image-icon img {
+      width: 27px;
+      height: 27px;
+    }
+
+    .default-product-gold.icon_wrapper_new_pdp.golden-img-block .small-image-icon img {
+      width: 30px;
+      height: 30px;
+    }
+    .icon_wrapper_new_pdp.golden-img-block .small-image-icon > p {
+      /* color: #004A2B; */
+      /* font-weight: 600; */
+      /* font-size: 12px; */ font-size: 14px;
+      line-height: 1;
+    }
+    #backed-by {
+      margin: 0;
+      border-bottom: 1px solid #FBF5EA;
+      padding-block: 11px 3px;
+      /* color: #004A2B; */
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 16px;
+    }
+    #launch-price {
+      /* color: #004A2B; */
+      font-size: 12px;
+      line-height: 1;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price {
+      /* margin: 16px 0 24px 0; */
+      margin: 0;
+      padding: 0 0 16px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price .price-list {
+      padding: 0 !important;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price price-list {
+      gap: 16px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price span.money {
+      /* color: #05461F; */
+      font-size: 16px;
+      line-height: 1;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price compare-at-price + .cost-per-cup {
+      padding: 5.5px 16px;
+      line-height: 1;
+      font-size: 14px;
+      /* border-radius: 80px; */
+      /* background: #004A2B; */
+      /* color: #FFF; */
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price .cost-per-cup.per-cup {
+      background: #FEFAF2;
+      color: #AB8744;
+      border-radius: 0;
+    }
+    #money-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* color: #004A2B; */
+      font-size: 14px;
+      line-height: 1;
+      gap: 8px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .text_icon_wrapper_new_pdp {
+      margin: 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .shopify-section--main-product .section .product safe-sticky .text_icon_wrapper_new_pdp .small-image-icon {
+      display: flex;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: #FEFAF2;
+      align-items: center;
+    }
+    .shopify-section--main-product .section .product safe-sticky .text_icon_wrapper_new_pdp .small-image-icon > p {
+      /* color: #004A2B; */
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .shopify-section--main-product .section .product safe-sticky hr {
+      display: none;
+    }
+    .shopify-section.shopify-section--scrolling-text span.scrolling-text__text.heading {
+      /* font-family: 'PROXIMA NOVA RG' !important; */
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 27px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+    .shopify-section.shopify-section--scrolling-text div.section {
+      padding: 8px 0;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons label {
+      display: none;
+    }
+     
+    .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons buy-buttons {
+      margin: 0;
+      padding-block: 0 20px;
+      width: 100%;
+    }
+     
+    .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons form button div {
+      font-size: 16px;
+      line-height: normal;
+      letter-spacing: 1.8px;
+      color: #fff;
+      padding: 16px 10px;
+    }
+    /* new-css */
+    .text-container-new{
+      position: relative;
+    }
+    .new-see{
+      display: block;
+    }
+    /* Reel-section */
+    .section.section.clinical_study .clinical-container .headings h2, .section.section.clinical_study .clinical-container .scroll-container .scroll-box .description, .brew-main-container .inner-container-brew .brew-content .h2{
+      color: #AB8744;
+    }
+    .section.section.clinical_study .clinical-container .get-button, .get-button-mobile, .brew-main-container .inner-container-brew .green-btn{
+      background: #AB8744;
+    }
+    .section.section.clinical_study .clinical-container .scroll-container .scroll-box .description{
+      font-size: 14px;
+      line-height: 24px;
+    }
+    .section.section.clinical_study .clinical-container .scroll-container .scroll-box .product-name{
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .section.section.clinical_study .clinical-container .headings h3{
+      font-weight: 600;
+    }
+    .section.section.clinical_study .clinical-container .headings{
+      align-items: center;
+      text-align: center;
+    }
+    #shopify-section-template--15687419592747__reel_section_WPUAiR.reels-section{
+      display:none;
+    }
+    .brew-main-container .inner-container-brew .brew-content .h5{
+      line-height:18px;
+    }
+    .brew-main-container .inner-container-brew .green-btn-txt, .shipping-inner-class1, .shipping-inner-class2, .shipping-inner-class3 p{
+      font-weight:400;
+    }
+    .brew-main-container .inner-container-brew .addon{
+      line-height: 20px !important;
+      font-weight: 400 !important;
+    }
+    .brew-main-container .inner-container-brew .green-btn-txt{
+      font-size: 16px;
+      line-height: normal;
+      font-weight: 400;
+    }
+    /* section-count */
+    .counts-section .text_content h5 {
+      color: #161616;
+    }
+    .counts-section .text_content h1, .inner-text-content h5{
+      color: #AB8744;
+    }
+    .inner-text-content p, .inner-text-content .inner-text-middle-content{
+      font-size:14px;
+      line-height:20px;
+    }
+    .inner-text-content p, .inner-text-content .inner-text-middle-content,  .inner-text-content .learn-more{
+      color:#161616;
+    }
+    .inner-text-content .learn-more{
+      line-height: 16px !important;
+    }
+    .counts-section .text_content h5{
+      font-weight: 600 !important;
+    }
+    .counts-section .inner-text-content h5{
+      font-size: 14px;
+      font-weight: 700;
+    }
+    {% comment %} .cart-drawer__line-items{
+      margin-bottom: 32%;
+    } {% endcomment %}
+    .price-list{
+      align-items: end !important;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price .cost-per-cup{
+      padding: 6px 16px;
+    }
+    .product-info__liquid {
+      margin: 0 !important;
+    }
+
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker {
+      margin: var(--spacing-4-5) 0;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-info {
+      margin: 0 0 20px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-info legend {
+      color: #161616;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values {
+      max-width: 100% !important;
+      overflow: hidden !important;
+      box-sizing: border-box;
+      gap: 12px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values > * {
+      flex: 0 0 33.333% !important;
+      max-width: calc(33.333% - 8px) !important;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      border: 1px solid rgba(127, 125, 121, 0.40);
+      padding: 0;
+      gap: 12px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch .vbadge {
+      background: #FBF5EA;
+      width: 100%;
+      text-align: center;
+      padding: 8px;
+      font-size: 14px;
+      line-height: 1 !important;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values > * label.block-swatch span.vllabel {
+        margin: 0px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch .vllabel {
+      font-size: 18px;
+      line-height: 1 !important;
+      margin: 4px 0 0;
+      padding: 0 16px;
+      white-space: break-spaces;
+      text-align: center;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch .vserving {
+      color: #7F7D79;
+      font-size: 12px;
+      line-height: 1 !important;
+      margin: 0 0 16px;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch:before {
+      box-shadow: 0 0 0 1px #161616;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values :checked+.block-swatch, .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch.is-selected {
+      background: #FEFAF2;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values :checked+.block-swatch .vbadge, .shopify-section--main-product .section .product safe-sticky .product-info__variant-picker .variant-picker__option-values .block-swatch.is-selected .vbadge {
+      background: #ab8722;
+      color: #fff;
+    }
+    .shopify-section--main-product .section .product safe-sticky .product-info__price {
+      border-bottom: 1px solid #fbf5ea;
+    }
+
+    /* Base floating style — always fixed and not affecting layout */
+    .product-info__buy-buttons.floating {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      margin: 0;
+      padding: 0 16px;
+      background: #fff;
+      z-index: 3; /* ensure it's above other elements */
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none; /* disable clicks when hidden */
+    }
+    
+    /* Visible state: slide up + fade in */
+    .product-info__buy-buttons.floating.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+   /*css for badges on variant picker starts*/
+    variant-picker .input-label-wrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    }
+    variant-picker .input-label-wrapper.is-selected label.block-swatch:before{ 
+    opacity: 1;
+    transform: scale(1);
+    }
+    variant-picker .input-label-wrapper.is-selected label.block-swatch .vbadge{
+    background: #ab8722 !important;
+    color: #fff;
+    }
+  variant-picker .input-label-wrapper span.variant-badge {
+      width: fit-content;
+      background: #F83A3A;
+      font-size: 12px;
+      line-height: 100% !important;
+      font-weight: 500;
+      color: white;
+      text-align: center;
+      align-self: end;
+      border-top-left-radius: 20px;
+      display: block;
+      padding: 5px 6px 2px 14px;
+  }
+   
+  /*css for badges on variant picker ends*/
+
+   @media screen and (min-width: 700px){
+     {% comment %} .cart-drawer__line-items{
+    margin-bottom: 27%;
+  } {% endcomment %}
+      .shopify-section--main-product .section {
+        padding: 24px 80px 40px;
+      }
+      .shopify-section--main-product .section .product {
+        gap: 60px;
+      }
+      .product-gallery__media-list {
+        gap: 8px;
+      }
+     .shopify-section--main-product .section .product safe-sticky .product-info__rating span.text-sm, .shopify-section--main-product .section .product safe-sticky .product-info__rating .text-divs .new-text-sm{
+       font-size: 14px;
+     }
+      /* .shopify-section--main-product .section .product safe-sticky .product-info__rating span.text-sm {
+        font-size: 18px;
+        line-height: 20px;
+      } */
+      .shopify-section--main-product .section .product safe-sticky .product-info__title {
+        margin: 0 0 var(--spacing-4-5); 
+        line-height: 50px;
+        font-size: 45px;
+        letter-spacing: -1.035px;
+      }
+      .shopify-section--main-product .section .product safe-sticky .product-info__price {
+        margin: 16px 0 0;
+      }
+     .shopify-section--main-product .section .product safe-sticky .product-info__price span.money{
+       font-size: 24px;
+     }
+      .shopify-section--main-product .section .product safe-sticky .product-info__text {
+        margin: 0 0 24px;
+        font-size: 18px;
+        line-height: 23px;
+      }
+      .default-product-gold.icon_wrapper_new_pdp.golden-img-block{
+        width: calc(50% - 3px);
+        margin-top:12px;
+        margin-bottom:0px;
+      }
+      .icon_wrapper_new_pdp.golden-img-block{
+        width: calc(35% - 16px);
+      }
+      .icon_wrapper_new_pdp.golden-img-block .small-image-icon > p {
+        /* font-size: 14px; */ font-size: 18px;
+      }
+     #launch-price{
+       font-size: 14px;
+     }
+      #backed-by {
+        /* margin: 24px 0 32px;
+        padding: 0 0 32px; */
+        font-size: 18px;
+        line-height: 20px;
+      }
+      #money-back {
+      }
+     .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons form button div{
+       font-size: 20px;
+       line-height: 1;
+     }
+      .shopify-section--main-product .section .product safe-sticky .product-info__buy-buttons buy-buttons {
+        /* padding: 32px 0 0;
+        margin: 10px 0 0; */
+        /* border-top: 1px solid #FBF5EA; */
+      }
+     .section.section.clinical_study .clinical-container .headings{
+         align-items: flex-start;
+        text-align: left;
+       }
+     .section.section.clinical_study .clinical-container .scroll-container .scroll-box .product-name{
+       font-size: 18px;
+       line-height: 23px;
+   }
+     /* Reel-section */
+    #shopify-section-template--15687419592747__reel_section_WPUAiR.reels-section{
+     display:block;
+   }
+    .reels-section-container .reels-section-text h1, section.section.reels-section .reels-section-container .carousel-container .carousel-item .steps h3{
+      color:#AB8744
+    }
+
+    .brew-main-container .inner-container-brew .brew-content .h5{
+     line-height:27px;
+   }
+     .brew-main-container .inner-container-brew .addon{
+     line-height: 22px !important;
+       font-weight: 600 !important;
+     }
+     .brew-main-container .inner-container-brew .green-btn-txt{
+       font-size: 20px;
+       line-height: 27px;
+     }
+    .inner-text-content p, .inner-text-content .inner-text-middle-content{
+      font-size:18px;
+      line-height:23px;
+     }
+     .counts-section .inner-text-content h5{
+    font-size: 24px;
+  }
+   .rich-text__buttons .bottom-btn{
+       font-size: 20px !important;
+     }
+    .reels-section-container .reels-section-text{
+      gap: 32px !important;
+    }
+   }
+
+   @media screen and (max-width: 699px){
+    variant-picker .input-label-wrapper span.variant-badge {
+      padding: 7px 5px 7px 9px;
+      border-top-left-radius: 12px;
+
+    }
+     .shopify-section--main-product .section .product safe-sticky .text_icon_wrapper_new_pdp {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: unset;
+     }
+     .shopify-section--main-product .section .product safe-sticky .text_icon_wrapper_new_pdp .small-image-icon {
+        max-width: 31%;
+        flex: 0 0 31%;
+     }
+     .section.section.clinical_study .clinical-container .get-button-mobile{
+     font-size: 16px !important;
+   }
+     .left-container .container-top-sub_heading, .video-review-box .text-video-box .top-text{
+       font-size: 14px !important;
+       line-height: 18px !important;
+       text-align: center;
+     }
+     .reels-section-container .left-container{
+       align-items: center;
+     }
+     .accordion__content .metafield-multi_line_text_field{
+    font-size: 14px !important;
+       line-height: 20px !important;
+  }
+     .brew-main-container .inner-container-brew .shipping-info-container{
+       grid-template-columns: auto;
+        grid-template-rows: auto auto;
+     }
+     .shipping-info-container .shipping-inner-class1{
+       grid-column: 1 / 3;
+       justify-content: center;
+     }
+     .shopify-section--main-product .section .product safe-sticky .product-info__price compare-at-price{
+       font-size: 16px;
+     }
+     .loading-0{
+      -webkit-animation:bounce 1s infinite;
+      -webkit-animation-delay:.1s;
+      background:#fff;
+  
+      }
+      .loading-1{
+          -webkit-animation:bounce 1s infinite;
+          -webkit-animation-delay:.3s;
+          background:#fff;
+      }
+      .loading-2{
+          -webkit-animation:bounce 1s infinite ease;
+          -webkit-animation-delay:.5s;
+          background:#fff;
+      }
+      @-webkit-keyframes bounce {
+        0%, 100% {
+          opacity:1;
+        }
+        60% {
+          opacity:.0;
+        
+        }
+      }
+      .sticky-try-now-btn .button__loader{
+        top: 17px !important;
+      }
+      .icon_wrapper_new_pdp.golden-img-block{
+        opacity: 0;
+      }
+      {% comment %} #bik-chat-iframe{
+        opacity: 0 !important;
+      } {% endcomment %}
+   }
+   @media screen and (max-width: 401px){
+        variant-picker .input-label-wrapper span.variant-badge {
+            font-size: 10px;
+        }
+      }
+      @media screen and (max-width: 371px){
+        variant-picker .input-label-wrapper span.variant-badge {
+            font-size: 9px;
+        }
+      }
+
+      
+ </style>
+
+
+  <script>
+    function handleIconsVisibility() {
+  if ($(window).width() <= 699) {
+    document.querySelectorAll(".icon_wrapper_new_pdp.golden-img-block")
+      .forEach(function (el) {
+        el.style.opacity = '1';
+      });
+  }
+}
+
+// Run on page load
+$(window).on('load', handleIconsVisibility);
+
+// Run on resize
+$(window).on('resize', handleIconsVisibility);
+
+ {% if section.settings.show_sticky_add_to_cart_mobile == true %}
+    jQuery(document).ready(function($) {
+      function checkVisibility() {
+    if ($(window).width() <= 699) {
+      const $buyButtons = $('.product-info__buy-buttons form .buy-buttons .button.button--xl');
+      const $stickyBtn = $('.sticky-try-now-btn');
+
+      const $header = $('header'); 
+      const $announcement = $('.shopify-section--announcement-bar'); 
+
+      if ($buyButtons.length) {
+        const headerHeight = $header.outerHeight() || 0;
+        const announcementHeight = $announcement.outerHeight() || 0;
+        const totalOffset = headerHeight + announcementHeight;
+
+        const windowTop = $(window).scrollTop() + totalOffset;
+        const windowBottom = $(window).scrollTop() + $(window).height();
+
+        const elemTop = $buyButtons.offset().top;
+        const elemBottom = elemTop + $buyButtons.height();
+
+        // Calculate visible height with full offset
+        const visibleTop = Math.max(elemTop, windowTop);
+        const visibleBottom = Math.min(elemBottom, windowBottom);
+        const visibleHeight = visibleBottom - visibleTop;
+
+        const isVisible = visibleHeight > 0;
+
+        if (isVisible) {
+          $stickyBtn.css({'display': 'none',});
+          {% comment %} $("#bik-chat-root iframe#bik-chat-iframe").css({'bottom': '30px'}); {% endcomment %}
+        } else {
+          {% comment %} document.querySelector('.product-info')?.scrollIntoView({ behavior: 'smooth' }); {% endcomment %}
+            $($stickyBtn).on('click', function() {
+              document.querySelector('.product-info .buy-buttons button.button').click();
+              $('.sticky-try-now-btn .button__loader').css({'opacity': '1'});
+              $('.sticky-try-now-btn .btn-buy').css({'visibility': 'hidden'});
+              $('.sticky-try-now-btn #v-price').css({'visibility': 'hidden'});
+              setTimeout(function(){
+                  $('.sticky-try-now-btn .button__loader').css({'opacity': '0'});
+                  $('.sticky-try-now-btn .btn-buy').css({'visibility': 'visible'});
+                  $('.sticky-try-now-btn #v-price').css({'visibility': 'visible'});
+               }, 1100);
+          });
+          $stickyBtn.css({
+                          'display': 'block'
+                      }); // show sticky
+             {% comment %} $("#bik-chat-root iframe#bik-chat-iframe").css({'bottom': '55px'}); {% endcomment %}
+        }
+      }
+    } else {
+      // Desktop sticky button  hide 
+      $('.sticky-try-now-btn').hide();
+    }
+  }
+
+  $(window).on('scroll resize ', checkVisibility);
+  $(window).on('load', checkVisibility);
+  checkVisibility();
+    });
+ {% endif %}
+  </script>
+
+  {% if product.variants_count > 1 %}
+    <script>
+         document.addEventListener("DOMContentLoaded", () => {
+           
+        var xThumbnailLoad = 0;
+     
+    $(".product-gallery__thumbnail").on("click", function (e) { 
+    var href = $(this).find("img").attr("src").split("?")[0];
+
+    if (xThumbnailLoad == 0) {         
+        // If .product-gallery-new-pdp exists, remove all of them
+        if ($(".product-gallery-new-pdp").length > 0) {
+            $(".product-gallery-new-pdp").remove();
+        }
+        $("media-carousel").removeAttr("style");
+    }
+});
+        });
+      var xLoad = 0;
+      document.addEventListener("variant:change", (e) => {
+        if(xLoad > 0){
+        // If .product-gallery-new-pdp exists, remove all of them
+        if ($(".product-gallery-new-pdp").length > 0) {
+            $(".product-gallery-new-pdp").remove();
+        }
+
+        // Show media-carousel
+        $("media-carousel").removeAttr("style");
+xLoad++;
+      }
+        });
+
+      (function () {
+        function autoSelectSecondVariant() {
+            
+          const labels = document.querySelectorAll('.variant-picker__option-values .block-swatch');
+          if (labels.length >= 3) {
+              var newVariantId = document.querySelector('.shopify-product-form input[name="id"]').value;
+                            // Get current URL
+                var url = new URL(window.location.href);
+
+                // Update or add the "variant" parameter
+                url.searchParams.set("variant", newVariantId);
+
+                // Replace the URL in the browser without reloading
+                window.history.replaceState({}, "", url);
+            xLoad++;
+          }
+        }
+
+        // 1️⃣ Attach your custom label listener
+        document.addEventListener("DOMContentLoaded", function () {
+          const titleItalic = document.querySelector('.product-info__title.h2 i');
+          const vmprice = document.querySelector('price-list .new-pdp-variant-metafields-price .selling-price');
+          const vmcprice = document.querySelector('price-list .new-pdp-variant-metafields-price .mrp-price-if-any');
+          const vmoff = document.querySelector('price-list .new-pdp-variant-metafields-price .discount-if-any');
+
+       document.querySelectorAll('.variant-picker__option-values .block-swatch').forEach(label => {
+            label.addEventListener('click', function () {
+              const labelText = this.querySelector('.vllabel')?.textContent.trim();
+              if (labelText && titleItalic) {
+                titleItalic.textContent = `- ${labelText}`;
+              }
+          if(!$(".loop-widget-purchase-options-container").length ){
+              vmprice.textContent = this.querySelector('.vprice')?.textContent.trim();
+          }
+              vmcprice.textContent = this.querySelector('.vcprice')?.textContent.trim();
+              vmoff.textContent = this.querySelector('.voff')?.textContent.trim();
+            });
+          }); 
+        });
+        window.addEventListener("load", function () {
+          // small delay just to be extra safe
+          {% if template.suffix == 'new-pdp' and product.variants.size >= 3 %} 
+           setTimeout(autoSelectSecondVariant, 200);
+          {% endif %}
+        });
+        document.addEventListener("shopify:section:load", function () {
+          {% if template.suffix == 'new-pdp' and product.variants.size >= 3 %} 
+           setTimeout(autoSelectSecondVariant, 200);
+          {% endif %}
+
+        });
+      })();
+    </script>
+  {% endif %}
+  
+{% else %}
+  {% comment %} <style>
+    .new-see{
+      display: none;
+    }
+  </style> {% endcomment %}
+{% endif %}
+
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --product-grid: auto / minmax(0, 1fr);
+    --product-gallery-media-list-grid: auto / auto-flow {% if section.settings.mobile_carousel_control == 'free_scroll' %}{% if section.settings.mobile_media_size == 'expanded' %}84vw{% else %}73vw{% endif %}{% else %}100%{% endif %};
+    --product-gallery-media-list-gap: {% if section.settings.mobile_media_size == 'expanded' %}var(--spacing-0-5){% else %}var(--grid-gutter){% endif %};
+  }
+  
+
+  @media screen and (max-width: 999px) {
+    #shopify-section-{{ section.id }} {
+      --section-spacing-block-start: {% if section.settings.mobile_media_size == 'expanded' %}0px{% else %}var(--container-gutter){% endif %};
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} {
+      {%- assign media_ratio = section.settings.desktop_media_width | divided_by: 50.0 -%}
+      --product-grid: auto / minmax(0, {{ media_ratio }}fr) minmax(0, {{ 2.0 | minus: media_ratio }}fr);
+      --product-gallery-media-list-grid: {% if section.settings.desktop_media_layout contains 'grid' %}auto-flow dense / repeat(2, minmax(0, 1fr)){% else %}auto / auto-flow 100%{% endif %};
+      --product-gallery-media-list-gap: calc(var(--grid-gutter) / 2);
+    }
+
+    {%- if section.settings.desktop_media_layout == 'grid_highlight' -%}
+      #shopify-section-{{ section.id }} .product-gallery__media-list > :not([hidden]) {
+        grid-column: span 2;
+      }
+
+      #shopify-section-{{ section.id }} .product-gallery__media-list > :not([hidden]) ~ *:not(.product-gallery__media--expand) {
+        grid-column: span 1;
+      }
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} {
+      --product-gallery-media-list-gap: var(--grid-gutter);
+    }
+  }
+
+  .shopify-section--apps .section {
+    border-top: unset;
+    padding: 0 0 28px;
+    margin: 0 12px;
+  }
+  
+  @media screen and (min-width: 700px) {
+    .shopify-section--apps .section {
+      padding: 30px 0 60px;
+      margin: 0 100px;
+    }
+  }
+</style>
+
+<div {% render 'section-properties', tight: true %}>
+  <div class="product" id="product-div-itself">
+    {%- if product.media.size > 0 -%}
+      {%- render 'product-gallery', product: product -%}
+    {%- endif -%}
+
+    {%- render 'product-info', product: product, update_url: true, template : template -%}
+  </div>
+</div>
+
+{%- assign buy_buttons_block = section.blocks | where: 'type', 'buy_buttons' | first -%}
+
+{%- if section.settings.show_fixed_add_to_cart and product.available and buy_buttons_block != blank -%}
+  {%- capture product_form_id -%}product-form-{{ product.id }}-{{ section.id }}{%- endcapture -%}
+
+  <product-quick-add form="{{ product_form_id }}" class="product-quick-add">
+    {%- assign button_label = 'product.general.add_to_cart_button' | t -%}
+
+    <buy-buttons
+      template="{{ product.template_suffix }}"
+      form="{{ product_form_id }}"
+      force-secondary-button
+      class="sm:hidden"
+    >
+      {%- render 'button',
+        type: 'submit',
+        content: button_label,
+        form: product_form_id,
+        background: buy_buttons_block.settings.atc_button_background,
+        text_color: buy_buttons_block.settings.atc_button_text_color,
+        secondary: true,
+        stretch: true,
+        size: 'lg'
+      -%}
+    </buy-buttons>
+
+    {%- assign image = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+
+    <div class="product-quick-add__variant {% if image == blank %}no-image{% endif %} hidden sm:grid">
+      {%- if image != blank -%}
+        <variant-media widths="80,160" form="{{ product_form_id }}">
+          {{-
+            image
+            | image_url: width: image.width
+            | image_tag: loading: 'lazy', sizes: '80px', widths: '80,160', class: 'rounded-xs'
+          -}}
+        </variant-media>
+      {%- endif -%}
+
+      <div class="v-stack gap-0.5">
+        {%- assign vendor_block = section.blocks | where: 'type', 'vendor' -%}
+
+        {%- if vendor_block != blank -%}
+          {%- render 'vendor' with product.vendor, class: 'text-xs' -%}
+        {%- endif -%}
+
+        <a href="{{ product.url }}" class="bold truncate-text">{{ product.title }}</a>
+        {%- render 'price-list',
+          product: product,
+          variant: product.selected_or_first_available_variant,
+          form_id: product_form_id
+        -%}
+      </div>
+
+      <buy-buttons template="{{ product.template_suffix }}" form="{{ product_form_id }}" force-secondary-button>
+        {%- render 'button',
+          type: 'submit',
+          content: button_label,
+          form: product_form_id,
+          background: buy_buttons_block.settings.atc_button_background,
+          text_color: buy_buttons_block.settings.atc_button_text_color,
+          secondary: true
+        -%}
+      </buy-buttons>
+    </div>
+  </product-quick-add>
+{%- endif -%}
+
+{%- comment -%}
+  IMPLEMENTATION NOTE: Shopify does not currently allows to render a given section within the context of a given product. However,
+  when rendering the quick buy popovers, we want to be able to re-use the merchant's choices (such as the selector type). This
+  is however only possible by rendering the whole product page, and extracting the relevant part. Here, we therefore render the
+  quick buy information in a template, that will be extracted in JS, but ensure it is not visible in the main product page
+{%- endcomment -%}
+<template id="quick-buy-content">
+  {%- capture product_form_id -%}quick-buy-form-{{ product.id }}-{{ section.id }}{%- endcapture -%}
+
+  <div class="quick-buy-drawer__variant text-start h-stack gap-6" slot="header">
+    {%- assign image = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+
+    {%- if image != blank -%}
+      <variant-media widths="80,160" form="{{ product_form_id }}">
+        {{-
+          image
+          | image_url: width: image.width
+          | image_tag: loading: 'lazy', sizes: '80px', widths: '80,160', class: 'quick-buy-drawer__media rounded-xs'
+        -}}
+      </variant-media>
+    {%- endif -%}
+
+    <div class="v-stack gap-0.5">
+      <a href="{{ product.url }}" class="bold justify-self-start">{{ product.title }}</a>
+      {%- render 'price-list',
+        product: product,
+        variant: product.selected_or_first_available_variant,
+        form_id: product_form_id
+      -%}
+    </div>
+  </div>
+
+  <div class="quick-buy-drawer__info">
+    {%- comment -%}We only show a limited set of information in the quick buy{%- endcomment -%}
+
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {%- render block -%}
+
+        {%- when 'variant_picker' -%}
+          {%- render 'variant-picker',
+            product: product,
+            form_id: product_form_id,
+            update_url: false,
+            hide_sold_out_variants: block.settings.hide_sold_out_variants,
+            hide_size_chart: true,
+            force_dropdown_as_block: true,
+            block: block
+          -%}
+
+        {%- when 'buy_buttons' -%}
+          {%- render 'buy-buttons',
+            product: product,
+            form_id: product_form_id,
+            show_payment_button: block.settings.show_payment_button,
+            button_size: 'lg'
+          -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</template>
+
+{% schema %}
+{
+  "name": "Product page",
+  "class": "shopify-section--main-product",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "vendor",
+      "name": "Vendor",
+      "limit": 1
+    },
+    {
+      "type": "unit_sold",
+      "name": "Unit Sold",
+      "limit": 1,
+       "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Select Image"
+          },
+          {
+            "type": "text",
+            "id": "text2",
+            "label": "heading",
+            "default": "units sold in the last 24 hours"
+          }
+       ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "sku",
+      "name": "SKU",
+      "limit": 1
+    },
+    {
+      "type": "badges",
+      "name": "Badges",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Use metafields to add custom badges. [Learn more](https://support.maestrooo.com/article/75-collection-displaying-custom-label)"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_taxes_notice",
+          "label": "Show taxes notice",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "payment_terms",
+      "name": "Payment installments",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "To display payment installments, your store needs to support Shop Pay Installments. [Learn more](https://help.shopify.com/en/manual/payments/shop-pay-installments)"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Rating",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "To display a rating, add a product rating app. [Learn more](https://apps.shopify.com/categories/store-design-social-proof-product-reviews)"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_empty",
+          "label": "Show if no reviews",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "reviw-text2",
+          "label": "stars"
+        },
+        {
+          "type": "text",
+          "id": "reviw-text3",
+          "label": "shipping-text"
+        }
+      ]
+    },
+    {
+      "type": "separator",
+      "name": "Separator"
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "collapse_content",
+          "label": "Collapse content",
+          "default": false
+        }
+      ]
+    },
+     {
+      "type": "gold-text-with-image",
+      "name": "gold-text-with-image",
+     
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "gold-icon_image",
+          "label": "Icon"
+         
+        },
+         {
+          "type": "text",
+          "id": "gold-icon_text",
+          "label": "Icon Textt"
+         }
+      ]
+    },
+    {
+      "type": "text-with-image",
+      "name": "text-with-image",
+     
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon"
+         
+        },
+         {
+          "type": "text",
+          "id": "icon_text",
+          "label": "Icon Textt"
+         },
+          {
+          "type": "image_picker",
+          "id": "icon_image1",
+          "label": "Icon"
+         
+        },
+         {
+          "type": "text",
+          "id": "icon_text1",
+          "label": "Icon Text"
+         },
+          {
+          "type": "image_picker",
+          "id": "icon_image2",
+          "label": "Icon"
+         
+        },
+         {
+          "type": "text",
+          "id": "icon_text2",
+          "label": "Icon Text"
+         },
+          {
+          "type": "image_picker",
+          "id": "icon_image3",
+          "label": "Icon"
+         
+        },
+         {
+          "type": "text",
+          "id": "icon_text3",
+          "label": "Icon Text"
+         },
+        {
+          "type": "image_picker",
+          "id": "icon_image4",
+          "label": "Icon"
+         
+        },
+         {
+          "type": "text",
+          "id": "icon_text4",
+          "label": "Icon Text"
+         }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "hide_sold_out_variants",
+          "label": "Hide sold out variants",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "stack_blocks",
+          "label": "Stack options on mobile",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "selector_style",
+          "label": "Selector style",
+          "options": [
+            {
+              "value": "block",
+              "label": "Block"
+            },
+            {
+              "value": "dropdown",
+              "label": "Dropdown"
+            }
+          ],
+          "default": "block"
+        },
+        {
+          "type": "select",
+          "id": "swatch_selector_style",
+          "label": "Swatch selector style",
+          "info": "Enable [swatches](https://help.shopify.com/en/manual/online-store/themes/theme-structure/theme-settings#options-with-swatches) on product options.",
+          "options": [
+            {
+              "value": "swatch",
+              "label": "Swatch"
+            },
+            {
+              "value": "block_swatch",
+              "label": "Block with swatch"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ],
+          "default": "swatch"
+        },
+        {
+          "type": "text",
+          "id": "variant_image_options",
+          "label": "Show variant image for options",
+          "info": "List of comma separated option names where option values show the attached variant image. [Learn more](https://impact-theme.helpscoutdocs.com/article/555-variant-images-for-color-option)"
+        },
+        {
+          "type": "page",
+          "id": "size_chart_page",
+          "label": "Size chart page",
+          "info": "Feature a page for size option"
+        }
+      ]
+    },
+    {
+      "type": "product_variations",
+      "name": "Product variations",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Link products of different colors using swatches. [Learn more](https://support.maestrooo.com/article/307-product-creating-product-variations-that-link-to-different-pages)"
+        },
+        {
+          "type": "text",
+          "id": "option_name",
+          "label": "Option name",
+          "info": "Example: Color, Style..."
+        },
+        {
+          "type": "text",
+          "id": "option_value_metafield",
+          "label": "Option value metafield",
+          "info": "Enter namespace and key of the metafield holding the value. Eg.: custom.color"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Products",
+          "info": "Select all the variations (including the product itself)."
+        },
+        {
+          "type": "select",
+          "id": "selector_style",
+          "label": "Selector style",
+          "info": "Product image mode requires that all variant have an associated image. [Learn more](https://help.shopify.com/en/manual/products/product-media/add-images-variants#add-images-to-existing-variants)",
+          "options": [
+            {
+              "value": "block",
+              "label": "Block"
+            },
+            {
+              "value": "block_swatch",
+              "label": "Block with swatch"
+            },
+            {
+              "value": "swatch",
+              "label": "Swatch"
+            },
+            {
+              "value": "variant_image",
+              "label": "Variant image"
+            }
+          ],
+          "default": "swatch"
+        }
+      ]
+    },
+    {
+      "type": "line_item_property",
+      "name": "Line item property",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Line item properties are used to collect customization information for an item added to the cart."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Your label"
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Type",
+          "options": [
+            {
+              "value": "text",
+              "label": "Text"
+            },
+            {
+              "value": "checkbox",
+              "label": "Checkbox"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "info": "For text property, the customer must write a text ; for checkbox, the customer must check it to add to cart.",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Text",
+          "info": "Only applicable for line item property of type Text."
+        },
+        {
+          "type": "checkbox",
+          "id": "allow_long_text",
+          "label": "Allow long text",
+          "default": false
+        },
+        {
+          "type": "number",
+          "id": "max_length",
+          "label": "Maximum number of characters"
+        }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "Quantity selector",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "The selector is automatically hidden if all variants are sold out. When at least one variant is available, the selector is always visible to prevent the page from moving when switching variants."
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "Inventory",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "low_inventory_threshold",
+          "label": "Low inventory threshold",
+          "info": "Use low stock color when quantity is below the threshold. Choose 0 to always show in stock.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_payment_button",
+          "label": "Show dynamic checkout button",
+          "info": "Each customer will see their preferred payment method from those available on your store, such as PayPal or Apple Pay. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "label": "Show recipient information form for gift cards",
+          "info": "Allow buyers to send gift cards along with a personal message. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/add-gift-card-recipient-fields)",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "atc_button_background",
+          "label": "Add to cart background"
+        },
+        {
+          "type": "color",
+          "id": "atc_button_text_color",
+          "label": "Add to cart color"
+        },
+        {
+          "type": "color",
+          "id": "payment_button_background",
+          "label": "Buy now button background"
+        },
+        {
+          "type": "color",
+          "id": "payment_button_text_color",
+          "label": "Buy now button color"
+        }
+      ]
+    },
+    {
+      "type": "pickup_availability",
+      "name": "Pickup availability",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Allow your customers to see availability in retail stores by [setting up local pickup](https://help.shopify.com/en/manual/sell-in-person/shopify-pos/order-management/local-pickup-for-online-orders)."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share some content to your customers about your products.</p>"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_text",
+      "name": "Collapsible text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Share some content to your customers about your products.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page",
+          "info": "Replaces inline content if specified."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "Right"
+            }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 50,
+          "max": 500,
+          "step": 10,
+          "unit": "px",
+          "label": "Width",
+          "default": 150
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Create link to your contact page, external marketplace..."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Button"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small"
+            },
+            {
+              "value": "base",
+              "label": "Medium"
+            },
+            {
+              "value": "lg",
+              "label": "Large"
+            },
+            {
+              "value": "xl",
+              "label": "X-Large"
+            }
+          ],
+          "default": "xl"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "outline",
+              "label": "Outline"
+            },
+            {
+              "value": "fill",
+              "label": "Fill"
+            }
+          ],
+          "default": "fill"
+        },
+        {
+          "type": "checkbox",
+          "id": "stretch",
+          "label": "Stretch",
+          "default": true
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "return_shipment_icon_text",
+      "name": "Return_Shipment_icon_text",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Return"
+        },
+        {
+          "type": "richtext",
+          "id": "cstm_return_text",
+          "label": "Return text",
+        },
+        {
+          "type": "header",
+          "content": "Icon with Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "cstm_icon_1",
+          "label": "Icon 1"
+        },
+        {
+          "type": "text",
+          "id": "cstm_icon_txt_1",
+          "label": "Icon text 1"
+        },
+        {
+          "type": "image_picker",
+          "id": "cstm_icon_2",
+          "label": "Icon 2"
+        },
+        {
+          "type": "text",
+          "id": "cstm_icon_txt_2",
+          "label": "Icon text 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "cstm_icon_3",
+          "label": "Icon 3"
+        },
+        {
+          "type": "text",
+          "id": "cstm_icon_txt_3",
+          "label": "Icon text 3"
+        },
+        {
+          "type": "image_picker",
+          "id": "cstm_icon_4",
+          "label": "Icon 4"
+        },
+        {
+          "type": "text",
+          "id": "cstm_icon_txt_4",
+          "label": "Icon text 4"
+        },
+        {
+          "type": "header",
+          "content": "Shipment"
+        },
+        {
+          "type": "richtext",
+          "id": "cstm_shipment_text",
+          "label": "Shipment text",
+        },
+      ]
+    },
+    {
+      "type": "liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid",
+          "info": "Add app snippets or other Liquid code to create advanced customizations."
+        }
+      ]
+    },
+    {
+      "type": "associated_products",
+      "name": "Complementary products",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "To select complementary products, use the Search & Discovery app. [Learn more](https://help.shopify.com/en/manual/online-store/search-and-discovery/product-recommendations#complementary-products)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Buy it with"
+        },
+        {
+          "type": "checkbox",
+          "id": "stack_products",
+          "label": "Stack products",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "products_count",
+          "min": 1,
+          "max": 10,
+          "label": "Products to show",
+          "default": 5
+        },
+        {
+          "type": "header",
+          "content": "Colors",
+          "info": "Cards are bordered when background matches section background."
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Offer",
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text alignment",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Icon position",
+          "options": [
+            {
+              "value": "aligned",
+              "label": "Aligned horizontally"
+            },
+            {
+              "value": "stacked",
+              "label": "Stacked"
+            }
+          ],
+          "default": "aligned"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "picto-coupon",
+              "label": "Coupon",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-percent",
+              "label": "Percent",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-gift",
+              "label": "Gift",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-star",
+              "label": "Star",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-like",
+              "label": "Like",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-building",
+              "label": "Building",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-love",
+              "label": "Love",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-award-gift",
+              "label": "Award gift",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-happy",
+              "label": "Happy",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-box",
+              "label": "Box",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-pin",
+              "label": "Pin",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-timer",
+              "label": "Timer",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-validation",
+              "label": "Validation",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-truck",
+              "label": "Truck",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-return",
+              "label": "Return",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-earth",
+              "label": "Earth",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-plane",
+              "label": "Plane",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-credit-card",
+              "label": "Credit card",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-lock",
+              "label": "Lock",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-shield",
+              "label": "Shield",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-secure-profile",
+              "label": "Secure profile",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-money",
+              "label": "Money",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-recycle",
+              "label": "Recycle",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-leaf",
+              "label": "Leaf",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-tree",
+              "label": "Tree",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-mobile-phone",
+              "label": "Mobile phone",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-phone",
+              "label": "Phone",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-chat",
+              "label": "Chat",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-customer-support",
+              "label": "Customer support",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-operator",
+              "label": "Operator",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-mailbox",
+              "label": "Mailbox",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-envelope",
+              "label": "Envelope",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-comment",
+              "label": "Comment",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-question",
+              "label": "Question",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-send",
+              "label": "Send",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-at-sign",
+              "label": "At sign",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-camera",
+              "label": "Camera",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-wifi",
+              "label": "WiFi",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-bluetooth",
+              "label": "Bluetooth",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-printer",
+              "label": "Printer",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-smart-watch",
+              "label": "Smart watch",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-coffee",
+              "label": "Coffee",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-burger",
+              "label": "Burger",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-beer",
+              "label": "Beer",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-target",
+              "label": "Target",
+              "group": "Other"
+            },
+            {
+              "value": "picto-document",
+              "label": "Document",
+              "group": "Other"
+            },
+            {
+              "value": "picto-jewelry",
+              "label": "Jewelry",
+              "group": "Other"
+            },
+            {
+              "value": "picto-music",
+              "label": "Music",
+              "group": "Other"
+            },
+            {
+              "value": "picto-file",
+              "label": "File",
+              "group": "Other"
+            },
+            {
+              "value": "picto-mask",
+              "label": "Mask",
+              "group": "Other"
+            },
+            {
+              "value": "picto-stop",
+              "label": "Stop",
+              "group": "Other"
+            }
+          ],
+          "default": "picto-coupon"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon",
+          "info": "240 x 240px .png recommended"
+        },
+        {
+          "type": "range",
+          "id": "icon_width",
+          "min": 20,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "label": "Icon width",
+          "default": 24
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Short content about your shipping rates or discounts.</p>"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background",
+          "default": "#eaf2ed"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#00a341"
+        }
+      ]
+    },
+    {
+      "type": "share_buttons",
+      "name": "Share buttons",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "To improve user experience and performance, native share buttons are used when supported."
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "end",
+              "label": "Right"
+            }
+          ],
+          "default": "start"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sticky_add_to_cart_mobile",
+      "label": "Show sticky add to cart on scroll",
+      "default": true,
+      "info" : "For mobile (only)"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fixed_add_to_cart",
+      "label": "Show add to cart on scroll",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "paragraph",
+      "content": "Learn more about [media types](https://help.shopify.com/en/manual/products/product-media)"
+    },
+    {
+      "type": "range",
+      "id": "desktop_media_width",
+      "label": "Desktop media size",
+      "min": 35,
+      "max": 65,
+      "step": 5,
+      "unit": "%",
+      "default": 55
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_layout",
+      "label": "Desktop media layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Grid"
+        },
+        {
+          "value": "grid_highlight",
+          "label": "Grid with main media"
+        },
+        {
+          "value": "carousel_thumbnails_left",
+          "label": "Thumbnails left (carousel)"
+        },
+        {
+          "value": "carousel_thumbnails_bottom",
+          "label": "Thumbnails bottom (carousel)"
+        }
+      ],
+      "default": "carousel_thumbnails_left"
+    },
+    {
+      "type":"select",
+      "id": "mobile_media_size",
+      "label": "Mobile media size",
+      "options": [
+        {
+          "value": "expanded",
+          "label": "Expanded"
+        },
+        {
+          "value": "contained",
+          "label": "Contained"
+        }
+      ],
+      "default": "expanded"
+    },
+    {
+      "type": "select",
+      "id": "mobile_carousel_control",
+      "label": "Mobile carousel control",
+      "options": [
+        {
+          "value": "dots",
+          "label": "Dots"
+        },
+        {
+          "value": "floating_dots",
+          "label": "Floating dots"
+        },
+        {
+          "value": "thumbnails",
+          "label": "Thumbnails"
+        },
+        {
+          "value": "free_scroll",
+          "label": "Free scroll"
+        }
+      ],
+      "default": "floating_dots"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_autoplay",
+      "label": "Enable video autoplay",
+      "info": "Video are muted automatically to allow autoplay. Grid mode on desktop turn off autoplay.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "label": "Enable video looping",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image zoom"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image_zoom",
+      "label": "Enable",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_image_zoom_level",
+      "min": 1,
+      "max": 4,
+      "step": 0.5,
+      "label": "Max zoom level",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Input colors",
+      "info": "Applies to elements like quantity selector and variant selectors."
+    },
+    {
+      "type": "color",
+      "id": "input_background",
+      "label": "Background",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,617 @@
+{%- comment -%}
+  ----------------------------------------------------------------------------------------------------------------------
+  HOW TO SHOP BANNER  (Dawn theme section)  ->  sections/how-to-shop-banner.liquid
+  ----------------------------------------------------------------------------------------------------------------------
+  Banner image priority (desktop + mobile):
+    1. Collection metaobject   -> collection metafield  custom.collection_banner  (metaobject reference)
+         metaobject fields: desktop_image (file), mobile_image (file), heading (text, optional), description (text, optional)
+    2. Collection metafields   -> custom.banner_desktop , custom.banner_mobile    (file reference, image)
+    3. Section settings        -> Desktop image / Mobile image
+  Desktop image shows ONLY on desktop (750px and up). Mobile image shows ONLY on mobile (below 750px).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign banner_heading = s.heading
+  assign icon_size = s.icon_size
+
+  assign desktop_final = s.desktop_image
+  assign mobile_final = s.mobile_image
+
+  assign sec_desktop = collection.metafields.custom.secondary_desktop_banner.value
+  assign sec_mobile = collection.metafields.custom.secondary_mobile_banner.value
+
+  if sec_desktop != blank
+    assign desktop_final = sec_desktop
+  endif
+  if sec_mobile != blank
+    assign mobile_final = sec_mobile
+  endif
+
+  assign show_section_banner = false
+  if collection.metafields.custom.shop_banner_title.value != blank or sec_desktop != blank or sec_mobile != blank
+    assign show_section_banner = true
+  endif
+   assign show_inner = false
+  if collection.metafields.custom.shop_banner_title.value != blank
+    assign show_inner = true
+  endif
+
+  assign has_image = false
+  if sec_desktop != blank or sec_mobile != blank
+    assign has_image = true
+  endif
+
+  assign show_section_banner = false
+  if show_inner or has_image
+    assign show_section_banner = true
+  endif
+-%}
+
+{%- capture description_html -%}{{ s.description }}{%- endcapture -%}
+
+{%- if  show_section_banner-%}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ s.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ s.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ s.padding_top }}px;
+      padding-bottom: {{ s.padding_bottom }}px;
+    }
+  }
+
+  #HowToShop-{{ section.id }} {
+    --hts-radius: {{ s.border_radius }}px;
+    --hts-inner-pad: {{ s.inner_padding | times: 0.6 | round: 0 }}px;
+    --hts-overlay: {{ s.overlay_opacity | divided_by: 100.0 }};
+    --hts-icon: {{ icon_size }}px;
+    --hts-steps-gap: {{ s.steps_gap }}px;
+    --hts-terms-w: {{ s.terms_max_width }}px;
+    --hts-btn-radius: {{ s.btn_border_radius }}px;
+
+    --hts-heading: {% if s.heading_color != blank %}{{ s.heading_color }}{% else %}rgb(var(--color-foreground)){% endif %};
+    --hts-text: {% if s.text_color != blank %}{{ s.text_color }}{% else %}rgb(var(--color-foreground)){% endif %};
+    --hts-icon-bg: {% if s.icon_circle %}{% if s.icon_bg_color != blank %}{{ s.icon_bg_color }}{% else %}rgb(var(--color-button)){% endif %}{% else %}transparent{% endif %};
+    --hts-border: {% if s.terms_border_color != blank %}{{ s.terms_border_color }}{% else %}rgb(var(--color-foreground)){% endif %};
+    --hts-bg: {% if s.background_style == 'gradient' and s.banner_gradient != blank %}{{ s.banner_gradient }}{% elsif s.background_style == 'solid' and s.banner_bg_color != blank %}{{ s.banner_bg_color }}{% else %}var(--gradient-background){% endif %};
+    --hts-step-size: {{ s.text_size | times: 0.875 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #HowToShop-{{ section.id }} {
+      --hts-inner-pad: {{ s.inner_padding }}px;
+      --hts-step-size: {{ s.text_size }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="section-{{ section.id }}-padding jtpl">
+  <div class="page-width jtpl">
+      <div
+        id="HowToShop-{{ section.id }}"
+        class="hts-banner color hts-banner--{{ s.content_alignment }}{% unless show_inner %} hts-banner--image-only{% endunless %} jtpl"
+      >
+      {%- if desktop_final != blank -%}
+        <div class="hts-banner__media hts-banner__media--desktop jtpl">
+          <img
+            class="hts-banner__img jtpl"
+            src="{{ desktop_final | image_url: width: 1500 }}"
+            srcset="{{ desktop_final | image_url: width: 1000 }} 1000w, {{ desktop_final | image_url: width: 1500 }} 1500w, {{ desktop_final | image_url: width: 2000 }} 2000w"
+            sizes="100vw"
+            alt="{{ desktop_final.alt | default: banner_heading | escape }}"
+            loading="lazy"
+          >
+          {%- if s.overlay_opacity > 0 -%}
+            <span class="hts-banner__overlay jtpl"></span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if mobile_final != blank -%}
+        <div class="hts-banner__media hts-banner__media--mobile jtpl">
+          <img
+            class="hts-banner__img jtpl"
+            src="{{ mobile_final | image_url: width: 750 }}"
+            srcset="{{ mobile_final | image_url: width: 400 }} 400w, {{ mobile_final | image_url: width: 750 }} 750w, {{ mobile_final | image_url: width: 1000 }} 1000w"
+            sizes="100vw"
+            alt="{{ mobile_final.alt | default: banner_heading | escape }}"
+            loading="lazy"
+          >
+          {%- if s.overlay_opacity > 0 -%}
+            <span class="hts-banner__overlay jtpl"></span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+{%- if show_inner -%}
+      <div class="hts-banner__inner jtpl">
+        {%- if banner_heading != blank -%}
+          <h1 class="hts-banner__heading {{ s.heading_size }} hts-banner__heading hts-banner__heading jtpl">
+            {{ banner_heading | escape }}
+          </h1>
+        {%- endif -%}
+
+        {%- if description_html != blank -%}
+          <div class="hts-banner__description hts-banner__description--{{ s.description_size }} rte jtpl">
+            {{ description_html }}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Steps (icon + text) {%- endcomment -%}
+        <ul class="hts-banner__steps jtpl" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'icon_with_text' and block.settings.text != blank -%}
+              <li class="hts-banner__step jtpl" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  <span class="hts-banner__icon{% unless s.icon_circle %} hts-banner__icon--plain{% endunless %} jtpl">
+                    {{
+                      block.settings.icon
+                      | image_url: width: 160
+                      | image_tag: loading: 'lazy', alt: '', widths: '80, 160', class: 'hts-banner__icon-img jtpl'
+                    }}
+                  </span>
+                {%- endif -%}
+                <span class="hts-banner__step-text jtpl">{{ block.settings.text }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        {%- comment -%} Button / link {%- endcomment -%}
+        {%- if s.button_label != blank and s.button_link != blank -%}
+          <div class="hts-banner__cta jtpl">
+            <a
+              href="{{ s.button_link }}"
+              class="{% if s.button_style == 'link' %}link hts-banner__link{% else %}button button--{{ s.button_style }}{% endif %} jtpl"
+              {% if s.button_new_tab %}target="_blank" rel="noopener"{% endif %}
+            >
+              {{ s.button_label | escape }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+
+    {% endif %}
+
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% stylesheet %}
+  .hts-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--hts-radius);
+    background: var(--hts-bg);
+    color: var(--hts-text);
+  }
+
+  /* Desktop image: desktop only. Mobile image: mobile only. No fallback between them. */
+  .hts-banner__media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: none;
+  }
+  .hts-banner__media .hts-banner__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hts-banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / var(--hts-overlay));
+  }
+  @media screen and (max-width: 749px) {
+    .hts-banner__media--mobile { display: block; }
+  }
+  @media screen and (min-width: 750px) {
+    .hts-banner__media--desktop { display: block; }
+  }
+
+  .hts-banner__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    padding: var(--hts-inner-pad) calc(var(--hts-inner-pad) * 0.75);
+  }
+  .hts-banner--center .hts-banner__inner {
+    align-items: center;
+    text-align: center;
+  }
+  .hts-banner--left .hts-banner__inner {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  /* Heading */
+  .hts-banner__heading {
+    margin: 0;
+    color: var(--hts-heading);
+  }
+  .hts-banner__heading--body { font-family: var(--font-body-family); }
+  .hts-banner__heading--heading { font-family: var(--font-heading-family); }
+  .hts-banner__heading--uppercase { text-transform: uppercase; }
+  .hts-banner__heading--none { text-transform: none; }
+
+  /* Description */
+  .hts-banner__description { color: var(--hts-text); max-width: 72rem; }
+  .hts-banner__description p { margin: 0; }
+  .hts-banner__description--small { font-size: 1.4rem; }
+  .hts-banner__description--medium { font-size: 1.6rem; }
+  .hts-banner__description--large { font-size: 1.8rem; }
+
+  /* Icon with text */
+  .hts-banner__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hts-steps-gap);
+    width: fit-content;
+    max-width: 100%;
+  }
+  .hts-banner__steps:empty { display: none; }
+  .hts-banner__step {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    text-align: left;
+    font-family: var(--font-body-family);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--hts-text);
+  }
+  .hts-banner__step-text p { margin: 0; }
+  .hts-banner__icon {
+    flex: 0 0 var(--hts-icon);
+    width: var(--hts-icon);
+    height: var(--hts-icon);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--hts-icon-bg);
+  }
+  .hts-banner__icon-img,
+  .hts-banner__icon-svg {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    display: block;
+  }
+  .hts-banner__icon--plain .hts-banner__icon-img,
+  .hts-banner__icon--plain .hts-banner__icon-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* CTA */
+  .hts-banner__cta { margin-top: 0.4rem; }
+  .hts-banner__link { color: var(--hts-heading); }
+
+  .hts-banner__cta .button {
+  --buttons-radius: var(--hts-btn-radius);
+  --buttons-radius-outset: calc(var(--hts-btn-radius) + var(--buttons-border-width, 1px));
+  border-radius: var(--hts-btn-radius);
+  }
+  .hts-banner__cta .button:before,
+  .hts-banner__cta .button:after {
+    border-radius: var(--hts-btn-radius);
+  }
+  .hts-banner__step {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    text-align: left;
+    font-family: var(--font-body-family);
+    font-size: var(--hts-step-size);
+    font-weight: 600;
+    color: var(--hts-text);
+  }
+@media (max-width: 750px) {
+.hts-banner {
+    width: 95%;
+    margin: auto;
+}
+}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Shop banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner images"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "label": "Image overlay opacity",
+      "default": 0,
+      "visible_if": "{{ section.settings.desktop_image != blank or section.settings.mobile_image != blank}}"
+    },
+    {
+      "type": "header",
+      "content": "Heading and description"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to shop"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h3", "label": "Small" },
+        { "value": "h2", "label": "Medium" },
+        { "value": "h1", "label": "Large" },
+        { "value": "h0", "label": "Extra large" }
+      ],
+      "default": "h1",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "select",
+      "id": "description_size",
+      "label": "Description size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium",
+      "visible_if": "{{ section.settings.description != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Button / link"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link",
+      "visible_if": "{{ section.settings.button_label != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Style",
+      "options": [
+        { "value": "primary", "label": "Solid button" },
+        { "value": "secondary", "label": "Outline button" },
+        { "value": "link", "label": "Text link" }
+      ],
+      "default": "primary",
+      "visible_if": "{{ section.settings.button_label != blank and section.settings.button_link != blank }}"
+    },
+    {
+      "type": "range",
+      "id": "btn_border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Corner radius",
+      "default": 30,
+      "visible_if": "{{ section.settings.button_label != blank and section.settings.button_style != 'link' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_new_tab",
+      "label": "Open link in a new tab",
+      "default": false,
+      "visible_if": "{{ section.settings.button_link != blank and section.settings.button_label != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Icon with text"
+    },
+    {
+      "type": "checkbox",
+      "id": "icon_circle",
+      "label": "Show colored circle behind icons",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "steps_gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Space between texts",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "label": "Content alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Corner radius",
+      "default": 30,
+      "visible_if": "{{ section.settings.desktop_image != blank and section.settings.mobile_image != blank and section.settings.banner_bg_color }}"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "paragraph",
+      "content": "Optional overrides. Leave empty to use the color scheme."
+    },
+   {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "gradient", "label": "Gradient" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "banner_bg_color",
+      "label": "Solid",
+      "visible_if": "{{ section.settings.background_style == 'solid' }}"
+    },
+    {
+      "type": "color_background",
+      "id": "banner_gradient",
+      "label": "Gradient",
+      "info": "Paste a CSS gradient, e.g. linear-gradient(180deg, #F8F0D5, #FCC8DC)",
+      "visible_if": "{{ section.settings.background_style == 'gradient' }}"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "icon_bg_color",
+      "label": "Icon circle color"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "inner_padding",
+      "min": 16,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Inner padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Section padding bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon_with_text",
+      "name": "Icon with text",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon image",
+          "info": "Use a white or transparent PNG/SVG. A check mark is shown if empty."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Add products to your cart"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop banner",
+      "blocks": [
+        { "type": "icon_with_text", "settings": { "text": "Add products to your cart" } },
+        { "type": "icon_with_text", "settings": { "text": "Add products to your cart" } },
+        { "type": "icon_with_text", "settings": { "text": "Add products to your cart" } },
+        { "type": "icon_with_text", "settings": { "text": "Add products to your cart" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

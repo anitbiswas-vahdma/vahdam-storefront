@@ -1,0 +1,60 @@
+{% if product.metafields.custom.test_results.value != blank%}
+  {%- if section.settings.text != blank -%}
+    {%- render 'section-spacing-collapsing' -%}
+  
+    <style>
+      section.shopify-section--test-results .section {
+        background: #004A2B;
+        color: #FBF5EA;
+      }
+    </style>
+  
+    <div {% render 'section-properties' %}>
+  
+      <div class="rich-text justify-center ">
+          <div class="rich-text__wrapper">
+            <div class="prose justify-items-center text-center"><div><p>{{ section.settings.text }}</p></div>
+              <button onclick="openImage()" type="button" class="button button--lg" style="--button-background: 171 135 68 / var(--button-background-opacity, 1);--button-outline-color: 171 135 68;--button-text-color: 255 252 237;" is="custom-button"><div>{{ section.settings.textbtnresult }}</div></button>
+            </div>
+          </div>
+      </div>
+    </div>
+  {%- endif -%}
+  
+  <script>
+      function openImage() {
+          const imageUrl = '/cdn/shop/{{ product.metafields.custom.test_results.value }}';  // Replace with the URL of your image
+          window.open(imageUrl, '_blank');
+      }
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Test Results PDP",
+  "class": "shopify-section--test-results shopify-section--rich-text",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "See Our Lab Test Results Here"
+    },
+    {
+      "type": "text",
+      "id": "textbtnresult",
+      "label": "Button Text",
+      "default": "VIEW TEST RESULTS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test Results PDP"
+    }
+  ]
+}
+{% endschema %}

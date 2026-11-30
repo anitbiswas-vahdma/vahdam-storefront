@@ -1,0 +1,234 @@
+<style>
+  @media screen and (max-width: 1150px) {
+    #shopify-section-{{ section.id }}{
+       display: none;
+     }
+  }
+  
+   #shopify-section-{{ section.id }}{
+      position: sticky;
+      top: 153px;
+      z-index: 100;
+      opacity: 100%;
+      transition: opacity 0.3s ease-in-out;
+   }
+  
+  .left-nav .img-text-strip a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  
+  .left-nav .img-text-strip a.active {
+    border-bottom: 1px solid #161616;
+  }
+  
+  .nav-container{
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    align-items: center;
+    background: #FEFAF2;
+  }
+  .nav-container .scrolling_nav{
+        display: flex;
+        overflow: auto;
+       justify-content: space-between;
+        width: 100%; 
+        white-space: nowrap;
+}
+  .nav-container .scrolling_nav .left-nav{
+    display:flex;
+    gap:8px;
+  }
+   .nav-container .navigation-section{
+    padding:13px 16px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+  }
+  .nav-container .scrolling_nav .right-nav{
+    display: flex;
+    padding: 13px 32px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    /* border-radius: 4px; */
+    background: #ab8744;
+  }
+  .nav-container .scrolling_nav .right-nav a{
+    color:#FEFAF2;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .navigation-section .navigation-sec{
+    /* color: #004A2B; */
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px; /* 100% */
+  }
+  .nav-container .scrolling_nav .right-nav .ash-page{
+    display: none;
+  }
+   @media screen and (min-width: 700px){
+     .nav-container{
+    padding: 8px 80px;
+   }
+   }
+</style>
+
+{% if template.suffix == 'ashwagandha-coffe-new-pg' %}
+  <style>
+    .nav-container .scrolling_nav .right-nav .other-pg{
+      display: none
+    }
+    .nav-container .scrolling_nav .right-nav .ash-page{
+      display: block;
+    }
+  </style>
+{% endif %}
+
+{% if section.blocks.size > 0 %}
+<div class="nav-container">
+  <div class="scrolling_nav">
+    <div class="left-nav">
+    {% for block in section.blocks %}
+      {% if block.type == 'block' %}
+        <div class="img-text-strip navigation-section">
+          {% if block.settings.navigation_key != blank %}
+            <a href="{{ block.settings.navigation_key_link }}" class="text-strip navigation-sec">
+              {{- block.settings.navigation_key -}}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% for block in section.blocks %}
+    {% if block.type == 'blocks' %}
+      <div class="right-nav">
+        <a href="{{ block.settings.btn }}" class="other-pg">{{ block.settings.btn_t }}</a>
+        <a href="{{ block.settings.btn }}" class="new-page ash-page">{{ block.settings.btn_t }}</a>
+      </div>
+    {% endif %}
+  {% endfor %}
+  </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    // Get both desktop and mobile buttons
+    const ashPageButtons = document.querySelectorAll('.new-page.ash-page');
+
+    // Loop through all buttons with .ash-page class
+    ashPageButtons.forEach(function(button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+
+        // Find the input with the variant ID
+        const productInput = document.querySelector('input[name="id"]');
+
+        if (productInput && productInput.value) {
+          const variantId = productInput.value;
+          const checkoutUrl = `/cart/${variantId}:1`;
+          window.location.href = checkoutUrl;
+        } else {
+          console.error('Product ID not found');
+        }
+      });
+    });
+  });
+  
+  document.addEventListener("DOMContentLoaded", function () { // enables visibility post scroll-up this section
+    let navSection = document.getElementById("shopify-section-template--15502451179563__navigation_new_pdp_Phrmzg");
+    if(navSection){
+      let navOffset = navSection.offsetTop;
+
+      window.addEventListener("scroll", function () {
+          if (window.scrollY > navOffset) {
+              navSection.style.opacity = "1"; // Show when scrolled past
+          } else {
+              navSection.style.opacity = "0"; // Hide when above the section
+          }
+      });
+    }
+  });
+
+  
+  document.addEventListener('DOMContentLoaded', () => { // to enable active classes
+    // Select all <a> tags under .img-text-strip inside .left-nav
+    const navLinks = document.querySelectorAll('.left-nav .img-text-strip a');
+  
+    // Add click event listener to each <a> tag
+    navLinks.forEach(link => {
+      link.addEventListener('click', function (e) {
+        // Remove 'active' class from all <a> tags
+        navLinks.forEach(item => item.classList.remove('active'));
+  
+        // Add 'active' class to the clicked <a> tag
+        this.classList.add('active');
+  
+        // Allow the default jump to the section
+        const targetId = this.getAttribute('href');
+        if (targetId.startsWith("#")) {
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            // Smooth scroll to the target section
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  });
+</script>  
+{% endif %}
+
+{% schema %}
+{
+  "name": "navigation-containere",
+  "settings": [
+
+  ],
+
+ "blocks": [
+  {
+    "type": "blocks",
+    "name": "Button",
+    "settings": [
+      {
+       "type": "url",
+        "id": "btn",
+       "label": "Button URl"
+      },
+      {
+       "type": "text",
+        "id": "btn_t",
+       "label": "Cart Button"
+      },
+    ]
+  },
+     {
+    "type": "block",
+    "name": "Sections",
+    "settings": [
+      {
+       "type": "text",
+        "id": "navigation_key",
+        "label": "Navigation Key",
+      },
+       {
+       "type": "url",
+        "id": "navigation_key_link",
+        "label": "Navigation Link",
+      },
+    ]
+  }
+],
+   "presets": [
+  {
+    "name": "Navigation Container"
+  }
+]
+}
+{% endschema %}

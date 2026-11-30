@@ -1,0 +1,26 @@
+{% comment %} {% if template contains 'product' %}
+    {% comment %} ===={{ product.url }} {% endcomment %}
+  <link rel="alternate" hreflang="en-gb" href="https://www.vahdam.co.uk{{ product.url }}" />
+  <link rel="alternate" hreflang="en-us" href="https://www.vahdam.com{{ product.url }}" />
+  <link rel="alternate" hreflang="x-default" href="https://www.vahdam.global{{ product.url }}" />
+{% endif %}
+{% if template contains 'collection' %}
+  <link rel="alternate" hreflang="en-gb" href="https://www.vahdam.co.uk{{ collection.url }}" />
+  <link rel="alternate" hreflang="en-us" href="https://www.vahdam.com{{ collection.url }}" />
+  <link rel="alternate" hreflang="x-default" href="https://www.vahdam.global{{ collection.url }}" />
+{% endif %}
+{% if template contains 'page' %}
+  <link rel="alternate" hreflang="en-gb" href="https://www.vahdam.co.uk{{ page.url }}" />
+  <link rel="alternate" hreflang="en-us" href="https://www.vahdam.com{{ page.url }}" />
+  <link rel="alternate" hreflang="x-default" href="https://www.vahdam.global{{ page.url }}" />
+{% endif %} {% endcomment %}
+
+{% if template == 'index' %}
+  {% assign current_path = '/' %}
+{% else %}
+  {% assign current_path = request.path %}
+{% endif %}
+
+<link rel="alternate" hreflang="en-us" href="https://www.vahdam.com{{ current_path }}" />
+<link rel="alternate" hreflang="en-gb" href="https://www.vahdam.co.uk{{ current_path }}" />
+<link rel="alternate" hreflang="x-default" href="https://www.vahdam.global{{ current_path }}" />

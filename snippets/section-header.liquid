@@ -1,0 +1,104 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+SECTION HEADER
+----------------------------------------------------------------------------------------------------------------------
+
+This component renders a section header, which is a pattern in many sections of the theme.
+
+********************************************
+Supported variables
+********************************************
+
+* subheading: the subheading (if any)
+* liquid: the liquid (if any)
+* heading: the heading to show
+* heading_color: the color heading
+* heading_gradient: the optional gradient to use for the heading
+* content: an optional content to show
+* text_alignment: can be "start", "center" or "end" (default to start, which is a left alignment on LTR environment)
+* link_text: the text of the link
+* link_url: the link URL
+{%- endcomment -%}
+
+{% if subheading != blank or heading != blank or content != blank or link_text != blank %}
+  <section-header class="section-header {% if text_alignment != blank %}justify-{{ text_alignment | escape }} justify-items-{{ text_alignment | escape }} text-{{ text_alignment | escape }}{% endif %}">
+    {%- if subheading != blank or heading != blank or content != blank -%}
+      <div class="prose">
+        {%- if subheading != blank -%}
+          {% if section.settings.custom_tag  != blank %}
+          <{{ section.settings.custom_tag }} class="subheading">{{- subheading | escape -}}</{{ section.settings.custom_tag }}>
+          {% else %}
+            <p class="subheading">{{- subheading | escape -}}</p>
+        {%- endif -%}
+        {%- endif -%}
+        {%- if liquid != blank -%}
+          <p class="liquid">{{- liquid -}}</p>
+        {%- endif -%}
+            {%- if enable_ratings != blank or ratings_text != blank -%}
+<div class="custom-svg-jtpl">
+{%- if enable_ratings == true -%}
+<span>
+{%- assign select_rating = select_rating | plus : 0 -%}
+{% if select_rating == 4.5 %}
+<svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                     <svg width="16px" height="16px" version="1.1" id="Capa_1"  fill="#ab8744" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+                        viewBox="0 0 276.901 276.901" style="enable-background:new 0 0 276.901 276.901;" xml:space="preserve">
+                      <path d="M275.922,105.676c-2.353-7.24-8.612-12.517-16.146-13.611l-71.441-10.381l-31.95-64.737
+                        c-3.369-6.826-10.322-11.148-17.935-11.148c-7.613,0-14.565,4.322-17.935,11.148L88.566,81.684L17.125,92.065
+                        c-7.533,1.095-13.793,6.371-16.146,13.611s-0.391,15.188,5.062,20.502l51.695,50.391l-12.203,71.153
+                        c-1.287,7.504,1.798,15.087,7.956,19.562c6.159,4.475,14.326,5.065,21.063,1.521l63.898-33.594l63.899,33.594
+                        c2.927,1.539,6.121,2.298,9.305,2.298c4.146,0,8.273-1.288,11.758-3.819c6.159-4.475,9.243-12.059,7.956-19.562l-12.204-71.153
+                        l51.696-50.39C276.312,120.864,278.274,112.916,275.922,105.676z M183.715,155.264c-4.714,4.595-6.865,11.215-5.752,17.703
+                        l7.131,41.575l-37.337-19.629c-2.913-1.532-6.11-2.298-9.306-2.298V70.99l18.669,37.826c2.913,5.902,8.545,9.994,15.059,10.94
+                        l41.743,6.065L183.715,155.264z"/>
+                      </svg>
+
+{% elsif select_rating < 5 %}
+{% assign empty_star = 5 | minus : select_rating %}
+{% for x in (1..select_rating) %}
+<svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+{% endfor %}
+{% for j in (1..empty_star) %} 
+<svg xmlns="http://www.w3.org/2000/svg" fill="#999" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+{% endfor %}
+{% else %} 
+<svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+
+                      <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+{%- endif -%}
+<span>{%- endif -%}
+{%- if ratings_text != blank -%} <p class="custom-subheading">{{ ratings_text }}</p> {%- endif -%}
+</div>
+{%- endif -%}
+
+        {%- if heading != blank -%}
+          <h2 class="h2" {% if settings.heading_apparition != 'none' %}reveal-on-scroll="true"{% endif %}>
+            {%- render 'styled-text', content: heading, text_color: heading_color, gradient: heading_gradient, apparition_effect: true -%}
+          </h2>
+        {%- endif -%}
+
+        {{- content -}}
+      </div>
+    {%- endif -%}
+
+    {%- if link_text != blank -%}
+      <a href="{{ link_url }}" class="text-with-icon group">
+        <span class="reversed-link">{{- link_text | escape -}}</span>
+        <span class="circle-chevron group-hover:colors">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</span>
+      </a>
+    {%- endif -%}
+  </section-header>
+{%- endif -%}

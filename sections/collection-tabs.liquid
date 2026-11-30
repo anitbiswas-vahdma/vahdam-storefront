@@ -1,0 +1,237 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  <style>
+    @media screen and (max-width: 1399px) {
+      #shopify-section-{{ section.id }} {
+        --tabs-max-width: {% if section.settings.content_size == 'small' %}760{% elsif section.settings.content_size == 'medium' %}1000{% elsif section.settings.content_size == 'large' %}1260{% endif %}px;
+        --section-stack-spacing-block: var(--spacing-8);
+      }
+    }
+
+    @media screen and (min-width: 1400px) {
+      #shopify-section-{{ section.id }} {
+        --section-stack-spacing-block: var(--spacing-10);
+      }
+    }
+    @media screen and (max-width: 699px) {
+      .tabs-inner {
+          display: grid;
+      }
+    }
+
+
+
+  
+    #shopify-section-{{ section.id }} .product-list {
+      --product-list-grid: auto / auto-flow var(--product-list-carousel-item-width);
+    }
+  
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .product-list {
+        column-gap: 66px;
+        --product-list-carousel-item-width: 30.5vw;
+      }
+    }
+  
+    @media screen and (min-width: 1000px) {
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-carousel-item-width: 25vw;
+      }
+    }
+    @media screen and (min-width: 1280px) {
+      #shopify-section-{{ section.id }} .product-list {
+        --product-list-carousel-item-width: 16.8vw;
+      }
+    }
+  </style>
+
+  <section {% render 'section-properties' %}>
+    <div class="tabs">
+      <div class="section-stack" {% if section.blocks.size == 1 %}style="gap: 0;"{% endif %}>
+        {%- if section.settings.subheading != blank or section.settings.title != blank -%}
+          <div class="prose text-center">
+            {%- if section.settings.subheading != blank -%}
+              <p class="subheading">{{ section.settings.subheading | escape }}</p>
+            {%- endif -%}
+
+            {%- if section.settings.title != blank -%}
+              <p class="h2">{%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        
+        <div class="tabs-container">
+          <x-tabs class="tabs-inner text-center">
+            <template shadowrootmode="open">
+              <slot role="tablist" part="tab-list" name="title"></slot>
+              <slot part="tab-panels" name="content"></slot>
+            </template>
+
+            {% assign count = 0 %}
+            {% for block in section.blocks %}
+              {% assign count = count | plus: 1 %}
+            {% endfor %}
+            
+            {%- for block in section.blocks -%}
+              {%- assign title = block.settings.title -%}
+              {%- assign content = block.settings.collection -%}
+
+              {%- if title != blank and content != blank -%}
+                <button type="button" slot="title" class="tabs-nav__button bold text-subdued text-center {% if count < 2 %}hidden{% endif %}" {{ block.shopify_attributes }}>{{ title | escape }}</button>
+                <div role="tabpanel" class="tab-content prose" slot="content" {% cycle '', 'hidden', 'hidden', 'hidden', 'hidden' %}>
+
+
+
+                  <div class="section-stack">
+                    {%- assign link_url = content.url -%}
+                    <div class="{% if section.settings.show_progress_bar %}scrollable-with-controls{% else %}floating-controls-container{% endif %}">
+                      {%- assign scroll_area_id = 'scroll-area-' | append: content.id -%}
+                  
+                      <scroll-carousel selector="product-card" id="{{ scroll_area_id }}" class="scroll-area bleed is-scrollable">
+                        <reveal-items selector=".product-list > *">
+                          <product-list class="product-list">
+                            {%- assign products = content.products -%}
+                  
+                            {%- for product in products limit: 8 -%}
+                              {%- render 'product-card-boco', product: product, stacked: true, position: forloop.index, background: FFFFFF, text_color: renamed_variable_161616, show_badges: true, collection_linked: content -%}
+                            {%- else -%}
+                              {%- for i in (1..8) -%}
+                                {%- capture placeholder_image -%}product-{% cycle '1', '2', '3', '4', '5', '6' %}{%- endcapture -%}
+                                {%- render 'product-card-placeholder', stacked: true, placeholder_image: placeholder_image, background: FFFFFF, text_color: renamed_variable_161616, text_alignment: Left -%}
+                              {%- endfor -%}
+                            {%- endfor -%}
+                          </product-list>
+                        </reveal-items>
+                      </scroll-carousel>
+                  
+                      <button is="prev-button" class="circle-button group" aria-controls="{{ scroll_area_id }}" disabled>
+                        <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+                        <span class="animated-arrow animated-arrow--reverse"></span>
+                      </button>
+              
+                      <button is="next-button" class="circle-button group" aria-controls="{{ scroll_area_id }}">
+                        <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+                        <span class="animated-arrow"></span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="link-to-coll">
+                    <a href="{{ link_url }}" >VIEW ALL</a>
+                  </div>
+
+
+
+
+
+                  
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </x-tabs>
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection Tabs",
+  "class": "shopify-section--collection-tabs",
+  "max_blocks": 3,
+  "settings": [
+      {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+      },
+      {
+      "type": "select",
+      "id": "content_size",
+      "label": "Content size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+          "value": "fill",
+          "label": "Fill page"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tab"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Tabs",
+      "blocks": [
+        {
+          "type": "tab"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- render 'product-card-boco', product: product, stacked: true, position:
+    forloop.index, background: #FFFFFF, text_color: #161616, show_badges: true, collection_linked:
+    content -%}"
+  to: "{%- render 'product-card-boco', product: product, stacked: true, position:
+    forloop.index, background: FFFFFF, text_color: renamed_variable_161616, show_badges:
+    true, collection_linked: content -%}"
+  position: 4029..4225
+- from: "{%- render 'product-card-placeholder', stacked: true, placeholder_image:
+    placeholder_image, background: #FFFFFF, text_color: #161616, text_alignment: Left
+    -%}"
+  to: "{%- render 'product-card-placeholder', stacked: true, placeholder_image: placeholder_image,
+    background: FFFFFF, text_color: renamed_variable_161616, text_alignment: Left
+    -%}"
+  position: 4485..4658
+{%- endcomment -%}

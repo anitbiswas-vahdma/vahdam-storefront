@@ -1,0 +1,131 @@
+<script
+  async
+  src="https://cdn.nector.io/nector-static/no-cache/reward-widget/mainloader.min.js"
+  data-op="referral"
+  data-api_key="e4f138fcebab31fd186d5c89bd922d8e32395cf7ca88891bf9144264286d5baf"
+  data-customer_id="{{customer.id}}"
+  data-platform="shopify"
+></script>
+
+<style>
+  #nector-referral-page-container{
+    font-family: 'LAO MN' !important;
+  }
+</style>
+
+<script>
+let counter = 0;
+let interval_id = setInterval(() => {
+if (counter >= 400) {
+clearInterval(interval_id);
+interval_id = null;
+return;
+}
+
+counter++;
+
+const target_element_id = 'nector-referral-page-container';
+const target_element = document.getElementById(target_element_id);
+let shadow_root = target_element.shadowRoot;
+if (!shadow_root) {
+return;
+}
+
+const styles = `
+#nector-render-root > div > div > div.nector-referral-rewards-section.nector-referral-form.nector-referral-center > div > div.nector-referral-subtitle{
+font-weight:bold;
+}
+#faq > div.nector-referral-text{
+display:none
+}
+#faq{
+background-color: #FBF5EA  !important;
+padding: 48px 16px;
+gap: 21px;
+}
+#faq > div.nector-faq-container > div > div > h2 > button{
+background-color: transparent !important;
+}
+#faq > div.nector-faq-container > div > div > div{
+background-color: transparent !important;
+}
+
+#faq .accordion-item {
+border: unset;
+background: #fff;
+padding: 13px 31px;
+}
+#faq .accordion-button:focus {
+box-shadow: unset;
+}
+.nector-referral-rewards-faq .nector-faq-container {
+max-width: 1440px;
+width: 100%;
+margin: 0 auto;
+}
+#faq h2 {
+color: #ab8744;
+font-size: 28px;
+line-height: 34px;
+font-weight: 400;
+}
+.accordion-flush {
+max-width: unset !important;
+display: grid;
+gap: 10px;
+}
+.nector-faq-container .accordion-button {
+padding: 0 !important;
+}
+.nector-referral-text {
+font-size: 14px;
+line-height: 20px;
+font-family: Proxima Nova Sb !important;
+color: #211e1f;
+}
+.accordion-button:not(.collapsed) {
+box-shadow: unset;
+}
+.nector-faq-container .accordion-flush .accordion-collapse {
+background: transparent;
+}
+.nector-referral-pretext {
+font-family: Proxima Nova Rg !important;
+color: #211e1f;
+font-size: 14px;
+}
+
+@media screen and (min-width: 700px) {
+    #faq {
+        padding: 80px 120px;
+        gap: 28px;
+    }
+    #faq h2 {
+        font-size: 45px;
+        line-height: 1;
+    }
+    .accordion-flush {
+        gap: 28px;
+    }
+    #faq .accordion-item {
+        padding: 28px 100px;
+    }
+    .nector-referral-text {
+        font-size: 18px;
+        line-height: 23px;
+    }
+    .nector-referral-pretext {
+        font-size: 18px;
+    }
+
+}
+`;
+
+const style_element = document.createElement('style');
+style_element.appendChild(document.createTextNode(styles.trim()));
+shadow_root.appendChild(style_element);
+
+clearInterval(interval_id);
+interval_id = null;
+}, 200);
+</script>

@@ -1,0 +1,49 @@
+{% comment %} <script type='text/template' id='wizzy-search-pagination' wizzy-override>
+    <div class="wizzy-pagination-container">
+        <ul class="wizzy-pagination-list">
+            <li class="[[^isPrevActive]]inactive[[/isPrevActive]] pagination-arrow previous-arrow"><a href="#"><span
+                            class="text">&laquo;</span></a></li>
+            [[#items]]
+            <li class="[[#isSelected]]active[[/isSelected]] [[customClass]]" title="[[ value ]]" data-page="[[value]]"><a href="#"><span
+                            class="text">[[ value ]]</span></a></li>
+            [[/items]]
+            <li class="[[^isNextActive]]inactive[[/isNextActive]] pagination-arrow next-arrow"><a href="#"><span class="text-mobile">View More</span></a></li>
+        </ul>
+    </div>
+</script>  {% endcomment %}
+
+<script>
+  (function () {
+    var loading = false;
+    var ticking = false;
+    var OFFSET = 600; // start loading this many px before the bottom
+
+    function loadNext() {
+      var container = document.querySelector('.wizzy-pagination-container');
+      if (!container || loading) return;
+
+      var top = container.getBoundingClientRect().top;
+      if (top > window.innerHeight + OFFSET) return;
+
+      var link = container.querySelector('.next-arrow:not(.inactive) a');
+      if (!link) return; // last page
+
+      loading = true;
+      // Stop the "#" link from jumping the page to the top
+      link.addEventListener('click', function (e) { e.preventDefault(); }, { once: true });
+      link.click();
+
+      // Allow the next load after Wizzy has re-rendered
+      setTimeout(function () { loading = false; ticking = false; loadNext(); }, 1200);
+    }
+
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        loadNext();
+      });
+    }, { passive: true });
+  })();
+</script>

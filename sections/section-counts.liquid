@@ -1,0 +1,364 @@
+ {% if template.suffix == 'ashwagandha-coffe-new-pg' %}
+    <style>
+      .counts-section{
+        padding: 32px 16px !important;
+      }
+      .counts-section .icon-text{
+        display: none;
+      }
+      @media screen and (min-width: 700px){
+        .counts-section{
+          padding: 48px 80px !important;
+        }
+      }
+    </style>
+  {% endif %}
+  
+{% if section.blocks.size > 0 %}
+  <style>
+    .vib-unique-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+        z-index: 999; /* Adjust to ensure it is behind the popup */
+        display: none; /* Initially hidden */
+      }
+
+      body.no-scroll {
+        overflow: hidden; /* Prevent scrolling */
+      }
+     #shopify-section-{{ section.id }}{
+       padding: 48px 16px;
+       background: #FFF !important;
+       max-width: 1440px;
+       margin: 0 auto;
+     }
+    .rich-text__buttons{
+    display: flex;
+    justify-content: center;
+  }
+  .rich-text__buttons .bottom-btn{
+    display: flex;
+    padding: 16px 48px;
+    justify-content: center;
+    align-items: center;
+    background: #AB8744;
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1; /* 135% */
+    }
+    .bottom-popup{
+      padding: 0;
+      background: transparent;;
+      border: none;
+    }
+    .bottom-popup .popup-iner{
+      position: relative;
+      padding: 7px;
+      /* height: 100%; */
+    }
+    /* .bottom-popup .popup-iner .sub-inner-div{
+      height: 100%;
+    }
+    .bottom-popup .popup-iner .sub-inner-div img{
+      height: 100%;
+      object-fit: fill;
+    } */
+    .bottom-popup .popup-iner .close-popup, .popup-one{
+      position: absolute;
+      right: 0;
+      top: 0px;
+      background: #d9b46d;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 50%;
+    }
+    .popup-one{
+       right: -10px;
+      top: -16px;
+    }
+    .logo-text-item img{
+      width: 39px !important;
+    }
+     @media screen and (min-width: 700px){
+       #shopify-section-{{ section.id }}{
+         padding: 80px;
+       }
+     .bottom-popup{
+       padding: 50px;
+     }
+     }
+  </style>
+
+  <div class="section_counts">
+    <div class="inner-container">
+      <div class="text_content">
+        <h5>{{ section.settings.sub_heading }}</h5>
+        <h1>{{ section.settings.heading }}</h1>
+      </div>
+      <div class="icon-text">
+        <div class="icon-with-text">
+          {% if section.settings.icon_img != blank %}
+          <img src="{{ section.settings.icon_img | image_url: width: 240, height: 195 }}" loading="lazy" class="" alt="Icon" width="240px" height="195px" style="aspect-ratio: 240 / 195;">
+          {% endif %}
+          <p>{{ section.settings.icon_text }}</p>
+        </div>
+        <div class="icon-with-text">
+          {% if section.settings.icon_img2 != blank %}
+          <img src="{{ section.settings.icon_img2 | image_url: width: 240, height: 195 }}" loading="lazy" class="" alt="Icon" width="240px" height="195px" style="aspect-ratio: 240 / 195;">
+          {% endif %}
+          <p>{{ section.settings.icon_text1 }}</p>
+        </div>
+      </div>
+      <div class="grid-container-new-pdp">
+        {% for block in section.blocks %}
+          {% if block.type == 'block' %}
+            <div class="inner-content-new-pdp">
+              <div class="inner-text-content">
+                <div class="product-heading">
+                  <h5>{{ block.settings.block_heading }}</h5>
+                  {% if block.settings.block_subheading != blank %}
+                    <p>{{ block.settings.block_subheading }}</p>
+                  {% endif %}
+                </div>
+                <div class="long-info">
+                  <p class="inner-text-middle-content">{{ block.settings.block_text | strip_html }}</p>
+                </div>
+                <a class="learn-more" href="javascript:void(0);" data-popup-id="popup-{{ forloop.index }}"
+                  >Learn More</a
+                >
+              </div>
+              <div class="img-box" data-img="{{ block.settings.grid_img | image_url: width: 240, height: 195 }}">
+              </div>
+            </div>
+            <div class="popup" id="popup-{{ forloop.index }}" style="display: none;">
+              <div class="new-pop-div">
+                <div class="inner-text-content">
+                  <div class="product-heading">
+                    <h5>{{ block.settings.block_heading }}</h5>
+                    {% if block.settings.block_subheading != blank %}
+                      <p>{{ block.settings.block_subheading }}</p>
+                    {% endif %}
+                  </div>
+                  <div>
+                    <p class="inner-text-middle-content">{{ block.settings.popup_text | strip_html }}</p>
+                  </div>
+                </div>
+                {% if block.settings.anything.benefits.value != blank %}
+                  <div class="more-info">
+                    <p class="benifit-text">The Real Health Benefits</p>
+                    <div class="logo-text">
+                      {%- for single in block.settings.anything.benefits.value -%}
+                        <div class="logo-text-item">
+                          <img src="{{ single.icon | image_url: width: 240, height: 195 }}" loading="lazy" width="240px" height="195px" style="aspect-ratio: 240 / 195;">
+                          <p>{{ single.title }}</p>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+              <div class="popup-img img-box" data-img="{{ block.settings.grid_img | image_url: width: 240, height: 195 }}">
+              </div>
+              <button class="close-popup popup-one" data-popup-id="popup-{{ forloop.index }}">✖</button>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="rich-text__buttons">
+        <a class="learn-more bottom-btn" href="javascript:void(0);" data-popup-id="popup-{{ forloop.index }}">
+          {{- section.settings.button_label -}}
+        </a>
+      </div>
+      <div class="popup bottom-popup" id="popup-{{ forloop.index }}" style="display: none;">
+        <div class="popup-iner">
+          <div class="sub-inner-div">
+            {% if section.settings['pp-i'] != blank %}
+              <img src="{{ section.settings.pp-i | img_url: 'original' }}" loading="lazy" width="100%" height="100%">
+            {% endif %}
+          </div>
+          <button class="close-popup" data-popup-id="popup-{{ forloop.index }}">✖</button>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+<script>
+     document.addEventListener("DOMContentLoaded", function () {
+    var loaded = false;
+
+    function loadLazyVideo() {
+      if (loaded) return;
+      loaded = true;
+
+      // Select all review-videos divs
+      var wrappers = document.querySelectorAll(".img-box");
+      wrappers.forEach(function(wrapper) {
+        var videoSrc = wrapper.getAttribute("data-img");
+        if(videoSrc) {
+          wrapper.innerHTML = `
+          <img src="${videoSrc}" 
+          loading="lazy" 
+          class="" 
+          alt="Icon" 
+          width="240px" 
+          height="195px" 
+          style="aspect-ratio: 240 / 195;">
+          `;
+        }
+      });
+
+      // Remove event listeners
+      interactionEvents.forEach(event =>
+        window.removeEventListener(event, loadLazyVideo)
+      );
+    }
+
+    const interactionEvents = ['scroll', 'mousemove', 'touchstart', 'keydown'];
+    interactionEvents.forEach(event =>
+      window.addEventListener(event, loadLazyVideo, { once: true })
+    );
+  });
+  </script>
+{% schema %}
+{
+  "name": "Text with Image New-pdp",
+  "class": "shopify-section--text-with-icons counts-section",
+  "settings": [
+    {
+    "type": "text",
+    "id": "sub_heading",
+    "label": "Sub Heading",
+  },
+     {
+    "type": "text",
+    "id": "heading",
+    "label": "Heading",
+  },
+    {
+    "type": "image_picker",
+    "id": "icon_img",
+    "label": "Icon Text",
+  },
+     {
+    "type": "text",
+    "id": "icon_text",
+    "label": "Icon Text I",
+  },
+    {
+    "type": "image_picker",
+    "id": "icon_img2",
+    "label": "Icon Text",
+  },
+    {
+    "type": "text",
+    "id": "icon_text1",
+    "label": "Icon Text II",
+  },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "btn-text"
+    },
+    {
+      "type": "image_picker",
+      "id": "pp-i",
+      "label": "img"
+    }
+  ],
+ "blocks": [
+  {
+    "type": "block",
+    "name": "Block",
+    "settings": [
+        {
+          "type": "text",
+          "id": "block_heading",
+          "label": "Heading",
+        },
+            {
+          "type": "text",
+          "id": "block_subheading",
+          "label": "SubHeading",
+        },
+             {
+          "type": "richtext",
+          "id": "block_text",
+          "label": "Info",
+        },
+            {
+          "type": "image_picker",
+          "id": "grid_img",
+          "label": "Grid Image",
+        },
+        {
+          "type": "richtext",
+          "id": "popup_text",
+          "label": "Long Discription",
+        },
+        {
+          "type": "metaobject",
+          "metaobject_type": "ash_ingredients",
+          "id": "anything",
+          "label": "Benefits"
+        }
+    ]
+  }
+ ],
+   "presets": [
+  {
+    "name": "Text with Image New-pdp",
+    "settings": {}
+  }
+]
+}
+{% endschema %}
+
+{% javascript %}
+   document.addEventListener("DOMContentLoaded", function () {
+    // Create overlay element
+    const overlay = document.createElement("div");
+    overlay.classList.add("vib-unique-overlay");
+    document.body.appendChild(overlay);
+
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".learn-more");
+      const close = event.target.closest(".close-popup");
+      const activePopup = document.querySelector(".popup.active-popup");
+
+      // Show popup
+      if (button) {
+        const popup = document.getElementById(button.dataset.popupId);
+        if (popup) {
+          popup.style.display = "flex";
+          popup.classList.add("active-popup");
+          overlay.style.display = "block"; // Show overlay
+          document.body.classList.add("no-scroll"); // Disable scrolling
+        }
+      }
+
+      // Close popup
+      else if (close) {
+        const popup = document.getElementById(close.dataset.popupId);
+        if (popup) {
+          popup.style.display = "none";
+          popup.classList.remove("active-popup");
+          overlay.style.display = "none"; // Hide overlay
+          document.body.classList.remove("no-scroll"); // Enable scrolling
+        }
+      }
+
+      // Close popup on outside click
+      else if (activePopup && !activePopup.contains(event.target)) {
+        activePopup.style.display = "none";
+        activePopup.classList.remove("active-popup");
+        overlay.style.display = "none"; // Hide overlay
+        document.body.classList.remove("no-scroll"); // Enable scrolling
+      }
+    });
+  });
+{% endjavascript %}

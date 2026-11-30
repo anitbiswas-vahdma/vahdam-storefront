@@ -1,0 +1,532 @@
+<style>
+.teach-me-event{
+  max-width: unset;
+}
+.teach-me-event .section {
+  padding: 0;
+  background: #FBF5EA;
+}
+.teach-me-event .section .section-stack{
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.teach-me-event .section .section-header{
+  justify-items: center;
+}
+.teach-me-event .section .section-header .subheading{
+  font-weight: 600 !important;
+  text-transform: uppercase;
+}
+.teach-me-event .section .section-header .prose{
+  gap: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.teach-me-event .section .section-header .prose h2{
+  color: #AB8744;
+  margin: 0;
+  font-family: Lao MN !important;
+}
+.teach-me-event .section .top-container{
+  display: flex;
+  gap: 0;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.teach-me-event .section .top-container .right-img{
+  max-width: none;
+  width: 100%;
+  min-width: 200px;
+}
+.teach-me-event .section .top-container .right-img img{
+  width: 100%;
+}
+.teach-me-event .section .top-container .program-container {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 48px 32px;
+  gap: 32px;
+}
+.teach-me-event .section .top-container .program-container .heading-tab{
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.teach-me-event .section .top-container .program-container .tabs {
+  display: flex;
+  /* justify-content: space-between; */
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+}
+
+.teach-me-event .section .top-container .program-container .tabs .tab {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px; /* 128.571% */
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.teach-me-event .section .top-container .program-container .tabs .tab.active {
+  color: #161616;
+  border-bottom: 2px solid #000;
+}
+
+.teach-me-event .section .top-container .program-container .tabs .tab.inactive {
+  color: #AB8744;
+  opacity: 0.4;
+}
+
+.teach-me-event .section .top-container .program-container .tab-content {
+  display: none;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.teach-me-event .section .top-container .program-container .tab-content.active {
+  display: flex;
+}
+
+.teach-me-event .section .top-container .program-container .tab-content .description p{
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+}
+
+.teach-me-event .section .top-container .program-container .tab-content .icons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.teach-me-event .section .top-container .program-container .tab-content .icon-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  max-width: none;
+  text-align: left;
+}
+
+.teach-me-event .section .top-container .program-container .tab-content .icon-item img {
+  width: 40px;
+  height: 40px;
+}
+.teach-me-event .section .bottom{
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.teach-me-event .section .bottom .bottom-box{
+  display: flex;
+  gap: 8px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+.teach-me-event .section .bottom .bottom-images img{
+  max-width: 151px;
+}
+@media screen and (min-width: 700px){
+  .teach-me-event .section {
+    padding: 80px 120px 48px 120px;
+  }
+  .teach-me-event .section .section-header{
+    justify-items: left;
+  }
+  .teach-me-event .section .section-header .prose{
+    gap:24px !important;
+    text-align: left;
+  }
+  .teach-me-event .section .top-container{
+    gap: 100px;
+    flex-direction: row; 
+  }
+  .teach-me-event .section .top-container .right-img{
+    max-width: none;
+    width: 100%;
+  }
+  .teach-me-event .section .top-container .right-img .des{
+    display: block;
+  }
+  .teach-me-event .section .top-container .right-img .mob{
+    display: none;
+  }
+  .teach-me-event .section .top-container .program-container{
+    gap: 48px;
+    padding: 40px 0;
+    max-width: 550px;
+  }
+  .teach-me-event .section .top-container .program-container .tab-content{
+    gap: 24px
+  }
+  .teach-me-event .section .top-container .program-container .tabs{
+    gap: 32px;
+    justify-content: normal;
+  }
+  .teach-me-event .section .top-container .program-container .tabs .tab{
+    font-size: 18px;
+    line-height: 27px; /* 150% */
+    letter-spacing: 1.8px;
+  }
+  .teach-me-event .section .top-container .program-container .tab-content .description p {
+    font-size: 18px;
+    line-height: 23px;
+    text-align: left;
+  }
+  .teach-me-event .section .top-container .program-container .tab-content .icon-item{
+    font-size: 18px;
+    line-height: 23px;
+    max-width: 179px;
+  }
+  .teach-me-event .section .top-container .program-container .tab-content .icon-item img {
+    width: 45px;
+    height: 45px;
+  }
+  .teach-me-event .section .bottom .bottom-images img{
+    max-width: 233px;
+  }
+
+}
+@media screen and (max-width: 1000px){
+  .teach-me-event .section .top-container .program-container .tab-content .icons{
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+    justify-content: normal;
+  }
+}
+@media screen and (max-width: 700px){
+  .teach-me-event .section .section-header .subheading{
+    line-height: 18px !important;
+  }
+  .teach-me-event .section .section-header .prose h2{
+    line-height: 32px !important;
+  }
+  .teach-me-event .section .top-container .program-container .tab-content .icons{
+    padding: 0 48px;
+  }
+   .teach-me-event .section .top-container .right-img .des{
+    display: none;
+  }
+  .teach-me-event .section .top-container .right-img .mob{
+    display: block;
+  }
+}
+</style>
+
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    <div class="top-container">
+      <div class="program-container">
+        <div class="heading-tab">
+          {%- render 'section-header',
+            subheading: section.settings.subheading,
+            heading: section.settings.title,
+            heading_color: section.settings.heading_color,
+            heading_gradient: section.settings.heading_gradient,
+            content: section.settings.content,
+            link_text: section.settings.link_text,
+            link_url: section.settings.link_url
+          -%}
+  
+          <div class="tabs">
+            <div class="tab active" data-tab="achieve">{{ section.settings['tab1-text'] }}</div>
+            <div class="tab inactive" data-tab="ascend">{{ section.settings['tab2-text'] }}</div>
+            <div class="tab inactive" data-tab="new">{{ section.settings['tab3-text'] }}</div>
+          </div>
+        </div>
+        <div class="tab-content active" id="achieve">
+          <div class="description">
+            {{ section.settings['tab1-content'] }}
+          </div>
+          <div class="icons">
+            <div class="icon-item">
+              {% if  section.settings.tab1-img1 != blank %}
+                <img src="{{ section.settings.tab1-img1 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab1-itxt1'] }}</p>
+            </div>
+            <div class="icon-item">
+              {% if  section.settings.tab1-img2 != blank %}
+                <img src="{{ section.settings.tab1-img2 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab1-itxt2'] }}</p>
+            </div>
+            <div class="icon-item">
+              {% if  section.settings.tab1-img3 != blank %}
+                <img src="{{ section.settings.tab1-img3 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab1-itxt3'] }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="ascend">
+          <div class="description">
+            {{ section.settings['tab2-content'] }}
+          </div>
+          <div class="icons">
+            <div class="icon-item">
+              {% if  section.settings.tab2-img1 != blank %}
+                <img src="{{ section.settings.tab2-img1 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab2-itxt1'] }}</p>
+            </div>
+            <div class="icon-item">
+              {% if  section.settings.tab2-img2 != blank %}
+                <img src="{{ section.settings.tab2-img2 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab2-itxt2'] }}</p>
+            </div>
+            <div class="icon-item">
+              {% if  section.settings.tab2-img3 != blank %}
+                <img src="{{ section.settings.tab2-img3 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab2-itxt3'] }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="new">
+          <div class="description">
+            {{ section.settings['tab3-content'] }}
+          </div>
+          <div class="icons">
+            <div class="icon-item">
+              {% if  section.settings.tab3-img1 != blank %}
+                <img src="{{ section.settings.tab3-img1 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab3-itxt1'] }}</p>
+            </div>
+            <div class="icon-item">
+              {% if  section.settings.tab3-img2 != blank %}
+                <img src="{{ section.settings.tab3-img2 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab3-itxt2'] }}</p>
+            </div>
+            <div class="icon-item">
+              {% if  section.settings.tab3-img3 != blank %}
+                <img src="{{ section.settings.tab3-img3 | img_url: 'original' }}">
+              {% endif %}
+              <p>{{ section.settings['tab3-itxt3'] }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% if section.settings.right-img != blank %}
+        <div class="right-img">
+          <img class="des" src="{{ section.settings.right-img | img_url:'original' }}">
+          <img class="mob" src="{{ section.settings.mright-img | img_url:'original' }}">
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="bottom">
+      <div class="bottom-box">
+      {% for block in section.blocks %}
+        <div class="bottom-images">
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | img_url: 'original' }}">
+          {% endif %}
+        </div>
+      {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Remove active from all
+      tabs.forEach(t => t.classList.remove('active'));
+      tabs.forEach(t => t.classList.add('inactive'));
+      contents.forEach(c => c.classList.remove('active'));
+
+      // Add to selected
+      tab.classList.add('active');
+      tab.classList.remove('inactive');
+      const target = tab.getAttribute('data-tab');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "techme-program-section",
+  "class": "teach-me-event",
+  "tag": "section",
+  "settings": [
+     {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Testimonials"
+    },
+    {
+      "type": "text",
+      "id": "tab1-text",
+      "label": "tab1 text"
+    },
+    {
+      "type": "richtext",
+      "id": "tab1-content",
+      "label": "tab1 content"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab1-img1",
+      "label": "tab1 icon1"
+    },
+    {
+      "type": "text",
+      "id": "tab1-itxt1",
+      "label": "tab1 icon-text1"
+    },
+     {
+      "type": "image_picker",
+      "id": "tab1-img2",
+      "label": "tab1 icon2"
+    },
+    {
+      "type": "text",
+      "id": "tab1-itxt2",
+      "label": "tab1 icon-text2"
+    },
+     {
+      "type": "image_picker",
+      "id": "tab1-img3",
+      "label": "tab1 icon3"
+    },
+    {
+      "type": "text",
+      "id": "tab1-itxt3",
+      "label": "tab1 icon-text3"
+    },
+    {
+      "type": "text",
+      "id": "tab2-text",
+      "label": "tab2 text"
+    },
+    {
+      "type": "richtext",
+      "id": "tab2-content",
+      "label": "tab2 content"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab2-img1",
+      "label": "tab2 icon1"
+    },
+    {
+      "type": "text",
+      "id": "tab2-itxt1",
+      "label": "tab2 icon-text1"
+    },
+     {
+      "type": "image_picker",
+      "id": "tab2-img2",
+      "label": "tab2 icon2"
+    },
+    {
+      "type": "text",
+      "id": "tab2-itxt2",
+      "label": "tab2 icon-text2"
+    },
+     {
+      "type": "image_picker",
+      "id": "tab2-img3",
+      "label": "tab2 icon3"
+    },
+    {
+      "type": "text",
+      "id": "tab2-itxt3",
+      "label": "tab2 icon-text3"
+    },
+     {
+      "type": "text",
+      "id": "tab3-text",
+      "label": "tab3 text"
+    },
+    {
+      "type": "richtext",
+      "id": "tab3-content",
+      "label": "tab3 content"
+    },
+    {
+      "type": "image_picker",
+      "id": "tab3-img1",
+      "label": "tab3 icon1"
+    },
+    {
+      "type": "text",
+      "id": "tab3-itxt1",
+      "label": "tab3 icon-text1"
+    },
+     {
+      "type": "image_picker",
+      "id": "tab3-img2",
+      "label": "tab3 icon2"
+    },
+    {
+      "type": "text",
+      "id": "tab3-itxt2",
+      "label": "tab3 icon-text2"
+    },
+     {
+      "type": "image_picker",
+      "id": "tab3-img3",
+      "label": "tab3 icon3"
+    },
+    {
+      "type": "text",
+      "id": "tab3-itxt3",
+      "label": "tab3 icon-text3"
+    },    
+    {
+      "type": "image_picker",
+      "id": "right-img",
+      "label": "deskto right image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mright-img",
+      "label": "mobile right image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "block",
+      "name": "image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Student Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "techme-program-section"
+    }
+  ]
+}
+{% endschema %}

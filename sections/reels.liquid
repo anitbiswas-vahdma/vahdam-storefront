@@ -1,0 +1,238 @@
+{%- render 'section-spacing-collapsing' -%}
+
+<style>
+  .shopify-section--reels .carousel-container {
+    /* display: flex; */
+    overflow-x: auto;
+    /* -webkit-overflow-scrolling: touch; */
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+    width: 100%;
+    justify-content: center;
+  }
+  .shopify-section--reels .carousel {
+    display: flex;
+  }
+  .shopify-section--reels .carousel-container::-webkit-scrollbar, .shopify-section--reels .carousel::-webkit-scrollbar {
+    display: none;
+  }
+  .shopify-section--reels .carousel-item {
+    flex: 0 0 auto;
+    width: 200px;
+    position: relative;
+    box-sizing: border-box;
+  }
+  .shopify-section--reels .carousel-item:first-child {
+    margin-left: 21px;
+  }
+  .shopify-section--reels .carousel-item:last-child {
+    margin-right: 21px;
+  }
+  .shopify-section--reels .thumbnail, .shopify-section--reels .video-container {
+    width: 200px;
+    height: auto;
+    display: block;
+    position: relative;
+  }
+  .shopify-section--reels .video-container {
+    display: none;
+  }
+  .shopify-section--reels .video-container video {
+    border-radius: 12.3px;
+  }
+  .shopify-section--reels .thumbnail img {
+    width: 100%;
+    cursor: pointer;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 12.3px;
+  }
+  .shopify-section--reels .play-pause-button {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .shopify-section--reels .text-below h3 {
+    margin: 13px 0 7px;
+    font-size: 14px;
+    color: #AB8744;
+    line-height: 20px;
+  }
+  .shopify-section--reels .text-below p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .shopify-section--reels .text-below p.handle {
+    margin-bottom: 14px;
+  }
+  .shopify-section--reels .carousel {
+    column-gap: 21px;
+  }
+  
+  @media screen and (min-width: 700px) {
+    .shopify-section--reels .carousel-item, .shopify-section--reels .thumbnail, .shopify-section--reels .video-container {
+      width: 285px;
+    }
+    .shopify-section--reels .carousel {
+      column-gap: 48px;
+    }
+    .shopify-section--reels .carousel-item:first-child {
+      margin-left: unset;
+    }
+    .shopify-section--reels .carousel-item:last-child {
+      margin-right: unset;
+    }
+    .shopify-section--reels .text-below h3 {
+      margin: 24px 0 0;
+      font-size: 18px;
+      line-height: 23px;
+    }
+    .shopify-section--reels .text-below p {
+      font-size: 18px;
+      line-height: 23px;
+    }
+    .shopify-section--reels .text-below p.handle {
+      margin-bottom: 8px;
+    }
+  }
+
+  @media screen and (min-width: 1440px) {
+    .shopify-section--reels .carousel-container {
+      display: grid;
+    }
+  }
+</style>
+<script>
+  function showVideo(element) {
+    var carouselItem = element.closest('.carousel-item');
+    var thumbnail = carouselItem.querySelector('.thumbnail');
+    var videoContainer = carouselItem.querySelector('.video-container');
+    var video = carouselItem.querySelector('video');
+
+    thumbnail.style.display = 'none';
+    videoContainer.style.display = 'block';
+    video.play();
+  }
+</script>
+{% if template.name == "product" %}                          
+  <hr style="color: #D1C4AA;" class="image-icon-text-border">
+{% endif %} 
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    {%- render 'section-header', subheading: section.settings.subtitle, heading: section.settings.title -%}
+
+    <div class="carousel-container">
+        <div class="carousel" id="carousel">
+          {% for block in section.blocks %}
+            <div class="carousel-item">
+                <div class="thumbnail">
+                    <img src="/cdn/shop/{{ block.settings.thumbnail }}" alt="Thumbnail 1" onclick="showVideo(this)">
+                    <button class="play-pause-button" onclick="showVideo(this)">
+                      <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="33.9168" cy="33.5384" r="33.5164" fill="white" fill-opacity="0.38"/>
+                        <path d="M26.8881 26.3418C26.8678 24.7613 28.5661 23.7515 29.9451 24.5243L42.4307 31.521C43.8096 32.2938 43.8349 34.2694 42.4763 35.0772L30.1741 42.3917C28.8154 43.1995 27.0918 42.2336 27.0715 40.6531L26.8881 26.3418Z" fill="#AB8744"/>
+                      </svg>
+                    </button>
+                </div>
+                <div class="video-container">
+                    <video src="{{ block.settings.video.sources[1].url }}" controls></video>
+                </div>
+                <div class="text-below">
+                    <h3>{{ block.settings.title }}</h3>
+                    <p class="handle">{{ block.settings.handle }}</p>
+                    <p>‘’{{ block.settings.body }}‘’</p>
+                </div>
+              </div>
+          {% endfor %}      
+        </div>
+    </div>
+  </div>
+</div>
+{% if template.name == "product" %}                          
+  <hr style="color: #D1C4AA;" class="image-icon-text-border">
+{% endif %}                          
+
+
+
+{% schema %}
+{
+  "name": "Reels/Shorts",
+  "class": "shopify-section--reels",
+  "tag": "section",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "LOVED BY EVERYONE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "250,000+ Reviews (4.6/5 Stars)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "handle",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Must be 1080x1920"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail",
+          "info": "Must be 1080x1920"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Handle",
+          "default": "@handle"
+        },
+        {
+          "type": "text",
+          "id": "body",
+          "label": "Body Content",
+          "default": "Content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reels/Shorts",
+      "blocks": [
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

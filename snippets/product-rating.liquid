@@ -1,0 +1,71 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+PRODUCT RATING
+----------------------------------------------------------------------------------------------------------------------
+
+This component generates a review badge from the product metafields information.
+
+********************************************
+Supported variables
+********************************************
+
+* product: the product from which reviews are extracted
+* show_empty: if set to true, the theme shows a 0.0 if there are no rating yet
+* show_placeholder: if set to true, show random value (useful for the product card placeholder)
+* display_mode: either "rating" (e.g.: 3.5) or "count" (e.g.: 4 reviews). Default to "rating" if none is passed
+* class: extra class to add
+{%- endcomment -%}
+
+{%- assign rating_max = 5 -%}
+
+{%- if product.metafields.reviews.rating.value != blank -%}
+  {%- assign rating_value = product.metafields.reviews.rating.value.rating | round: 1 -%}
+  {%- assign rating_count = product.metafields.reviews.rating_count.value -%}
+  {%- assign rating_max = product.metafields.reviews.rating.value.scale_max -%}
+{%- elsif show_empty -%}
+  {%- assign rating_value = 0.0 -%}
+  {%- assign rating_count = 0 -%}
+{%- elsif show_placeholder -%}
+  {%- assign rating_value = 4.5 -%}
+  {%- assign rating_count = 2 -%}
+{%- else -%}
+  {%- assign hide_rating = true -%}
+{%- endif -%}
+{%- unless hide_rating -%}
+  {%- if request.page_type == 'product' and block != blank -%}
+    {%- assign is_main_product = true -%}
+  {%- endif -%}
+
+  {%- if rating_style == 'badge' -%}
+
+    {%- if show_rating -%}
+      {%- assign badge_value = product.metafields.reviews.rating.value.rating | round: 2 -%}
+      <div class="rating-badge">
+        <span class="rating-badge__score">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="#ab8744" aria-hidden="true">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          <span>{{ badge_value }}</span>
+        </span>
+
+        {%- if rating_count != blank and rating_count > 0 -%}
+          <span class="rating-badge__divider"></span>
+          <span class="rating-badge__count">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill="#1f9d55"/>
+              <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ rating_count }}</span>
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+  {%- else -%}
+
+    <script src="https://cdn-widgetsrepository.yotpo.com/v1/loader/nULz3c4cbjU7NEqLKreeoyIyIP4L5pnrZ53k1952" async></script>
+    <div class="yotpo-widget-instance" data-yotpo-instance-id="1265244" data-yotpo-product-id="{{product.id}}" data-yotpo-cart-product-id="{{item.product.id}}" data-yotpo-section-id="{{template.name}}"></div>
+
+  {%- endif -%}
+
+{%- endunless -%}

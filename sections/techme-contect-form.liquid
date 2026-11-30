@@ -1,0 +1,235 @@
+<style>
+.techme-form .section{
+  padding: 48px 32px;
+}
+.techme-form .section .section-header{
+  justify-content: center;
+}
+ .techme-form .section .section-stack{
+   justify-items: center;
+    text-align: center;
+   gap: 24px;
+ }
+.techme-form .section .section-stack .content p{
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.techme-form .section .section-header .subheading{
+font-weight: 600;
+  font-size: 14px;
+line-height: 18px; /* 128.571% */
+letter-spacing: 1.4px;
+text-transform: uppercase;
+}
+.techme-form .section .section-header h2{
+  font-size: 28px;
+font-weight: 400;
+line-height: 32px;
+}
+.techme-form .section .section-header .prose{
+  gap: 16px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.techme-form .section .section-header .prose h2{
+  color: #AB8744;
+  font-family: Lao MN !important;
+  margin: 0;
+}
+
+.techme-form .section .section-stack__main{
+  max-width: 700px;
+  width: 100%;
+}
+.techme-form .section .section-stack__main .contact-form{
+   padding: 0;
+   background: transparent;
+}
+.techme-form .section .section-stack__main .contact-form form{
+  gap: 24px;
+}
+.techme-form .section .section-stack__main .contact-form .justify-self-start{
+  justify-self: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.techme-form .section .section-stack__main .contact-form .justify-self-start .button{
+  padding: 0;
+  max-width: 329px;
+  background: #AB8744;
+  height: 51px;
+  width: 100%;
+}
+ .techme-form .section .section-stack__main .contact-form .justify-self-start .button div{
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 50px;
+  text-transform: uppercase;
+ }
+ .techme-form .section .section-stack__main .contact-form .input-row, .techme-form .section .section-stack__main .contact-form .fieldset{
+   gap: 12px;
+ }
+.techme-form .section .section-stack__main .contact-form .fieldset .form-control .input, .techme-form .section .section-stack__main .contact-form .fieldset .form-control .textarea{
+  padding: 24px;
+  background: #FBF5EA;
+  border-radius: 0;
+  border: none;
+}
+@media screen and (min-width: 700px){
+  .techme-form .section{
+    padding: 80px 160px;
+  }
+  .techme-form .section .section-stack .content p{
+  font-size: 18px;
+  line-height: 23px;
+}
+   .techme-form .section .section-header .prose{
+    gap:24px !important;
+  }
+  .techme-form .section .section-header .subheading{
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 1.8px;
+  }
+  .techme-form .section .section-header h2{
+    font-size: 45px;
+    font-weight: 400;
+    line-height: 45px;
+  }
+  .techme-form .section .section-stack{
+    gap: 48px;
+  }
+  .techme-form .section .section-stack__main .contact-form .fieldset .form-control .textarea{
+    padding: 16px 24px;
+  }
+  .techme-form .section .section-stack__main .contact-form form{
+    gap: 48px;
+  }
+  .techme-form .section .section-stack__main .contact-form .input-row, .techme-form .section .section-stack__main .contact-form .fieldset{
+     gap: 16px;
+ }
+ .techme-form .section .section-stack__main .contact-form .justify-self-start .button{
+    width: 284px;
+    height: 51px;
+   max-width: none;
+  }
+}
+@media screen and (max-width: 700px){
+  .techme-form .section .section-header .subheading{
+     line-height: 18px !important;
+  }
+  .techme-form .section .section-header .prose h2{
+    line-height: 32px !important;
+  }
+}
+</style>
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, link_text: section.settings.link_text, link_url: section.settings.link_url -%}
+    <div class="content">
+      {{ section.settings.form-content }}
+    </div>
+     <div class="section-stack__main">
+      <div {% render 'surface', class: 'contact-form rounded', background: section.settings.contact_background, text_color: section.settings.contact_text_color, background_fallback: 'bg-secondary' %}>
+        {%- capture contact_form_id -%}contact-form-{{ section.id }}{%- endcapture -%}
+
+        {%- form 'contact', id: contact_form_id, class: 'form' -%}
+          <div class="fieldset">
+            {%- if form.posted_successfully? -%}
+              {%- capture content -%}{{- 'contact.form.success_message' | t -}}{%- endcapture -%}
+              {%- render 'banner', status: 'success', content: content -%}
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              {%- capture content -%}{{ form.errors.translated_fields[form.errors.first] | capitalize }} {{ form.errors.messages[form.errors.first] }}{%- endcapture -%}
+              {%- render 'banner', status: 'error', content: content -%}
+            {%- endif -%}
+
+            <div class="input-row">
+              {%- capture label -%}{{ 'contact.form.name' | t }}{%- endcapture -%}
+              {%- render 'input', type: 'text', name: 'contact[name]', label: label, value: customer.name, required: true, autocomplete: 'name' -%}
+
+              {%- capture label -%}{{ 'contact.form.email' | t }}{%- endcapture -%}
+              {%- render 'input', type: 'email', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
+            </div>
+
+            {%- for block in section.blocks -%}
+              {%- assign field_title = block.settings.title -%}
+
+              {%- if field_title == blank -%}
+                {%- capture field_title -%}Custom field {% increment custom_field %}{%- endcapture -%}
+              {%- endif -%}
+
+              {%- capture name -%}contact[{{ field_title | escape }}]{%- endcapture -%}
+
+              {%- if block.type == 'text' -%}
+                {%- if block.settings.use_long_text -%}
+                  {%- render 'input', name: name, label: block.settings.title, required: block.settings.required, multiline: 4, block: block -%}
+                {%- else -%}
+                  {%- render 'input', type: 'text', name: name, label: block.settings.title, required: block.settings.required, block: block -%}
+                {%- endif -%}
+              {%- elsif block.type == 'dropdown' and block.settings.values != blank -%}
+                {%- assign values = block.settings.values | split: ',' -%}
+
+                {%- capture options -%}
+                  <option value="" disabled selected></option>
+                  {%- for value in values -%}
+                    <option value="{{ value | strip | escape }}">{{ value | strip | escape }}</option>
+                  {%- endfor -%}
+                {%- endcapture -%}
+
+                {%- render 'select', options: options, name: name, label: block.settings.title, required: true, block: block -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- capture label -%}{{ 'contact.form.message' | t }}{%- endcapture -%}
+            {%- render 'input', name: 'contact[body]', label: label, multiline: 4, required: true -%}
+          </div>
+
+          <div class="{% if text_position == 'center' %}justify-self-center{% else%}justify-self-start{% endif %}">
+            {%- capture button_content -%}{{ 'contact.form.submit' | t }}{%- endcapture -%}
+            {%- render 'button', content: button_content, type: 'submit', size: 'xl', background: section.settings.button_background, text_color: section.settings.button_text_color -%}
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+    <div>
+      
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "techmme-contect-form",
+    "class": "techme-form",
+    "settings": [
+       {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Testimonials"
+    },
+    {
+      "type": "richtext",
+      "id": "form-content",
+      "label": "content",
+      "default":"<p>content</p>"
+    }
+    ],
+    "presets": [
+      {
+        "name": "techmme-contect-form"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,340 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+PRODUCT PRICE
+----------------------------------------------------------------------------------------------------------------------
+
+This component generates price list for a given product. It handles the rendering of both price, compare at price,
+sale price and unit price
+
+********************************************
+Supported variables
+********************************************
+
+* product: the product from which prices are rendered
+* variant: if a variant is specified, then only the price from this variant is rendered (used in product details)
+* line_item: if a line item is specified, then the price from this line item are rendered
+* hide_unit_price: if set to true, unit pricing are hidden (this is useful for elements that are very size constrained)
+* size: can be either "sm" or "lg". If none is passed it will use the standard size
+* form_id: if specified, the prices are updated dynamically based on the form update
+* alignment: can be "center" to align the prices
+{%- endcomment -%}
+<style>
+  .price-list .pl-ash{
+    gap: 16px;
+  }
+</style>
+
+{%- liquid
+  case size
+    when 'lg'
+      assign regular_price_classes = 'text-lg'
+      assign on_sale_price_classes = 'text-lg text-on-sale'
+      assign compare_at_price_classes = 'text-subdued line-through'
+      assign unit_price_classes = 'text-subdued'
+  
+    when 'sm'
+      assign regular_price_classes = 'text-subdued text-sm'
+      assign on_sale_price_classes = 'text-on-sale text-sm'
+      assign compare_at_price_classes = 'text-subdued text-sm line-through'
+      assign unit_price_classes = 'text-subdued text-sm'
+  
+    else
+      assign regular_price_classes = 'text-subdued'
+      assign on_sale_price_classes = 'text-on-sale'
+      assign compare_at_price_classes = 'text-subdued line-through'
+      assign unit_price_classes = 'text-subdued text-sm'
+  endcase
+-%}
+
+<price-list {% if form_id %}role="region" aria-live="polite"{% endif %} class="price-list {% if size == 'lg' %}price-list--lg{% endif %} {% if text_alignment == 'center' %}justify-center{% endif %}" {{ block.shopify_attributes }}>
+
+  {%- if variant != blank -%}
+    {%- comment -%}
+    --------------------------------------------------------------------------------------------------------------------
+    VARIANT CASE (used on product page, quick view...)
+    --------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+    {% comment %} {% if template.suffix == 'new-pdp' and product.variants_count > 1 or  template.suffix == 'new-pdp-26nov2025' and product.variants_count > 1 %} {% endcomment %}
+    {% if template.suffix == 'new-pdp' and product.variants_count > 1 %} 
+    {% if product.variants[0].metafields.custom.ash_variant_price.value %}
+        <div class="new-pdp-variant-metafields-price" style="display:flex;gap:16px;align-items:center;">
+          {% comment %} <span data-p="{{ product.variants[0].price | money }}" class="selling-price money">{% if product.variants[0].metafields.custom.ash_variant_price.value %}{{ product.variants[0].metafields.custom.ash_variant_price.value }}{% endif %}</span>
+          <span class="mrp-price-if-any money" style="color: #bbb;text-decoration: line-through;">{% if product.variants[0].metafields.custom.ash_variant_slashed_price.value %}{{ product.variants[0].metafields.custom.ash_variant_slashed_price.value }}{% endif %}</span>
+          <span class="discount-if-any cost-per-cup" style="padding: 4px 16px;line-height: 1 !important;">{% if product.variants[0].metafields.custom.ash_variant_slashed_price.value and product.variants[0].metafields.custom.ash_variant_off.value %}{{ product.variants[0].metafields.custom.ash_variant_off.value }}{% endif %}</span> {% endcomment %}
+          <span data-p="{{ product.variants[0].price | money }}" class="selling-price money">
+            {% if product.variants[0].metafields.custom.ash_variant_price.value %}
+              {{ product.variants[0].metafields.custom.ash_variant_price.value }}
+            {% endif %}
+          </span>
+          <span class="mrp-price-if-any money" style="color: #bbb;text-decoration: line-through;">
+            {% if product.variants[0].metafields.custom.ash_variant_slashed_price.value %}
+              {{ product.variants[0].metafields.custom.ash_variant_slashed_price.value }}
+            {% endif %}
+          </span>
+          {% assign final_price = product.variants[0].metafields.custom.ash_variant_price.value %}
+            {% assign compare_price = product.variants[0].metafields.custom.ash_variant_slashed_price.value %}
+          <span class="discount-if-any cost-per-cup" style="padding: 4px 16px;line-height: 1 !important;">
+             {% assign price = final_price | remove: '$' | plus: 0 %}
+          {% assign compareprice = compare_price | remove: '$' | plus: 0 %}
+            {% if compareprice > price %}
+              {% assign discount = compareprice | minus: price %}
+              {% assign discount_percent = discount | times: 100 | divided_by: compareprice | round  %}
+              {{ discount_percent }}% OFF
+            {% endif %}
+          </span>
+        </div>
+      {% endif %}
+    {% elsif template.suffix == 'new-pdp-26nov2025' and product.variants_count > 1 %}
+      {% if product.selected_or_first_available_variant.metafields.custom.ash_variant_price.value %}
+        <div class="new-pdp-variant-metafields-price" style="display:flex;gap:16px;align-items:center;">
+          <span data-p="{{ product.selected_or_first_available_variant.price | money }}" class="selling-price money">{% if product.selected_or_first_available_variant.metafields.custom.ash_variant_price.value %}{{ product.selected_or_first_available_variant.metafields.custom.ash_variant_price.value }}{% endif %}</span>
+          <span class="mrp-price-if-any money" style="color: #bbb;text-decoration: line-through;">{% if product.selected_or_first_available_variant.metafields.custom.ash_variant_slashed_price.value %}{{ product.selected_or_first_available_variant.metafields.custom.ash_variant_slashed_price.value }}{% endif %}</span>
+          <span class="discount-if-any cost-per-cup" style="padding: 4px 16px;line-height: 1 !important;">{% if product.selected_or_first_available_variant.metafields.custom.ash_variant_slashed_price.value and product.selected_or_first_available_variant.metafields.custom.ash_variant_off.value %}{{ product.selected_or_first_available_variant.metafields.custom.ash_variant_off.value }}{% endif %}</span>
+        </div>
+      {% endif %}
+    {% else %}
+      <sale-price {% if form_id %}form="{{ form_id }}"{% endif %} class="new-pl {% if variant.compare_at_price > variant.price %}{{ on_sale_price_classes }}{% else %}{{ regular_price_classes }}{% endif %}">
+        {% if template.suffix == 'new-pdp' or template.suffix == 'new-pdp-26nov2025' %}
+            <div class="price-list pl-ash">
+              {% if product.metafields.custom.ash_product_price.value !=blank %}
+                <sale-price>
+                  <span class="money">{{ product.metafields.custom.ash_product_price.value }}</span>
+                </sale-price>
+              {% else %}
+                <sale-price>
+                  <span class="money">{{ product.price | money }}</span>
+                </sale-price>
+              {% endif %}
+              {% if product.metafields.custom.ash_slashed_product_price.value != blank %}
+                <compare-at-price>
+                  <span class="money">{{ product.metafields.custom.ash_slashed_product_price.value }}</span>
+                </compare-at-price>
+              {% endif %}
+              {% if product.metafields.custom.ash_off_tag.value != blank %}
+                <span class="cost-per-cup">          
+                {{ product.metafields.custom.ash_off_tag.value }}
+                </span>
+              {% endif %}
+              {% if product.metafields.custom.cost_per_cup.value %}
+                <span class="cost-per-cup per-cup">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="17" viewBox="0 0 27 21" fill="none">
+                    <g clip-path="url(#clip0_2068_4639)">
+                      <path d="M21.9547 4.49942C22.3954 4.33579 22.8021 4.11241 23.2334 4.03813C24.4505 3.82928 25.7209 4.55487 26.2701 5.69331C26.6429 6.46627 26.7051 7.26937 26.5067 8.09346C26.125 9.67759 25.3773 11.0287 24.0814 12.0121C23.1327 12.7323 22.0518 13.1225 20.9006 13.3211C20.5763 13.3771 20.2474 13.411 19.9195 13.438C19.6824 13.4573 19.484 13.5106 19.3702 13.7571C19.3122 13.8831 19.2162 13.9908 19.1196 14.1334C19.4971 14.2104 19.8448 14.2766 20.1905 14.3525C21.1574 14.5656 22.1155 14.8154 23.0068 15.2697C23.2924 15.415 23.5723 15.5905 23.8161 15.8004C24.603 16.4792 24.5711 17.3404 23.7597 17.989C23.0737 18.5381 22.2701 18.8255 21.4514 19.0613C19.9451 19.4957 18.4032 19.7282 16.8478 19.8848C15.0386 20.0673 13.2252 20.1303 11.4103 20.0845C8.82211 20.0194 6.24801 19.803 3.73238 19.1199C2.85834 18.8826 2.00205 18.5844 1.27211 18.0084C0.840827 17.6682 0.527549 17.2516 0.641896 16.6385C0.719171 16.2251 0.983369 15.9415 1.29299 15.7014C2.01405 15.1421 2.85782 14.8638 3.71254 14.6265C4.36103 14.4467 5.021 14.31 5.67523 14.1539C5.38023 13.6759 5.06747 13.2043 4.78918 12.7124C3.99554 11.3091 3.50891 9.7874 3.19981 8.20111C2.87818 6.55185 2.81082 4.88267 2.84006 3.2065C2.85207 2.50674 3.28387 2.0799 3.81123 1.74778C4.78709 1.13308 5.87834 0.84241 6.98369 0.603418C7.22544 0.551206 7.42124 0.686312 7.46718 0.898929C7.51887 1.13684 7.40348 1.31932 7.1466 1.39791C6.38428 1.63152 5.6131 1.83929 4.8628 2.10842C4.5349 2.22577 4.22736 2.43838 3.94802 2.65854C3.53136 2.98742 3.52614 3.39489 3.96264 3.69256C4.37722 3.97515 4.82938 4.22598 5.29773 4.39446C6.73829 4.91228 8.23941 5.13351 9.75359 5.27507C11.3659 5.42579 12.9798 5.44086 14.5927 5.32244C16.3429 5.19379 18.079 4.95695 19.7294 4.30242C20.1283 4.14417 20.509 3.91056 20.8577 3.65326C21.2754 3.34537 21.2681 3.03694 20.8875 2.6833C20.4254 2.2543 19.8547 2.02876 19.2772 1.83714C17.8252 1.35592 16.3267 1.11639 14.8089 1.02596C13.7609 0.963521 12.7094 0.922074 11.6604 0.935531C10.7858 0.946835 9.91232 1.05126 9.03775 1.11424C8.91662 1.12285 8.79496 1.13469 8.67383 1.13415C8.42268 1.13308 8.26343 0.987743 8.25194 0.759517C8.24046 0.536672 8.38718 0.359043 8.63153 0.332129C9.17507 0.272381 9.71861 0.21048 10.2637 0.173878C11.9215 0.061379 13.5798 0.0748357 15.2339 0.229858C16.8154 0.377882 18.3891 0.603956 19.8814 1.19821C20.3774 1.39575 20.852 1.6735 21.2968 1.97655C21.7548 2.28821 21.9928 2.75435 21.9605 3.35022C21.9385 3.74907 21.9563 4.15009 21.9563 4.49942H21.9547ZM3.64989 4.5005C3.64989 4.61515 3.6478 4.7002 3.64989 4.78578C3.68435 6.1756 3.84882 7.54819 4.18298 8.89602C4.77665 11.2919 5.77653 13.4471 7.66142 15.0732C7.86922 15.2525 7.89167 15.5092 7.73973 15.6874C7.59563 15.8564 7.35597 15.8699 7.15704 15.6965C6.91842 15.4888 6.70174 15.2541 6.45895 15.0522C6.37228 14.9806 6.22765 14.922 6.12531 14.9424C5.36874 15.0926 4.61113 15.2412 3.86448 15.4349C3.15021 15.6212 2.45056 15.8677 1.83549 16.3075C1.26897 16.7123 1.27002 17.0223 1.83653 17.4303C2.41348 17.8459 3.07137 18.0752 3.73865 18.2695C5.88826 18.8949 8.09583 19.1286 10.3159 19.2319C12.2421 19.3218 14.1692 19.297 16.0933 19.1382C17.7813 18.9988 19.4553 18.776 21.0922 18.3163C21.8451 18.1048 22.5912 17.862 23.2308 17.3743C23.6997 17.0169 23.7148 16.6907 23.2277 16.3678C22.823 16.0997 22.3824 15.8731 21.9323 15.6976C20.875 15.2858 19.7639 15.0824 18.6512 14.8988C18.563 14.8843 18.4424 14.9543 18.3646 15.0194C17.9134 15.3956 17.4937 15.8166 17.0196 16.1584C16.1763 16.7666 15.2323 17.1606 14.2006 17.2349C13.3532 17.2963 12.5 17.2952 11.65 17.2801C11.0882 17.2704 10.5201 17.2295 9.96923 17.1235C9.52385 17.0379 9.09414 16.8474 8.66756 16.6773C8.39814 16.5702 8.31408 16.3473 8.40911 16.1212C8.501 15.9027 8.71455 15.8327 8.98345 15.9345C9.02417 15.9495 9.06386 15.9673 9.10354 15.9856C9.8105 16.3134 10.5509 16.4636 11.3262 16.4544C12.0645 16.4458 12.8044 16.483 13.5401 16.442C14.0805 16.4119 14.6355 16.3538 15.1498 16.1934C16.5658 15.752 17.632 14.7906 18.4998 13.5897C18.8616 13.0897 19.1603 12.5412 19.4892 12.0158C19.6386 11.7779 19.8401 11.7101 20.0385 11.8242C20.2364 11.9383 20.2881 12.1504 20.1821 12.4072C20.1596 12.4615 20.1393 12.5164 20.097 12.6246C20.5121 12.5487 20.8885 12.4976 21.2566 12.4104C23.6193 11.8517 25.147 10.401 25.7339 7.94436C26.0263 6.72087 25.6029 5.64217 24.5821 5.0603C23.3922 4.38154 22.021 5.10606 21.8425 6.47434C21.724 7.38402 21.5558 8.28885 21.3663 9.18561C21.2525 9.72388 21.0608 10.2455 20.8922 10.7703C20.8019 11.0507 20.5956 11.1632 20.3748 11.0819C20.1497 10.999 20.0651 10.7929 20.1403 10.5092C20.145 10.492 20.1534 10.4764 20.1596 10.4592C20.6604 9.05051 20.9721 7.59825 21.0963 6.10401C21.1402 5.57435 21.1569 5.042 21.1867 4.50212C20.7429 4.71635 20.3492 4.94296 19.931 5.10229C17.9808 5.84456 15.9398 6.07494 13.8826 6.17345C11.8233 6.27195 9.76978 6.19067 7.73086 5.85264C6.60828 5.6664 5.50241 5.41072 4.4571 4.93273C4.19134 4.81108 3.94071 4.65606 3.64937 4.49835L3.64989 4.5005Z" fill="#AB8744"></path>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_2068_4639">
+                        <rect width="26" height="20" fill="white" transform="translate(0.616211 0.100098)"></rect>
+                      </clipPath>
+                    </defs>
+                  </svg>
+                  ${{ product.metafields.custom.cost_per_cup.value }} Per Cup
+                </span>
+              {% endif %}
+            </div>
+        {% else %}
+        
+        <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+
+        {%- if settings.currency_code_enabled -%}
+          {{- variant.price | money_with_currency -}}
+        {%- else -%}
+          {{- variant.price | money -}}
+        {%- endif -%}
+      </sale-price>
+
+        <compare-at-price {% if form_id %}form="{{ form_id }}"{% endif %} {% unless variant.compare_at_price > variant.price %}hidden{% endunless %} class="{{ compare_at_price_classes }}">
+          <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+
+          {%- if settings.currency_code_enabled -%}
+            {{- variant.compare_at_price | money_with_currency -}}
+          {%- else -%}
+            {{- variant.compare_at_price | money -}}
+          {%- endif -%}
+        </compare-at-price>
+        {% if product.compare_at_price_max > product.price %}
+          <!-- <span class="discount-tile"> --><span class="cost-per-cup">
+            {{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | money_without_currency | times: 100 | remove: '.0'}}% OFF
+          </span>
+        {% endif %}
+        {% if product.metafields.custom.no_of_cups.value %}
+          <span class="cost-per-cup per-cup">
+            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="21" viewBox="0 0 27 21" fill="none">
+              <g clip-path="url(#clip0_2068_4639)">
+                <path d="M21.9547 4.49942C22.3954 4.33579 22.8021 4.11241 23.2334 4.03813C24.4505 3.82928 25.7209 4.55487 26.2701 5.69331C26.6429 6.46627 26.7051 7.26937 26.5067 8.09346C26.125 9.67759 25.3773 11.0287 24.0814 12.0121C23.1327 12.7323 22.0518 13.1225 20.9006 13.3211C20.5763 13.3771 20.2474 13.411 19.9195 13.438C19.6824 13.4573 19.484 13.5106 19.3702 13.7571C19.3122 13.8831 19.2162 13.9908 19.1196 14.1334C19.4971 14.2104 19.8448 14.2766 20.1905 14.3525C21.1574 14.5656 22.1155 14.8154 23.0068 15.2697C23.2924 15.415 23.5723 15.5905 23.8161 15.8004C24.603 16.4792 24.5711 17.3404 23.7597 17.989C23.0737 18.5381 22.2701 18.8255 21.4514 19.0613C19.9451 19.4957 18.4032 19.7282 16.8478 19.8848C15.0386 20.0673 13.2252 20.1303 11.4103 20.0845C8.82211 20.0194 6.24801 19.803 3.73238 19.1199C2.85834 18.8826 2.00205 18.5844 1.27211 18.0084C0.840827 17.6682 0.527549 17.2516 0.641896 16.6385C0.719171 16.2251 0.983369 15.9415 1.29299 15.7014C2.01405 15.1421 2.85782 14.8638 3.71254 14.6265C4.36103 14.4467 5.021 14.31 5.67523 14.1539C5.38023 13.6759 5.06747 13.2043 4.78918 12.7124C3.99554 11.3091 3.50891 9.7874 3.19981 8.20111C2.87818 6.55185 2.81082 4.88267 2.84006 3.2065C2.85207 2.50674 3.28387 2.0799 3.81123 1.74778C4.78709 1.13308 5.87834 0.84241 6.98369 0.603418C7.22544 0.551206 7.42124 0.686312 7.46718 0.898929C7.51887 1.13684 7.40348 1.31932 7.1466 1.39791C6.38428 1.63152 5.6131 1.83929 4.8628 2.10842C4.5349 2.22577 4.22736 2.43838 3.94802 2.65854C3.53136 2.98742 3.52614 3.39489 3.96264 3.69256C4.37722 3.97515 4.82938 4.22598 5.29773 4.39446C6.73829 4.91228 8.23941 5.13351 9.75359 5.27507C11.3659 5.42579 12.9798 5.44086 14.5927 5.32244C16.3429 5.19379 18.079 4.95695 19.7294 4.30242C20.1283 4.14417 20.509 3.91056 20.8577 3.65326C21.2754 3.34537 21.2681 3.03694 20.8875 2.6833C20.4254 2.2543 19.8547 2.02876 19.2772 1.83714C17.8252 1.35592 16.3267 1.11639 14.8089 1.02596C13.7609 0.963521 12.7094 0.922074 11.6604 0.935531C10.7858 0.946835 9.91232 1.05126 9.03775 1.11424C8.91662 1.12285 8.79496 1.13469 8.67383 1.13415C8.42268 1.13308 8.26343 0.987743 8.25194 0.759517C8.24046 0.536672 8.38718 0.359043 8.63153 0.332129C9.17507 0.272381 9.71861 0.21048 10.2637 0.173878C11.9215 0.061379 13.5798 0.0748357 15.2339 0.229858C16.8154 0.377882 18.3891 0.603956 19.8814 1.19821C20.3774 1.39575 20.852 1.6735 21.2968 1.97655C21.7548 2.28821 21.9928 2.75435 21.9605 3.35022C21.9385 3.74907 21.9563 4.15009 21.9563 4.49942H21.9547ZM3.64989 4.5005C3.64989 4.61515 3.6478 4.7002 3.64989 4.78578C3.68435 6.1756 3.84882 7.54819 4.18298 8.89602C4.77665 11.2919 5.77653 13.4471 7.66142 15.0732C7.86922 15.2525 7.89167 15.5092 7.73973 15.6874C7.59563 15.8564 7.35597 15.8699 7.15704 15.6965C6.91842 15.4888 6.70174 15.2541 6.45895 15.0522C6.37228 14.9806 6.22765 14.922 6.12531 14.9424C5.36874 15.0926 4.61113 15.2412 3.86448 15.4349C3.15021 15.6212 2.45056 15.8677 1.83549 16.3075C1.26897 16.7123 1.27002 17.0223 1.83653 17.4303C2.41348 17.8459 3.07137 18.0752 3.73865 18.2695C5.88826 18.8949 8.09583 19.1286 10.3159 19.2319C12.2421 19.3218 14.1692 19.297 16.0933 19.1382C17.7813 18.9988 19.4553 18.776 21.0922 18.3163C21.8451 18.1048 22.5912 17.862 23.2308 17.3743C23.6997 17.0169 23.7148 16.6907 23.2277 16.3678C22.823 16.0997 22.3824 15.8731 21.9323 15.6976C20.875 15.2858 19.7639 15.0824 18.6512 14.8988C18.563 14.8843 18.4424 14.9543 18.3646 15.0194C17.9134 15.3956 17.4937 15.8166 17.0196 16.1584C16.1763 16.7666 15.2323 17.1606 14.2006 17.2349C13.3532 17.2963 12.5 17.2952 11.65 17.2801C11.0882 17.2704 10.5201 17.2295 9.96923 17.1235C9.52385 17.0379 9.09414 16.8474 8.66756 16.6773C8.39814 16.5702 8.31408 16.3473 8.40911 16.1212C8.501 15.9027 8.71455 15.8327 8.98345 15.9345C9.02417 15.9495 9.06386 15.9673 9.10354 15.9856C9.8105 16.3134 10.5509 16.4636 11.3262 16.4544C12.0645 16.4458 12.8044 16.483 13.5401 16.442C14.0805 16.4119 14.6355 16.3538 15.1498 16.1934C16.5658 15.752 17.632 14.7906 18.4998 13.5897C18.8616 13.0897 19.1603 12.5412 19.4892 12.0158C19.6386 11.7779 19.8401 11.7101 20.0385 11.8242C20.2364 11.9383 20.2881 12.1504 20.1821 12.4072C20.1596 12.4615 20.1393 12.5164 20.097 12.6246C20.5121 12.5487 20.8885 12.4976 21.2566 12.4104C23.6193 11.8517 25.147 10.401 25.7339 7.94436C26.0263 6.72087 25.6029 5.64217 24.5821 5.0603C23.3922 4.38154 22.021 5.10606 21.8425 6.47434C21.724 7.38402 21.5558 8.28885 21.3663 9.18561C21.2525 9.72388 21.0608 10.2455 20.8922 10.7703C20.8019 11.0507 20.5956 11.1632 20.3748 11.0819C20.1497 10.999 20.0651 10.7929 20.1403 10.5092C20.145 10.492 20.1534 10.4764 20.1596 10.4592C20.6604 9.05051 20.9721 7.59825 21.0963 6.10401C21.1402 5.57435 21.1569 5.042 21.1867 4.50212C20.7429 4.71635 20.3492 4.94296 19.931 5.10229C17.9808 5.84456 15.9398 6.07494 13.8826 6.17345C11.8233 6.27195 9.76978 6.19067 7.73086 5.85264C6.60828 5.6664 5.50241 5.41072 4.4571 4.93273C4.19134 4.81108 3.94071 4.65606 3.64937 4.49835L3.64989 4.5005Z" fill="#AB8744"/>
+              </g>
+              <defs>
+                <clipPath id="clip0_2068_4639">
+                  <rect width="26" height="20" fill="white" transform="translate(0.616211 0.100098)"/>
+                </clipPath>
+              </defs>
+            </svg> ${{ product.price | divided_by: product.metafields.custom.no_of_cups.value | money_without_currency }} Per Cup
+          </span>
+        {% endif %}
+        {% if product.metafields.custom.no_of_serves.value %}
+          <span class="cost-per-cup per-cup">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26" height="26" width="26">
+              <path fill="#AB8744" d="M25.9995 2.99658C25.8365 3.54807 25.4373 3.91471 25.0265 4.28338C21.0554 7.84873 17.093 11.4237 13.1178 14.9845C12.4881 15.5487 12.2241 16.187 12.38 17.0335C12.6186 18.333 12.3576 19.5782 11.796 20.7522C10.6351 23.1786 8.80242 24.8706 6.22578 25.71C5.82055 25.8421 5.39348 25.9055 4.97605 26.0005C4.5698 26.0005 4.16355 26.0005 3.7573 26.0005C3.69484 25.9827 3.63289 25.9583 3.56941 25.9477C1.97488 25.677 0.846523 24.8198 0.274218 23.2908C0.142695 22.9394 0.089375 22.559 0 22.1924V21.0752C0.116797 20.576 0.18078 20.0565 0.359022 19.5802C1.53055 16.4526 3.70957 14.4285 6.98445 13.6469C7.67355 13.4824 8.37941 13.4992 9.07613 13.6307C9.78605 13.7653 10.3807 13.5723 10.8616 13.0391C12.188 11.5695 13.5109 10.0968 14.8357 8.62518C14.9378 8.51193 15.0363 8.39514 15.1455 8.28951C15.3029 8.13818 15.5228 8.13107 15.6721 8.26107C15.8295 8.39818 15.8524 8.63178 15.7021 8.80545C15.3527 9.20815 14.9942 9.60221 14.6377 9.99881C13.5688 11.1876 12.5049 12.3815 11.4268 13.5631C10.7539 14.301 9.9191 14.5727 8.92734 14.3888C7.8193 14.1842 6.74832 14.3726 5.73726 14.8327C3.32109 15.9321 1.66562 17.7216 0.941483 20.3038C0.670819 21.2682 0.663202 22.2457 1.06082 23.1882C1.56305 24.378 2.49234 25.024 3.7507 25.188C5.34422 25.3952 6.75644 24.8691 8.0468 23.9936C9.73934 22.8454 10.9388 21.3144 11.4933 19.3202C11.7066 18.5524 11.7396 17.777 11.5979 16.9863C11.4263 16.0291 11.7289 15.2146 12.4455 14.564C13.6612 13.4611 14.885 12.3678 16.1053 11.2699C19.0298 8.63889 21.9553 6.00842 24.8782 3.37541C25.3525 2.94834 25.3591 2.41971 24.9062 1.96115C24.6208 1.67221 24.3334 1.38529 24.0444 1.0999C23.5777 0.637793 23.0511 0.646425 22.6114 1.13443C20.8833 3.05092 19.1593 4.97045 17.4332 6.88896C17.2748 7.06518 17.1179 7.24291 16.9584 7.4176C16.7543 7.64053 16.5466 7.66998 16.3632 7.50443C16.1875 7.3465 16.1936 7.11596 16.3881 6.89963C17.451 5.71643 18.5154 4.53475 19.5792 3.35205C20.281 2.57205 20.9884 1.79764 21.6821 1.01002C22.0579 0.583457 22.4346 0.168574 23.0039 -2.00272e-05H23.6641C24.73 0.491542 25.5069 1.27154 26 2.33592V2.99607L25.9995 2.99658Z"></path>
+              <path fill="#AB8744" d="M4.31649 24.479C4.01181 24.416 3.63755 24.3551 3.27345 24.2571C3.05509 24.1982 2.96368 23.9885 3.02157 23.7975C3.08505 23.5873 3.28157 23.4608 3.4979 23.5294C4.57294 23.8722 5.55759 23.5893 6.48587 23.0658C8.06821 22.1735 9.20114 20.8923 9.65106 19.1018C9.76075 18.6656 9.76024 18.1735 9.69067 17.7256C9.55661 16.8633 8.84415 16.3002 7.97021 16.2443C7.10286 16.189 6.3127 16.4337 5.57435 16.8557C4.11134 17.6916 3.04798 18.8778 2.50716 20.4917C2.28829 21.1442 2.23751 21.8115 2.46704 22.4818C2.55743 22.7469 2.46095 22.9388 2.23345 23.0165C2.01864 23.0896 1.82415 22.9794 1.73274 22.7154C1.44126 21.8719 1.48544 21.0183 1.79013 20.2037C2.67677 17.8343 4.31497 16.2413 6.78192 15.5715C7.51368 15.3729 8.25915 15.4008 8.96958 15.7071C10.0248 16.1621 10.6408 17.2843 10.5352 18.5031C10.396 20.1012 9.63431 21.3869 8.52981 22.4924C7.62337 23.3994 6.5656 24.0646 5.29657 24.3434C5.00102 24.4084 4.69583 24.4277 4.317 24.4785L4.31649 24.479Z"></path>
+              <path fill="#AB8744" d="M22.1503 3.43378C22.232 3.29921 22.2772 3.18699 22.3544 3.10574C22.6469 2.80054 22.9475 2.50246 23.2502 2.20691C23.4457 2.01648 23.6722 2.00937 23.8326 2.17695C23.987 2.33843 23.9789 2.55375 23.7966 2.74062C23.4894 3.05546 23.177 3.36574 22.8632 3.67398C22.7383 3.79687 22.5799 3.85679 22.4275 3.75117C22.3199 3.67601 22.2483 3.54957 22.1497 3.43429L22.1503 3.43378Z"></path>
+            </svg> ${{ product.price | divided_by: product.metafields.custom.no_of_serves.value | money_without_currency }} Per Serve
+          </span>
+        {% endif %}
+    {% endif %}
+  {% endif %}
+  {%- elsif line_item != blank -%}
+    {%- comment -%}
+    --------------------------------------------------------------------------------------------------------------------
+    LINE ITEM CASE (used on cart, order page...)
+    --------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+    <sale-price class="{% if line_item.original_line_price > line_item.final_line_price %}{{ on_sale_price_classes }}{% else %}{{ regular_price_classes }}{% endif %}">
+      <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+
+      {% assign line_compare_price_final = line_item.variant.compare_at_price | times: line_item.quantity %}
+      {%- if line_compare_price_final > line_item.final_line_price -%}  
+        {%- if line_compare_price_final != 0 -%}
+          <compare-at-price>
+            <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+              <span class="money">
+                {%- if settings.currency_code_enabled -%}
+                  {{- line_compare_price_final | money_with_currency -}}
+                {%- else -%}
+                  {{- line_compare_price_final | money -}}
+                {%- endif -%}
+              </span>
+          </compare-at-price>
+        {% endif %}
+      {% endif %}
+       {%- if line_item.properties._free_gift_swap == 'true'  -%}
+        FREE
+      {%- elsif settings.currency_code_enabled -%}
+        {{- line_item.final_line_price | money_with_currency -}}
+      {%- else -%}
+        {{- line_item.final_line_price | money -}}
+      {%- endif -%}
+
+      {% comment %}{%- if line_item.original_line_price > line_item.final_line_price -%}
+        <compare-at-price class="{{ compare_at_price_classes }}">
+          <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+  
+          {%- if settings.currency_code_enabled -%}
+            {{- line_item.original_line_price | money_with_currency -}}
+          {%- else -%}
+            {{- line_item.original_line_price | money -}}
+          {%- endif -%}
+        </compare-at-price>
+      {%- endif -%}{% endcomment %}
+    </sale-price>
+  {%- else -%}
+    {%- comment -%}
+    --------------------------------------------------------------------------------------------------------------------
+    PRODUCT CASE (used on card)
+    --------------------------------------------------------------------------------------------------------------------
+    {%- endcomment -%}
+    {%- if product.price_varies and product.compare_at_price -%}
+      {%- assign cheapest_variant = product.variants | sort: 'price' | first -%}
+
+      {%- capture price_min -%}
+        {%- if settings.currency_code_enabled -%}
+          {{- cheapest_variant.price | money_with_currency -}}
+        {%- else -%}
+          {{- cheapest_variant.price | money -}}
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {%- if cheapest_variant.price < cheapest_variant.compare_at_price -%}
+        <sale-price class="{{ on_sale_price_classes }}">
+          <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+          {{- 'product.price.from_price_html' | t: price_min: price_min -}}
+        </sale-price>
+
+        <compare-at-price class="{{ compare_at_price_classes }}">
+          <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+
+          {%- if settings.currency_code_enabled -%}
+            {{- cheapest_variant.compare_at_price | money_with_currency -}}
+          {%- else -%}
+            {{- cheapest_variant.compare_at_price | money -}}
+          {%- endif -%}
+        </compare-at-price>
+      {%- else -%}
+        <sale-price class="{{ regular_price_classes }}">
+          <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+          {{- 'product.price.from_price_html' | t: price_min: price_min -}}
+        </sale-price>
+      {%- endif -%}
+    {%- elsif product.price < product.compare_at_price -%}
+      <sale-price class="{{ on_sale_price_classes }}">
+        <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+
+        {%- if settings.currency_code_enabled -%}
+          {{- product.price | money_with_currency -}}
+        {%- else -%}
+          {{- product.price | money -}}
+        {%- endif -%}
+      </sale-price>
+
+      <compare-at-price class="{{ compare_at_price_classes }}">
+        <span class="sr-only">{{ 'product.price.regular_price' | t }}</span>
+
+        {%- if settings.currency_code_enabled -%}
+          {{- product.compare_at_price | money_with_currency -}}
+        {%- else -%}
+          {{- product.compare_at_price | money -}}
+        {%- endif -%}
+      </compare-at-price>
+    {%- elsif product.price_varies -%}
+      {%- capture price_min -%}
+        {%- if settings.currency_code_enabled -%}
+          {{ product.price_min | money_with_currency }}
+        {%- else -%}
+          {{ product.price_min | money }}
+        {%- endif -%}
+      {%- endcapture -%}
+
+      {%- capture price_max -%}
+        {%- if settings.currency_code_enabled -%}
+          {{- product.price_max | money_with_currency -}}
+        {%- else -%}
+          {{- product.price_max | money -}}
+        {%- endif -%}
+      {%- endcapture -%}
+
+      <sale-price class="{{ regular_price_classes }}">
+        <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+        {{- 'product.price.from_price_html' | t: price_min: price_min, price_max: price_max -}}
+      </sale-price>
+    {%- else -%}
+      <sale-price class="{{ regular_price_classes }}">
+        <span class="sr-only">{{ 'product.price.sale_price' | t }}</span>
+
+        {%- if settings.currency_code_enabled -%}
+          {{- product.price | money_with_currency -}}
+        {%- else -%}
+          {{- product.price | money -}}
+        {%- endif -%}
+      </sale-price>
+    {%- endif -%}
+    {% if product.compare_at_price_max > product.price %}
+      <span class="discount-tile">
+        {{ product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | money_without_currency | times: 100 | remove: '.0'}}% OFF
+      </span>
+      {% endif %}
+  {%- endif -%}
+
+  {%- unless hide_unit_price -%}
+    {%- assign unit_price_item = variant | default: line_item | default: product.selected_or_first_available_variant -%}
+
+    {%- if unit_price_item.unit_price or form_id != blank -%}
+      <unit-price {% if form_id %}form="{{ form_id }}"{% endif %} {% unless unit_price_item.unit_price %}hidden{% endunless %} class="{{ unit_price_classes }}">
+        {%- assign unit_price_measurement = unit_price_item.unit_price_measurement -%}
+
+        {%- if unit_price_measurement.reference_value != 1 -%}
+          {%- assign reference_value = unit_price_measurement.reference_value -%}
+        {%- endif -%}
+
+        ({{ unit_price_item.unit_price | money }}/{{ reference_value }}{{ unit_price_measurement.reference_unit }})
+      </unit-price>
+    {%- endif -%}
+  {%- endunless -%}
+</price-list>

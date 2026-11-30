@@ -1,0 +1,142 @@
+<style>
+  #shopify-section-{{ section.id }}{
+     padding: 0;
+     background: #FEFAF2 !important;
+   }
+</style>
+{% if section.blocks.size > 0 %}
+<div class="suppliment-container">
+  <div class="suppli-inner-container" id="supplement-id">
+    {% for block in section.blocks %}
+      {% if block.type == 'blocks' %}
+        <div class="img-container">
+          {% if block.settings.Image != blank %}
+            <img src="{{ block.settings.Image | img_url: 'original' }}" class="column-img" alt="Icon">
+          {% endif %}
+          {% if block.settings.suppli_img != blank %}
+            <img src="{{ block.settings.suppli_img | img_url: 'original' }}" class="column-img" alt="Icon">
+          {% endif %}
+        </div>
+        <div class="whole-text-accordian">
+          <p class="h2">{{ block.settings.title }}</p>
+          <div class="accordian-content">
+            {% for block in section.blocks %}
+              {% if block.type == 'blocks0' %}
+                <div class="q-box">
+                  <div class="tag-svg">
+                    <p class="accordian-tag">{{ block.settings.tag }}</p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
+                      <path d="M18 8.76685L12 14.6001L6 8.76685" stroke="#05461F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <p class="acc-title">{{ block.settings.acc_title }}</p>
+                </div>
+
+                <div class="a-box">
+                  <div class="acc-content">{{ block.settings.content }}</div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<script>
+     // Wait for the DOM to fully load
+document.addEventListener('DOMContentLoaded', () => {
+    // Select all q-box and acc-content elements
+    const qBoxes = document.querySelectorAll('.q-box');
+    const accContents = document.querySelectorAll('.acc-content');
+
+    // Ensure there are an equal number of q-box and acc-content elements
+    if (qBoxes.length !== accContents.length) {
+        console.warn('Mismatch between the number of .q-box and .acc-content elements.');
+        return;
+    }
+
+    // Add event listeners to all q-box elements
+    qBoxes.forEach((qBox, index) => {
+        qBox.addEventListener('click', function () {
+            // Toggle the display of the corresponding acc-content
+            const accContent = accContents[index];
+            const svgIcon = qBox.querySelector('svg');
+            if (accContent.style.display === 'block') {
+                accContent.style.display = 'none'; // Hide the content
+                if (svgIcon) {
+                    svgIcon.style.transform = 'rotate(0deg)'; // Reset rotation
+                }
+            } else {
+                accContent.style.display = 'block'; // Show the content
+                if (svgIcon) {
+                    svgIcon.style.transform = 'rotate(180deg)'; // Rotate 90 degrees
+                }
+            }
+        });
+    });
+});
+</script>
+{% schema %}
+{
+  "name": "Section/SupplementFacts",
+  "class": "section shopify-section--text-with-icons suplimentry-section",
+  "tag": "section",
+  "settings": [
+
+  ],
+   "blocks": [
+  {
+    "type": "blocks0",
+    "name": "Accordion Item",
+    "settings": [
+      {
+       "type": "text",
+        "id": "tag",
+        "label": "Tag",
+      },
+      {
+        "type": "text",
+        "id": "acc_title",
+        "label": "Accordion Title",
+        "default": "Que"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "Accordion Content",
+        "default": "<p>Helps  manage stress and support energy levels.<p>"
+      }
+    ]
+  },
+     {
+       "type":"blocks",
+       "name":"image name",
+       "settings":[
+         {
+    "type": "image_picker",
+    "id": "Image",
+    "label": "Image",
+  },
+       {
+    "type": "image_picker",
+    "id": "suppli_img",
+    "label": "Supplement TAbleImage",
+  },
+    {
+    "type": "text",
+    "id": "title",
+    "label": "Title",
+  },
+  ]
+  }
+],
+   "presets": [
+  {
+    "name": "Section/SupplementFacts"
+  }
+]
+}
+{% endschema %}

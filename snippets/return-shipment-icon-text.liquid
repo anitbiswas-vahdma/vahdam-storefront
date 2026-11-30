@@ -1,0 +1,143 @@
+<style>
+.delivery-timeline.btn-txt {
+    display: flex;
+    justify-content: center !important;
+    margin: 0 0 24px !important;
+    color: #ab8744;
+    font-size: 14px;
+    font-weight: 400;
+    width: 100% !important;
+}
+.delivery-timeline{
+    gap:6px !important;
+    justify-content: normal;
+    display: flex;
+    flex: unset !important;
+    width: 48% !important;
+    align-items: center;
+}
+.delivery-timeline:first-child {
+    flex: 1;
+}
+{% comment %} .delivery-timeline {
+    flex: unset !important;
+    width: 49% !important;
+} {% endcomment %}
+.delivery-timeline svg {
+    min-width: 24px;
+    max-width: 24px;
+}
+.combo-div{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    justify-content:center;
+}
+span{
+    line-height:20px !important;
+}
+#money-back{
+    font-size: 14px;
+    font-weight: 400;
+    line-height: normal;
+    text-align: left;
+    color: #AB8744;
+    margin: 24px 0 0 !important;
+}
+ .delivery-timeline span {
+    color: #ab8744;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+.combo-div-cstm img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+@media screen and (min-width: 700px) {
+.combo-div{
+    flex-direction:row;
+    gap:32px;
+}
+    {% comment %} .combo-div-cstm  {
+        flex-direction: row !important;
+        gap: 32px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+    } {% endcomment %}
+    .combo-div-cstm {
+    gap: 14px !important;
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+span{
+    line-height:normal !important;
+}
+}
+
+@media(max-width: 699px){
+.delivery-timeline {
+    width: 100% !important;
+}
+}
+</style>
+
+{% if block.settings.cstm_return_text != blank %}
+    <div class="delivery-timeline delivery-timeline-cstm btn-txt">
+        <span>{{ block.settings.cstm_return_text }}</span>
+    </div>
+{% endif %}
+
+{% if block.settings.cstm_icon_1 != blank or block.settings.cstm_icon_2 != blank or block.settings.cstm_icon_3 != blank or block.settings.cstm_icon_4 != blank %}
+    <div class="combo-div combo-div-cstm">
+        {% if block.settings.cstm_icon_1 != blank %}
+            <div class="delivery-timeline delivery-timeline-cstm">
+                <img src="/cdn/shop/{{ block.settings.cstm_icon_1 }}" width="5%" height="5%">
+                {% if block.settings.cstm_icon_txt_1 != blank %}
+                    <span>
+                        {{ block.settings.cstm_icon_txt_1 }}
+                    </span>
+                {% endif %}
+            </div>
+        {% endif %}
+        {% if block.settings.cstm_icon_2 != blank %}
+            <div class="delivery-timeline delivery-timeline-cstm">
+                <img src="/cdn/shop/{{ block.settings.cstm_icon_2 }}" width="5%" height="5%">
+                {% if block.settings.cstm_icon_txt_2 != blank %}
+                    <span>
+                        {{ block.settings.cstm_icon_txt_2 }}
+                    </span>
+                {% endif %}
+            </div>
+        {% endif %}
+        {% if block.settings.cstm_icon_3 != blank %}
+            <div class="delivery-timeline delivery-timeline-cstm">
+                <img src="/cdn/shop/{{ block.settings.cstm_icon_3 }}" width="5%" height="5%">
+                {% if block.settings.cstm_icon_txt_3 != blank %}
+                    <span>
+                        {{ block.settings.cstm_icon_txt_3 }}
+                    </span>
+                {% endif %}
+            </div>
+        {% endif %}
+        {% if block.settings.cstm_icon_4 != blank %}
+            <div class="delivery-timeline delivery-timeline-cstm">
+                <img src="/cdn/shop/{{ block.settings.cstm_icon_4 }}" width="5%" height="5%">
+                {% if block.settings.cstm_icon_txt_4 != blank %}
+                    <span>
+                        {{ block.settings.cstm_icon_txt_4 }}
+                    </span>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{%  endif %}
+
+{% if block.settings.cstm_shipment_text != blank %}
+    <div id="money-back">
+        {{ block.settings.cstm_shipment_text }}
+    </div>
+{% endif %}

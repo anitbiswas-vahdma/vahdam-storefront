@@ -1,0 +1,126 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+LINE ITEM
+----------------------------------------------------------------------------------------------------------------------
+
+This component renders a single line item product information, and is used on order and cart page.
+
+********************************************
+Supported variables
+********************************************
+
+* line_item: the line item to render (required)
+* show_desktop_quantity: if set to true (for instance on cart drawer), the quantity is also shown on the line
+{%- endcomment -%}
+
+{%- if line_item.variant.inventory_management != blank and line_item.variant.inventory_policy == 'deny' -%}
+  {%- assign line_max_quantity = line_item.variant.inventory_quantity -%}
+{%- endif -%}
+
+<line-item class="line-item">
+  {%- if line_item.image != blank -%}
+    <div class="line-item__media-wrapper">
+      {{- line_item.image | image_url: width: line_item.image.width | image_tag: loading: 'lazy', sizes: '(max-width: 740px) 80px, 96px', widths: '80,96,160,192', class: 'line-item__media rounded-xs' -}}
+
+      <pill-loader class="pill-loader"></pill-loader>
+    </div>
+  {%- endif -%}
+
+  <div class="line-item__info">
+    <div class="v-stack gap-0.5">
+      {%- if line_item.url != blank -%}
+        <a href="{{ line_item.url }}" class="bold">
+          <span class="reversed-link hover:show">{{ line_item.product.title | default: line_item.title }}</span>
+        </a>
+      {%- else -%}
+        <p class="bold">{{ line_item.product.title | default: line_item.title }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- unless line_item.product.has_only_default_variant or line_item.gift_card -%}
+      <p class="text-sm text-subdued">{{ line_item.variant.title }}</p>
+    {%- endunless -%}
+
+    {%- if line_item.selling_plan_allocation -%}
+      <p class="text-sm text-subdued">{{ line_item.selling_plan_allocation.selling_plan.name }}</p>
+    {%- endif -%}
+
+  <div class="text-sm text-subdued">
+  {%- if line_item.url_to_remove -%}
+    <line-item-quantity>
+      {% if line_item.properties._free_gift_swap == 'true' %}
+        <span class="gift-label">Free Gift with <strong>{{ line_item.properties._parent_title }}</strong></span>
+      {% else %}
+        {% assign max_qty = line_item.product.metafields.custom.max_quantity_to_order.value | plus: 0 %}
+        {% if max_qty == 0 %}
+          {% assign max_qty = 20 %}
+        {% endif %}
+
+        {% if max_qty == 1 %}
+          <span class="text-subdued"></span>
+        {% else %}
+          <select class="quantity-input -t-" is="quantity-input" data-line-key="{{ line_item.key }}" aria-label="{{ 'cart.order.change_quantity' | t | escape }}">
+            {% for i in (1..max_qty) %}
+              <option value="{{ i }}" {% if i == line_item.quantity %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+          </select>
+        {% endif %}
+
+      {% endif %}
+    </line-item-quantity>
+    {% assign line_compare_price_finall = line_item.variant.compare_at_price | times: line_item.quantity %}
+    {% if line_compare_price_finall > line_item.final_line_price %}
+      <span class="discount-tile">
+        {{ line_compare_price_finall | minus: line_item.final_line_price | times: 100.0 | divided_by: line_compare_price_finall | money_without_currency | times: 100 | remove: '.0'}}% off
+      </span>
+    {% endif %}
+  {%- else -%}
+    {{- 'customer.order.quantity' | t }}: {{ line_item.quantity -}}
+  {%- endif -%}
+</div>
+    {%- if line_item.line_level_discount_allocations != blank -%}
+      <ul class="contents" role="list">
+        {%- for discount_allocation in line_item.line_level_discount_allocations -%}
+          <li class="badge">
+            {%- render 'icon' with 'discount' -%} {{ discount_allocation.discount_application.title }} (-{{ discount_allocation.amount | money }})
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  {%- if show_desktop_quantity -%}
+    <div class="line-item__actions text-subdued">
+      {% if line_item.properties._free_gift_swap == 'true' %}
+         <line-item-quantity class="v-stack gap-2">
+         {%- render 'price-list', line_item: line_item -%}
+         </line-item-quantity>
+      {% else %} 
+        <line-item-quantity class="v-stack gap-2">
+          <span class="text-xs" style="position: relative;">
+           {% comment %} <a href="{{ line_item.url_to_remove }}">{{ 'cart.order.remove' | t }}</a> {% endcomment %}
+           {% if line_item.properties._swap == 'true' %}
+              <a href="#"
+                class="remove-swap-item"
+                data-line-key="{{ line_item.key }}"
+                data-variant-id="{{ line_item.variant.id }}">
+                {{ 'cart.order.remove' | t }}
+              </a>
+            {% else %}
+              <a href="{{ line_item.url_to_remove }}">
+                {{ 'cart.order.remove' | t }}
+              </a>
+            {% endif %} 
+          <!-- <svg class="x_remove_icon" xmlns="http://www.w3.org/2000/svg" width="13" height="14" viewBox="0 0 13 14" fill="none">
+            <path d="M1.74159 4.30236C1.33939 4.25362 1.05069 4.08721 0.933747 3.71864C0.912276 3.65077 0.903458 3.57713 0.902691 3.50637C0.89924 3.23563 0.900391 2.96489 0.901541 2.69414C0.903074 2.20536 1.23932 1.88119 1.76076 1.87722C2.39837 1.87217 3.03598 1.87578 3.67397 1.87578C3.74298 1.87578 3.812 1.87578 3.90785 1.87578C3.90785 1.67615 3.90632 1.49132 3.90785 1.30649C3.9136 0.727826 4.26097 0.400046 4.86944 0.399685C5.97902 0.399324 7.08861 0.399324 8.19819 0.399685C8.77446 0.399685 9.12949 0.725299 9.14253 1.26751C9.14751 1.46425 9.1433 1.66135 9.1433 1.87505C9.46076 1.87505 9.75253 1.87505 10.0447 1.87505C10.4526 1.87505 10.861 1.87253 11.2689 1.87578C11.8153 1.88011 12.1485 2.19778 12.15 2.70967C12.1508 2.95045 12.15 3.19087 12.15 3.43165C12.1492 3.9031 11.9081 4.18576 11.4227 4.28431C11.3916 4.29045 11.3602 4.29514 11.3092 4.30344C11.3092 4.37347 11.3092 4.44387 11.3092 4.51462C11.3092 7.2697 11.3099 10.0251 11.3084 12.7802C11.3084 13.3394 10.9453 13.7668 10.3794 13.8809C10.2993 13.8971 10.2149 13.8986 10.1325 13.8986C7.72852 13.8993 5.32416 13.9 2.92019 13.8986C2.23657 13.8986 1.74312 13.4325 1.74236 12.782C1.74044 10.0327 1.74159 7.28378 1.74121 4.53448C1.74121 4.46264 1.74121 4.3908 1.74121 4.302L1.74159 4.30236ZM2.27721 4.29983V4.49838C2.27721 7.23541 2.27721 9.97244 2.27721 12.7095C2.27721 13.1672 2.51953 13.3957 3.00569 13.3957C5.35215 13.3961 7.69861 13.3961 10.0455 13.3957C10.5328 13.3957 10.7739 13.1679 10.7739 12.7088C10.7739 9.97172 10.7739 7.23469 10.7739 4.49765V4.29983H2.27721ZM6.52653 2.38297C4.96529 2.38297 3.40367 2.38297 1.84243 2.38297C1.52918 2.38297 1.4364 2.47213 1.43563 2.7714C1.43525 2.95767 1.43563 3.1443 1.43563 3.33057C1.43563 3.71105 1.50694 3.77748 1.91642 3.77748C4.73946 3.77748 7.56288 3.77748 10.3859 3.77748C10.6792 3.77748 10.9722 3.78109 11.2655 3.77603C11.5082 3.7717 11.6113 3.67026 11.6151 3.44139C11.6182 3.23707 11.6159 3.03275 11.6159 2.82807C11.6159 2.45445 11.5419 2.38297 11.1535 2.38297C9.61144 2.38297 8.06898 2.38297 6.52691 2.38297H6.52653ZM8.5701 1.86603C8.58045 1.84654 8.59042 1.83643 8.5908 1.82596C8.59349 1.6581 8.59655 1.48988 8.59655 1.32202C8.59655 1.00976 8.48383 0.904711 8.1472 0.90435C7.42141 0.903628 6.69561 0.90435 5.96982 0.90435C5.59408 0.90435 5.21834 0.902545 4.84298 0.905072C4.63057 0.906516 4.47376 1.00326 4.46264 1.16246C4.44692 1.39349 4.45842 1.62633 4.45842 1.86603H8.5701Z" fill="#161616"/>
+            <path d="M6.25896 8.83273C6.25896 7.97862 6.26011 7.12416 6.25781 6.27005C6.25781 6.1354 6.2996 6.01339 6.44568 5.99787C6.54153 5.98776 6.65694 6.03902 6.74282 6.09208C6.78423 6.11772 6.79113 6.21193 6.79113 6.27511C6.79343 7.98368 6.79343 9.69225 6.79267 11.4005C6.79267 11.6001 6.69797 11.7019 6.52313 11.7004C6.34945 11.699 6.25935 11.5976 6.25896 11.3954C6.2582 10.5413 6.25858 9.68683 6.25858 8.83273H6.25896Z" fill="#161616"/>
+            <path d="M3.90778 8.84653C3.90778 8.02853 3.90778 7.21016 3.90778 6.39216C3.90778 6.3261 3.90854 6.25967 3.91698 6.19433C3.93423 6.06149 4.02625 5.98821 4.15852 5.97774C4.29233 5.96691 4.39355 6.03117 4.43343 6.15643C4.45107 6.21274 4.45337 6.27483 4.45337 6.33404C4.45452 8.00651 4.45452 9.67898 4.45375 11.3511C4.45375 11.5731 4.37438 11.6843 4.21028 11.6998C4.03353 11.7164 3.91698 11.6182 3.91084 11.4276C3.90279 11.1691 3.90778 10.9103 3.90778 10.6515C3.90778 10.0501 3.90778 9.44831 3.90778 8.8469V8.84653Z" fill="#161616"/>
+            <path d="M8.59802 8.82837C8.59802 7.99232 8.5961 7.1559 8.60109 6.31984C8.60147 6.23465 8.62026 6.12888 8.67585 6.07076C8.72876 6.01517 8.85107 5.97329 8.92353 5.9917C9.00443 6.01264 9.08073 6.09928 9.12597 6.17509C9.15971 6.2314 9.14399 6.31587 9.14399 6.38771C9.14476 8.02408 9.14438 9.66009 9.14438 11.2965C9.14438 11.3326 9.14553 11.3687 9.14361 11.4048C9.13326 11.6051 9.03932 11.7044 8.86525 11.7004C8.69694 11.6964 8.59955 11.5889 8.59917 11.391C8.59725 10.5369 8.5984 9.68248 8.5984 8.82837H8.59802Z" fill="#161616"/>
+          </svg> -->
+        </span>
+        {%- render 'price-list', line_item: line_item -%}
+      </line-item-quantity>
+       {% endif %}
+    </div>
+  {%- endif -%}
+</line-item>

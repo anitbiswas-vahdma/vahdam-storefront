@@ -1,0 +1,272 @@
+{%- render 'section-spacing-collapsing' -%}
+
+<style>
+  .unique-carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .unique-text-section {
+    flex: 1;
+    max-width: 360px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 23px;
+  }
+  .unique-text-item {
+    display: none;
+  }
+  .unique-text-item.unique-active {
+    display: block;
+  }
+  .unique-image-section {
+    flex: 1;
+    display: flex;
+    gap: 57px;
+    justify-content: end;
+  }
+  .unique-carousel-image {
+    cursor: pointer;
+    width: auto;
+    max-height: 30px;
+    height: auto;
+  }
+  .unique-carousel-image.unique-active {
+    /* border: 1px solid #000; */
+  }
+  .unique-carousel-mobile {
+    display: none;
+    position: relative;
+    overflow: hidden;
+  } 
+  .unique-carousel-slides {
+    display: flex;
+    transition: transform 0.5s ease;
+  } 
+  .unique-carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  .unique-carousel-slide.unique-active {
+    display: block;
+  }
+  .unique-carousel-slide img {
+    width: auto;
+    max-height: 27px;
+    height: auto;
+    margin: 16px auto 0;
+  }
+  .unique-carousel-prev,
+  .unique-carousel-next {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 1;
+  }
+  .unique-carousel-prev {
+    left: 10px;
+  }
+  .unique-carousel-next {
+    right: 10px;
+  }
+  
+  /* Mobile styles */
+  @media (max-width: 1149px) {
+    .unique-carousel-container {
+      display: none;
+    }
+    .unique-carousel-mobile {
+      display: block;
+    }
+    .unique-carousel-prev,
+    .unique-carousel-next {
+      display: block;
+    }
+    .unique-text-item {
+      display: block;
+      width: 80%;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<div {% render 'section-properties' %}>
+  <div class="section-stack" id="tab-carousel-image-text">
+      <div class="unique-carousel-container">
+        <div class="unique-text-section">
+          {% for block in section.blocks %}
+            <div class="unique-text-item {% if forloop.first %}unique-active{% endif %}" data-index="{{ forloop.index | minus: 1 }}">“{{ block.settings.text }}”</div>
+          {% endfor %}
+        </div>
+        <div class="unique-image-section">
+            {% for block in section.blocks %}
+              <img src="/cdn/shop/{{ block.settings.thumbnail }}" class="unique-carousel-image {% if forloop.first %}unique-active{% endif %}" alt="Carousel slide" loading="lazy" data-index="{{ forloop.index | minus: 1 }}" data-alternate="/cdn/shop/{{ block.settings.thumbnail_click }}" width="100%" height="100%">
+            {% endfor %}
+        </div>
+    </div>
+    <div class="unique-carousel-mobile">
+      <div class="unique-carousel-slides">
+        {% for block in section.blocks %}
+          <div class="unique-carousel-slide unique-active" data-index="{{ forloop.index | minus: 1 }}">
+            <div class="unique-text-item">“{{ block.settings.text }}”</div>
+            <img src="/cdn/shop/{{ block.settings.thumbnail }}" width="100%" height="100%" alt="Carousel slide" loading="lazy" />
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <button class="unique-carousel-prev" aria-label="prev-btn">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="Icon"><g id="Fill 1"><path fill-rule="evenodd" clip-rule="evenodd" d="M19.6861 9.75137C19.8938 9.75137 20.1028 9.83249 20.2616 9.99337C20.5792 10.3151 20.5792 10.8376 20.263 11.1594L14.8675 16.6264L20.263 22.0934C20.5792 22.4151 20.5792 22.9376 20.2616 23.2594C19.9426 23.5825 19.4282 23.5825 19.1092 23.2594L13.6078 17.6851C13.088 17.0705 13.088 16.1822 13.5657 15.6157L19.1092 9.99337C19.268 9.83249 19.4784 9.75137 19.6861 9.75137Z" fill="#FFFFF5"/><path d="M19.6861 9.75137C19.8938 9.75137 20.1028 9.83249 20.2616 9.99337C20.5792 10.3151 20.5792 10.8376 20.263 11.1594L14.8675 16.6264L20.263 22.0934C20.5792 22.4151 20.5792 22.9376 20.2616 23.2594C19.9426 23.5825 19.4282 23.5825 19.1092 23.2594L13.6078 17.6851C13.088 17.0705 13.088 16.1822 13.5657 15.6157L19.1092 9.99337C19.268 9.83249 19.4784 9.75137 19.6861 9.75137" stroke="#FFFFF5" stroke-width="0.498779"/></g></g>
+      </svg>
+    </button>
+    <button class="unique-carousel-next" aria-label="next-btn">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="Icon"><g id="Fill 1"><path fill-rule="evenodd" clip-rule="evenodd" d="M14.3139 24.2486C14.1062 24.2486 13.8972 24.1675 13.7384 24.0066C13.4208 23.6849 13.4208 23.1624 13.737 22.8406L19.1325 17.3736L13.737 11.9066C13.4208 11.5849 13.4208 11.0624 13.7384 10.7406C14.0574 10.4175 14.5718 10.4175 14.8908 10.7406L20.3922 16.3149C20.912 16.9295 20.912 17.8178 20.4342 18.3843L14.8908 24.0066C14.732 24.1675 14.5216 24.2486 14.3139 24.2486Z" fill="#FFFFF5"/><path d="M14.3139 24.2486C14.1062 24.2486 13.8972 24.1675 13.7384 24.0066C13.4208 23.6849 13.4208 23.1624 13.737 22.8406L19.1325 17.3736L13.737 11.9066C13.4208 11.5849 13.4208 11.0624 13.7384 10.7406C14.0574 10.4175 14.5718 10.4175 14.8908 10.7406L20.3922 16.3149C20.912 16.9295 20.912 17.8178 20.4342 18.3843L14.8908 24.0066C14.732 24.1675 14.5216 24.2486 14.3139 24.2486" stroke="#FFFFF5" stroke-width="0.498779"/></g></g>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const textItems = document.querySelectorAll('.unique-text-item');
+    const carouselImages = document.querySelectorAll('.unique-carousel-image');
+    const carouselSlides = document.querySelectorAll('.unique-carousel-slide');
+    const carouselContainer = document.querySelector('.unique-carousel-slides');
+    const prevButton = document.querySelector('.unique-carousel-prev');
+    const nextButton = document.querySelector('.unique-carousel-next');
+    let currentIndex = 0;
+    let previousImage = null;
+
+    function showItem(index) {
+        textItems.forEach(item => item.classList.remove('unique-active'));
+        carouselImages.forEach(image => image.classList.remove('unique-active'));
+        carouselSlides.forEach(slide => slide.classList.remove('unique-active'));
+
+        document.querySelector(`.unique-text-item[data-index="${index}"]`).classList.add('unique-active');
+        document.querySelector(`.unique-carousel-image[data-index="${index}"]`).classList.add('unique-active');
+        document.querySelector(`.unique-carousel-slide[data-index="${index}"]`).classList.add('unique-active');
+    }
+
+    function toggleImage(image) {
+        const currentSrc = image.src;
+        const alternateSrc = image.dataset.alternate;
+        image.src = alternateSrc;
+        image.dataset.alternate = currentSrc;
+
+        if (previousImage && previousImage !== image) {
+            const prevCurrentSrc = previousImage.src;
+            const prevAlternateSrc = previousImage.dataset.alternate;
+            previousImage.src = prevAlternateSrc;
+            previousImage.dataset.alternate = prevCurrentSrc;
+        }
+
+        previousImage = image;
+    }
+
+    carouselImages.forEach(image => {
+        image.addEventListener('click', function () {
+            const index = this.getAttribute('data-index');
+            showItem(index);
+            toggleImage(this);
+        });
+    });
+
+    function showSlide(index) {
+        if (index >= carouselSlides.length) currentIndex = 0;
+        else if (index < 0) currentIndex = carouselSlides.length - 1;
+        else currentIndex = index;
+
+        carouselContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    prevButton.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+    });
+
+    nextButton.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+    });
+
+    // Initialize the first item as active and toggle the first image
+    showItem(0);
+    toggleImage(carouselImages[0]);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Tab Carousel Image Text",
+  "class": "shopify-section--tab-carousel-image-text",
+  "tag": "section",
+  "max_blocks": 4,
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Publication Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail_click",
+          "label": "Publication Icon: Click"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Quote",
+          "default": "Quote"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tab Carousel Image Text",
+      "blocks": [
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

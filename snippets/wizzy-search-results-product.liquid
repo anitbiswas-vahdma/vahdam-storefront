@@ -1,0 +1,75 @@
+<script type='text/template' id='wizzy-search-results-product' wizzy-override>
+    <product-card class="product-card product-card--blends wizzy-result-product wizzy-product-[[id]]
+    [[#groupId]]has-variations wizzy-group-product-[[groupId]][[/groupId]]" data-id="[[id]]" data-groupId="[[#groupId]][[groupId]][[/groupId]][[#singleVarientGroupId]][[singleVarientGroupId]][[/singleVarientGroupId]]" style="opacity: 1; transform: translateY(0px);"><div class="product-card__figure">
+      
+      <a href="[[&url]]" data-instant=""><img src=[[mainImage]] alt="15 Tea Bags" srcset="[[mainImage]];width=200 200w, [[mainImage]];width=300 300w, [[mainImage]];width=400 400w, [[mainImage]];width=500 500w, [[mainImage]];width=600 600w, [[mainImage]];width=700 700w, [[mainImage]];width=800 800w, [[mainImage]];width=1000 1000w" width="1080" height="1080" sizes="(max-width: 699px) calc(100vw / 2 - 40px), (max-width: 1200px) calc(100vw / 3 - 64px), calc((100vw - 96px) / 3 - (24px / 3 * 2))" class="product-card__image product-card__image--primary object-fill-safe aspect-square"></a></div><div class="product-card__info product-card__info--center">
+[[#reviewCount]]
+
+[[/reviewCount]]
+        <div class="yotpo-widget-instance" data-yotpo-instance-id="1265244" data-yotpo-product-id="[[#groupId]][[groupId]][[/groupId]][[#singleVarientGroupId]][[singleVarientGroupId]][[/singleVarientGroupId]]" data-yotpo-name="[[subtitle]][[^subtitle]][[/subtitle]]" data-yotpo-url="{{ shop.url }}/[[productHandle]]"></div>
+      [[^reviewCount]]<div class="review-spacer-div"></div>[[/reviewCount]]
+<div class="v-stack w-full justify-items-left"><div class="rating-with-text">
+          <span class="product-card__title"><a href=[[&url]] class="bold wizzy-product-title" data-instant="">[[name]]</a></span></div><a href=[[&url]]><p class="product-card-sub-boco">[[subtitle]][[^subtitle]]<br>[[/subtitle]]</p></a><a href=[[&url]]>
+      <price-list class="price-list  "><sale-price class="text-on-sale">
+  
+        <span class="sr-only">Sale price</span><span class="money">[[#priceWithCurrency]][[ sellingPrice ]][[/priceWithCurrency]]</span></sale-price>
+        [[#price]]
+        [[#discountPercentage]]
+        <compare-at-price class="text-subdued line-through">
+          <span class="sr-only">Regular price</span>
+          <span class="money">[[#priceWithCurrency]][[ price ]][[/priceWithCurrency]]</span>
+        </compare-at-price>
+        [[/discountPercentage]]
+        [[/price]]
+        [[#discountPercentage]]
+        <span class="discount-tile">
+          [[discountPercentage]]% OFF
+        </span>
+        [[/discountPercentage]]
+      
+      </price-list>
+    </a>
+      
+      <form action="/cart/add" method="post" class="add_to_cart_form_cu">
+        <input type="hidden" name="id" value="[[id]]">
+        <input min="1" type="hidden" id="quantity" name="quantity" value="1">
+        <div class="atc-btn-boco">
+          <button [[^inStock]]disabled[[/inStock]] type="submit" class="add-to-cart-button [[^inStock]]soldOut[[/inStock]]" name="add">[[#inStock]]Add to cart[[/inStock]][[^inStock]]Sold Out[[/inStock]]</button>
+        </div>
+      </form>
+    </div></div>
+</product-card>
+
+
+
+</script>
+
+<script>
+(function () {
+  let timer;
+  const refresh = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+        window.yotpoWidgetsContainer.initWidgets();
+    
+    }, 300);
+  };
+
+  const obs = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      for (const n of m.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        if (n.matches?.('product-card, .wizzy-search-results-list') ||
+            n.querySelector?.('product-card.wizzy-result-product')) {
+          refresh();
+          return;
+        }
+      }
+    }
+  });
+
+  obs.observe(document.body, { childList: true, subtree: true });
+  refresh(); // agar cards pehle se hain
+})();
+</script>
+ 

@@ -1,0 +1,178 @@
+
+<div class="country-based-popup-jtpl" data="{{ localization.country.iso_code }}" style="display: none;">
+  <div class="country-based-popup-inner-jtpl">
+  <a href="javascript:void(0)" class="country-based-popup-close-btn" data-popup-close="popup-1" aria-label="Country popup">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="mask0_5902_2834" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18">
+    <rect width="18" height="18" fill="#858D94"/>
+    </mask>
+    <g mask="url(#mask0_5902_2834)">
+    <path d="M4.8 14.2501L3.75 13.2001L7.95 9.00012L3.75 4.80012L4.8 3.75012L9 7.95012L13.2 3.75012L14.25 4.80012L10.05 9.00012L14.25 13.2001L13.2 14.2501L9 10.0501L4.8 14.2501Z" fill="#858D94"/>
+    </g>
+    </svg>
+  </a>
+    <div class="main-popup-wrapper">
+     <div class="popup-image-with-text">
+       {% if settings.main_image != blank %}
+       <div class="popup-image-only">
+         <img class="main-img" src="{{ settings.main_image | img_url: "master" }}">
+       </div>
+       {% endif %}
+       <div class="popup-text-content">
+         {% if settings.main_heading != blank %}
+         <div class="popup-main-heading">
+           <span class="{{ settings.country_code_store_1 }}_desc" style="display:none;" >{{ settings.main_heading }}</span>
+           <span class="{{ settings.country_code_store_2 }}_desc" style="display:none;" >{{ settings.main_heading_2 }}</span>
+           <span class="{{ settings.country_code_store_3 }}_desc" style="display:none;" >{{ settings.main_heading_3 }}</span>
+         </div>
+         {% endif %}
+       
+         <div class="popup-description-text">
+          <p class="{{ settings.country_code_store_1 }}_desc" style="display:none;">{{ settings.india_description }}</p> 
+          <p class="{{ settings.country_code_store_2 }}_desc" style="display:none;">{{ settings.usa_description }}</p> 
+          <p class="{{ settings.country_code_store_3 }}_desc"style="display:none;" >{{ settings.global_description }}</p> 
+         </div>
+       
+         <div class="main-store-btn-wrapper">
+          {% if settings.regional_store_btn_text != blank %}
+         <div class="popup-regional-store-btn">
+           <a class="regional-store-btn" href="javascript:void(0)" >{{ settings.regional_store_btn_text }}
+           </a>
+         </div>
+         {% endif %}
+         {% if settings.global_store_btn_text != blank %}
+         <div class="popup-global-store-btn">
+           <a class="global-store-btn {{ settings.country_code_store_1 }}_desc" style="display:none;" href="{{ settings.india_store_link }}">{{ settings.india_store_btn_text }} 
+            <span class="arrow-svg">
+           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_5916_160" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+            <rect width="20" height="20" fill="#D9D9D9"/>
+            </mask>
+            <g mask="url(#mask0_5916_160)">
+            <path d="M5.33341 15L4.16675 13.8333L12.1667 5.83329H5.00008V4.16663H15.0001V14.1666H13.3334V6.99996L5.33341 15Z" fill="#212325"/>
+            </g>
+            </svg>
+         </span>
+           </a>
+           <a class="global-store-btn {{ settings.country_code_store_2 }}_desc" style="display:none;" href="{{ settings.usa_store_link }}"> {{ settings.usa_store_btn_text }}
+
+           <span class="arrow-svg">
+           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_5916_160" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+            <rect width="20" height="20" fill="#D9D9D9"/>
+            </mask>
+            <g mask="url(#mask0_5916_160)">
+            <path d="M5.33341 15L4.16675 13.8333L12.1667 5.83329H5.00008V4.16663H15.0001V14.1666H13.3334V6.99996L5.33341 15Z" fill="#212325"/>
+            </g>
+            </svg>
+         </span>
+           </a>
+           <a class="global-store-btn {{ settings.country_code_store_3 }}_desc" style="display:none;" href="{{ settings.global_store_link }}">{{ settings.global_store_btn_text }} 
+
+           <span class="arrow-svg">
+           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <mask id="mask0_5916_160" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+            <rect width="20" height="20" fill="#D9D9D9"/>
+            </mask>
+            <g mask="url(#mask0_5916_160)">
+            <path d="M5.33341 15L4.16675 13.8333L12.1667 5.83329H5.00008V4.16663H15.0001V14.1666H13.3334V6.99996L5.33341 15Z" fill="#212325"/>
+            </g>
+            </svg>
+         </span>
+           </a>
+         </div>
+         {% endif %}
+         
+         </div>
+       </div>
+     </div>
+    </div>
+  </div>
+</div>
+<script>
+  
+$(document).ready(function() {
+
+if($(".popup-image-only").length <= 0){
+  $(".country-based-popup-jtpl").addClass("image-not-dislay");
+}  
+function setCookie(name, value, minutes) {
+  var expires = "";
+  if (minutes) {
+    var date = new Date();
+    date.setTime(date.getTime() + (minutes * 60 * 1000)); // minutes → ms
+    expires = "; expires=" + date.toUTCString();
+  }
+  document.cookie = name + "=" + (value || "") + expires + "; path=/";
+}
+  function getCookie(name) {
+    var nameEQ = name + "=";
+    var ca = document.cookie.split(';');
+    for(var i=0;i < ca.length;i++) {
+      var c = ca[i];
+      while(c.charAt(0) == ' ') c = c.substring(1, c.length);
+      if(c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+  }
+$("body").on("click",".country-based-popup-close-btn,.popup-regional-store-btn",function(){
+  var expiryMinutes = {{ settings.cookie_expiry_date | default: 60 }};
+  setCookie('popupClosed', 'true', expiryMinutes);
+   $("body").removeClass("custom-popup-jtpl");
+  $('.country-based-popup-jtpl').attr("style","display: none;");
+});
+$.get("https://ipinfo.io/json", function(response) {
+  console.log(response);
+  var country_code = "{{ settings.country_code_store_0 }}";
+  if (country_code == "GLOBAL") {
+    if (!getCookie('popupClosed')) {
+      if (response && response.country == "IN") {
+        $('.country-based-popup-jtpl').attr("style", "display: block;");
+        $("body").addClass("custom-popup-jtpl");
+        $('.IN_desc').css('display', 'flex');
+      } else if (response && response.country == "US") {
+        $('.country-based-popup-jtpl').attr("style", "display: block;");
+        $("body").addClass("custom-popup-jtpl");
+        $('.US_desc').css('display', 'flex');
+      } else if (response && response.country == "GB") {
+        $('.country-based-popup-jtpl').attr("style", "display: block;");
+        $("body").addClass("custom-popup-jtpl");
+        $('.GB_desc').css('display', 'flex');
+      }
+
+    } else {
+      $('.country-based-popup-jtpl').attr("style", "display: none;");
+      $("body").removeClass("custom-popup-jtpl");
+    }
+  } else {
+    if (response && response.country !== country_code) {
+      if (!getCookie('popupClosed')) {
+        $('.country-based-popup-jtpl').attr("style", "display: block;");
+        $("body").addClass("custom-popup-jtpl");
+        if (response && response.country == "IN") {
+          $('.IN_desc').css('display', 'flex');
+        } else if (response && response.country == "US") {
+          $('.US_desc').css('display', 'flex');
+        } else if (response && response.country == "GB") {
+          $('.GB_desc').css('display', 'flex');
+        } else {
+         var global_heading =  $('.popup-main-heading .GLOBAL_desc').text(); 
+
+          $('.GLOBAL_desc').css('display', 'flex');
+        }
+
+      } else {
+        $('.country-based-popup-jtpl').attr("style", "display: none;");
+        $("body").removeClass("custom-popup-jtpl");
+      }
+    }
+  }
+
+}, "json");
+
+  
+});  
+ $('.country-based-popup-close-btn').click(function(){
+    $('body').removeClass('custom-popup-jtpl');
+}); 
+</script>

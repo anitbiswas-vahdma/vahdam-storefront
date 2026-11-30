@@ -1,0 +1,52 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+ACCORDION COMPONENT
+----------------------------------------------------------------------------------------------------------------------
+
+This component is used to create an accordion (also called as collapsible). It internally uses the "details" HTML
+tag so that it can also be used without any JavaScript.
+
+********************************************
+Supported parameters
+********************************************
+
+* title: the title to use for the toggle button
+* icon: an optional icon attached to the title
+* content: the hidden content inside the accordion
+* open: if set to true the accordion is open by default
+* size: if set to "lg", the font is and spacing is bigger
+* class: any additional class
+* id: an optional ID for the accordion
+{%- endcomment -%}
+
+<details {% if id %}id="{{ id | escape }}"{% endif %} class="{{ class }} accordion {% if size %}accordion--{{ size }}{% endif %} group" aria-expanded="{% if open %}true{% else %}false{% endif %}" is="accordion-disclosure" {% if open %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary>
+    {%- comment -%}iOS 14 does not support flex on the summary itself, so we have to use this extra div{%- endcomment -%}
+    <div class="accordion__toggle bold">
+      {%- if icon -%}
+        <div class="text-with-icon">
+          {%- render 'icon' with icon -%}
+          <span {% if size == 'lg' %}class="h6"{% else %}class="head"{% endif %}>{{- title | escape -}}</span>
+        </div>
+      {%- else -%}
+        <span {% if size == 'lg' %}class="h6"{% else %}class="head"{% endif %}>{{- title | escape -}}</span>
+      {%- endif -%}
+
+      {% if class == 'filter-class' %}
+        {% comment %}<span class="circle-chevron group-hover:colors group-expanded:colors group-expanded:rotate">{%- render 'icon' with 'chevron-bottom-small' -%}</span>{% endcomment %}
+        <span class="circle-chevron group-expanded:rotate">
+          {% comment %}{%- render 'icon' with 'chevron-bottom-small' -%}{% endcomment %}
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19" fill="none">
+            <path d="M9.50048 13.0625C9.42233 13.0629 9.34487 13.048 9.27253 13.0184C9.20019 12.9889 9.13439 12.9453 9.07891 12.8903L3.14141 6.9528C3.02961 6.84099 2.9668 6.68935 2.9668 6.53124C2.9668 6.37312 3.02961 6.22148 3.14141 6.10968C3.25322 5.99787 3.40486 5.93506 3.56298 5.93506C3.72109 5.93506 3.87273 5.99787 3.98454 6.10968L9.50048 11.6316L15.0164 6.10968C15.1282 5.99787 15.2799 5.93506 15.438 5.93506C15.5961 5.93506 15.7477 5.99787 15.8595 6.10968C15.9713 6.22148 16.0342 6.37312 16.0342 6.53124C16.0342 6.68935 15.9713 6.84099 15.8595 6.9528L9.92204 12.8903C9.86656 12.9453 9.80076 12.9889 9.72842 13.0184C9.65608 13.048 9.57862 13.0629 9.50048 13.0625Z" fill="#010101"/>
+          </svg>
+        </span>
+      {% else %}
+        <span class="plus-svg"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 27 27" fill="none"><line x1="0.5" y1="15.2994" x2="26.5" y2="15.2994" stroke="black" stroke-width="1.2"/><line x1="12.9" y1="26.8994" x2="12.9" y2="0.899414" stroke="black" stroke-width="1.2"/></svg></span>
+      {% endif %}
+    </div>
+  </summary>
+
+  <div class="accordion__content">
+    {{- content -}}
+  </div>
+</details>

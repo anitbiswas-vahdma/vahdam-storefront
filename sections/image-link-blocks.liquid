@@ -1,0 +1,492 @@
+{% if section.blocks.size > 0 %}
+  {%- render 'section-spacing-collapsing' -%}
+  
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  CSS
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  <style>
+    {%- assign block_size = section.settings.block_size -%}
+  
+    #shopify-section-{{ section.id }} .image-link-blocks {
+      --image-link-blocks-item-width: {% if block_size == 'small' %}32vw{% elsif block_size == 'medium' %}38vw{% else %}48vw{% endif %};
+      --image-link-blocks-grid: auto / auto-flow var(--image-link-blocks-item-width);
+  
+      --content-over-media-gap: var(--grid-gutter);
+    }
+
+    /* .shopify-section--image-link-blocks .section .floating-controls-container image-link-blocks {
+      justify-content: {% if section.blocks.size < 4 %}center{% else %}start{% endif %}};
+    } */
+  
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .image-link-blocks {
+        --image-link-blocks-item-width: {% if block_size == 'small' %}18vw{% elsif block_size == 'medium' %}22vw{% else %}26vw{% endif %};
+      }
+    }
+  
+    @media screen and (min-width: 1000px) {
+      #shopify-section-{{ section.id }} .image-link-blocks {
+        --image-link-blocks-items-per-row: {% if block_size == 'small' %}6{% elsif block_size == 'medium' %}5{% else %}4{% endif %};
+        --image-link-blocks-grid: auto / auto-flow calc(var(--container-inner-width) / var(--image-link-blocks-items-per-row) - (var(--grid-gutter) / var(--image-link-blocks-items-per-row) * (var(--image-link-blocks-items-per-row) - 1)));
+      }
+
+      .shopify-section--image-link-blocks .section .floating-controls-container image-link-blocks {
+        justify-content: {% if section.blocks.size < 4 %}center{% else %}start{% endif %}};
+      }
+    }
+  
+    @media screen and (min-width: 1400px) {
+      #shopify-section-{{ section.id }} .image-link-blocks {
+        --image-link-blocks-items-per-row: {% if block_size == 'small' %}7{% elsif block_size == 'medium' %}6{% else %}5{% endif %};
+      }
+    }
+
+    .tooltip {
+      background: #FBF5EA;
+      cursor: pointer;
+    }
+    .openModal {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    #modal {
+      background: #fff;
+      padding: 80px;
+      max-width: 1121px;
+      max-height: 480px;
+      width: 90%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      position: relative;
+      z-index: 1001;
+    }
+    #modal img {
+      width: 316px;
+      height: 316px;
+      max-width: 316px;
+    }
+    .closeModal {
+      position: absolute;
+      top: 25px;
+      right: 30px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #161616;
+      font-weight: 300;
+      line-height: 28px;
+    }
+    .hidden-box {
+      display: none !important;
+    }
+    .instruction-container {
+      display: flex;
+      gap: 40px;
+    }
+    .instruction-container .instruction-text p:first-child {
+      margin-bottom: 26px;
+    }
+    .instruction-container .instruction-text p, .instruction-container .instruction-text span {
+      font-size: 18px;
+      line-height: 23px;
+    }
+    .instruction-container .instruction-text p {
+      font-weight: 600;
+    }
+    .instruction-container .instruction-text p.instructions {
+      color: #AB8744;
+    }
+    .instruction-container .instruction-text span {
+      font-weight: 400;
+    }
+
+    @media screen and (max-width: 1000px) {
+      #modal {
+        width: 80%;
+        padding: 60px 30px 50px;
+        max-height: unset;
+      }
+      .instruction-container {
+        display: grid;
+        gap: 27px;
+      }
+      #modal img {
+        width: 180px;
+        height: 180px;
+        max-width: 180px;
+        place-self: center;
+      }
+      .closeModal {
+        top: 11px;
+        right: 19px;
+        font-size: 16px;
+      }
+      .instruction-container .instruction-text p:first-child {
+        margin-bottom: 24px;
+      }
+      .instruction-container .instruction-text p, .instruction-container .instruction-text span {
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .instruction-container .instruction-img {
+        display: grid;
+        align-items: center;
+      }
+    }
+  </style>
+  
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  
+  <div {% render 'section-properties' %}>
+    <div class="section-stack">
+      {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, link_text: section.settings.link_text, link_url: section.settings.link_url -%}
+  
+      <div class="floating-controls-container">
+        {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+  
+        <image-link-blocks id="{{ scroll_area_id }}" class="image-link-blocks scroll-area bleed md:unbleed">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign loading_strategy = nil
+    
+              if section.index > 3 or forloop.index > 3
+                assign loading_strategy = 'lazy'
+              endif
+            -%}
+  
+            <div {% render 'surface', class: 'image-link-blocks__item group rounded', background: block.settings.background, text_color: block.settings.text_color, background_fallback: 'bg-secondary' %} {{ block.shopify_attributes }}>
+              {%- if block.settings.stretch_image -%}
+                {%- capture item_content -%}
+                  {%- if block.settings.image != blank -%}
+                    {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, sizes: '(max-width: 699px) 160px, 285px', widths: '200,300,400,500,600,700,800,900,1000,1200', class: 'zoom-image' -}}
+                  {%- else -%}
+                    {{- 'image' | placeholder_svg_tag: 'zoom-image placeholder' -}}
+                  {%- endif -%}
+
+                  {% comment %}
+                  {%- if block.settings.link_text != blank -%}
+                    <div class="place-self-end-start w-full bold">
+                      <div class="h-stack justify-between gap-2">
+                        {{ block.settings.link_text | escape }}
+  
+                        {%- if block.settings.link_url != blank -%}
+                          {%- if block.settings.stretch_image -%}
+                            {% render 'icon' with 'circle-button-right-clipped', direction_aware: true %}
+                          {%- else -%}
+                            <span class="circle-chevron">{% render 'icon' with 'chevron-right-small', direction_aware: true %}</span>
+                          {%- endif -%}
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- endif -%}
+                  {% endcomment %}
+                {%- endcapture -%}
+  
+                <a {% if block.settings.link_url %}href="{{ block.settings.link_url }}"{% endif %} class="content-over-media rounded" style="--content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
+                  {{- item_content -}}
+                </a>
+                <div id="openModal-{{ block.id }}" class="tooltip"><span class="inst-title">{{ block.settings.link_text | escape }}</span><span class="inst-icon"><svg width="21" height="27" viewBox="0 0 21 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.404 9.31239C9.945 9.31239 9.554 8.92139 9.554 8.44539C9.554 7.96939 9.945 7.59539 10.404 7.59539C10.88 7.59539 11.271 7.96939 11.271 8.44539C11.271 8.92139 10.88 9.31239 10.404 9.31239ZM11.05 18.9004H9.775V10.6894H11.05V18.9004Z" fill="#161616"/><circle cx="10.5" cy="12.9004" r="9.5" stroke="#161616"/></svg></span></div>
+                <div id="overlay-{{ block.id }}" class="overlay hidden-box">
+                  <div id="modal">
+                      <button class="closeModal" id="closeModal-{{ block.id }}">X</button>
+                      <div class="instruction-container">
+                        <div class="instruction-img">
+                          {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy -}}
+                        </div>
+                        <div class="instruction-text">
+                          <p>{{ block.settings.link_text | escape }}</p>
+                          <p class="instructions">Instructions</p>
+                          {{ block.settings.instructions }}
+                        </div>
+                      </div>
+                  </div>
+                </div>
+              {%- else -%}
+                <a {% if block.settings.link_url != blank %}href="{{ block.settings.link_url }}"{% endif %} class="image-link-blocks__inner">
+                  {%- if block.settings.image != blank -%}
+                    {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, sizes: '(max-width: 699px) 160px, 285px', widths: '200,300,400,500,600,700,800,900,1000,1200', class: 'image-link-blocks__image zoom-image' -}}
+                  {%- else -%}
+                    {{- 'image' | placeholder_svg_tag: 'image-link-blocks__image placeholder' -}}
+                  {%- endif -%}
+  
+                  {%- if block.settings.link_text != blank -%}
+                    <p class="image-link-blocks__title {% if block.settings.link_url != blank %}image-link-blocks__title--animate{% endif %} text-center bold">
+                      {{- block.settings.link_text | escape -}}
+  
+                      {%- if block.settings.link_url != blank -%}
+                        {%- if block.settings.stretch_image -%}
+                          {% render 'icon' with 'circle-button-right-clipped', direction_aware: true %}
+                        {%- else -%}
+                          <span class="circle-chevron">{% render 'icon' with 'chevron-right-small', direction_aware: true %}</span>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </p>
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            </div>
+            <script>
+              document.getElementById('openModal-{{ block.id }}').addEventListener('click', function() {
+                document.getElementById('overlay-{{ block.id }}').classList.remove('hidden-box');
+                document.body.style.overflow = 'hidden';
+              });
+              
+              document.getElementById('closeModal-{{ block.id }}').addEventListener('click', function() {
+                document.getElementById('overlay-{{ block.id }}').classList.add('hidden-box');
+                document.body.style.overflow = 'auto';
+              });
+            
+            </script>
+          {%- endfor -%}
+        </image-link-blocks>
+        {% comment %}
+        <button is="prev-button" class="circle-button circle-button--fill border group" aria-controls="{{ scroll_area_id }}" disabled>
+          <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+          <span class="animated-arrow animated-arrow--reverse"></span>
+        </button>
+  
+        <button is="next-button" class="circle-button circle-button--fill border group" aria-controls="{{ scroll_area_id }}">
+          <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+          <span class="animated-arrow"></span>
+        </button>
+        {% endcomment %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  // horizontal drag-drop 
+const scrollableSection = document.querySelector('image-link-blocks');
+
+let isDown = false;
+let startX;
+let scrollLeft;
+
+scrollableSection.addEventListener('mousedown', (e) => {
+    isDown = true;
+    scrollableSection.classList.add('active');
+    startX = e.pageX - scrollableSection.offsetLeft;
+    scrollLeft = scrollableSection.scrollLeft;
+});
+
+scrollableSection.addEventListener('mouseleave', () => {
+    isDown = false;
+    scrollableSection.classList.remove('active');
+});
+
+scrollableSection.addEventListener('mouseup', () => {
+    isDown = false;
+    scrollableSection.classList.remove('active');
+});
+
+scrollableSection.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - scrollableSection.offsetLeft;
+    const walk = (x - startX) * 1; // Adjust scroll speed (1 for 1:1 movement)
+    scrollableSection.scrollLeft = scrollLeft - walk;
+});
+</script>
+                  
+{% schema %}
+{
+  "name": "Image link blocks",
+  "class": "shopify-section--image-link-blocks",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Link block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1200 x 1400px .jpg recommended"
+        },
+        {
+          "type": "checkbox",
+          "id": "stretch_image",
+          "label": "Stretch to fill",
+          "default": true
+        },
+        {
+          "type": "richtext",
+          "id": "instructions",
+          "label": "Instructions"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Colors",
+          "info": "Overlay is ignored when \"Stretch to fill\" is disabled."
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "block_size",
+      "label": "Block size",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color_background",
+      "id": "heading_gradient",
+      "label": "Heading gradient"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image link blocks",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,865 @@
+.template-ashwagandhacoffee-landing :is(h1, .h1,h2, .h2,h3, .h3,h4, .h4,h5, .h5,h6, .h6) {
+    font-family: Lao MN !important;
+    font-weight: 400;
+    letter-spacing: normal;
+}
+.template-ashwagandhacoffee-landing {
+    letter-spacing: normal;
+}
+.shopify-section--rich-text .rich-text-custom .rich-text__wrapper p+p {
+    margin: 0;
+    padding-top: .5rem;
+}
+.shopify-section--rich-text .rich-text-custom .rich-text__wrapper .custom-svg-jtpl p {
+    font-size: .875rem!important;
+    line-height: 1.25rem!important;
+    transform: translateY(-3px);
+    margin-left: 10px;
+    margin-top: 0;
+}
+.rich-text-custom .rich-text__wrapper p:empty {
+    display: none;
+}
+.powerful-ingredients-sec .prose {
+    gap: 0 !important;
+}
+.powerful-ingredients-sec .prose p:empty {
+    display: none;
+}
+.powerful-ingredients-sec .prose h2 {
+    padding-top: .5rem;
+}
+.section-stack .section-stack__intro p:last-child {
+    margin-top: 1.25rem;
+}
+.powerful-ingredients-sec .prose .custom-svg-jtpl p {
+    font-size: .875rem!important;
+    line-height: 1.25rem!important;
+    transform: translateY(-3px);
+    margin-left: 10px;
+}
+.shopify-section--rich-text .rich-text__wrapper .h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+}
+.rich-text-custom .custom-width {
+    max-width: 60rem;
+}
+.shopify-section--rich-text .rich-text-custom .rich-text__wrapper p:nth-of-type(2) {
+    font-size: 1.250rem;
+    line-height: 1.6;
+    max-width: 42rem;
+    margin-top: 1.25rem;
+    padding-top: 0;
+    position: relative;
+}
+.shopify-section--rich-text .rich-text-custom .rich-text__wrapper p:nth-of-type(2):after {
+    position: absolute;
+    content: '';
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    max-width: 15rem;
+    height: 1px;
+    background: #171717b3;
+    width: 100%;
+}
+.shopify-section--rich-text .rich-text-custom .rich-text__wrapper .prose>div p {
+    max-width: 42rem;
+    margin-top: 1.250rem;
+    font-size: 1.250rem;
+    line-height: 1.6; 
+    font-weight: 500;
+}
+.shopify-section--rich-text .rich-text-custom .rich-text__wrapper .prose>div {
+    margin-top: 0;
+}
+.template-ashwagandhacoffee-landing .section.section-blends.section-full-width {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
+.template-ashwagandhacoffee-landing .section-full-width media-with-text.media-with-text {
+    max-width: 80rem;
+    margin-inline: auto;
+    /* padding-left: 2rem;
+    padding-right: 2rem; */
+}
+.template-ashwagandhacoffee-landing .section-full-width media-with-text.media-with-text .media-with-text__content {
+    padding: 0 !important;
+}
+.template-ashwagandhacoffee-landing .section-full-width media-with-text.media-with-text .media-with-text__content p:not([class]) {
+    font-size: 1.250rem;
+    line-height: 1.6; 
+}
+.template-ashwagandhacoffee-landing .section-full-width media-with-text.media-with-text .media-with-text__content p:not(:last-child) {
+    margin-block: 1.25rem;
+}
+.template-ashwagandhacoffee-landing .section-full-width media-with-text.media-with-text .media-with-text__media img {
+    object-fit: contain;
+}
+.custom-check-wrapper {
+    row-gap: .5rem;
+    column-gap: .75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+}
+.check-point-jtpl {
+    column-gap: .75rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.check-point-jtpl svg {
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+}
+.image-with-text-block {
+    line-height: 0;
+}
+.check-point-jtpl .image-with-text-block h5 {
+    font-size: 1.250rem;
+    font-family: Proxima Nova Rg !important;
+}
+.check-point-jtpl  .custom-content-jtpl {
+    margin: 0;
+}
+.check-point-jtpl .custom-content-jtpl p {
+    font-size: .875rem !important;
+    line-height: 1.25rem !important;
+}
+media-with-text.media-with-text .button.button--xl {
+    /* padding-block: 8px;
+    line-height: normal; */
+    border-radius: 4px;
+    margin-top: 20px !important;
+}
+media-with-text.media-with-text .button.button--xl:hover {
+    background: #004a2bbf;
+}
+.powerful-ingredients-sec .section-header {
+    grid-template-columns: 95%;
+}
+.powerful-ingredients-sec .section-header .prose p {
+    margin-top: 1rem;
+}
+.powerful-ingredients-sec .multi-column {
+    margin-top: 3rem;
+}
+.section-stack .multi-column .multi-column__item {
+    gap: .75rem;
+}
+.section-stack .multi-column .multi-column__item .gap-4 {
+    gap: .5rem;
+    padding: 0 .375rem;
+}
+.section-stack .multi-column .v-stack .h4 {
+    font-size: 1.406rem;
+    line-height: 1.2;
+}
+.section-stack .multi-column .multi-column__item .prose {
+    gap: 0;
+}
+.section-stack .multi-column .multi-column__item .gap-4 .prose p {
+    font-size: 1.250rem;
+    line-height: 1.6;
+}
+.section-stack .multi-column .multi-column__item .prose p:not(:first-child) {
+    font-size: 1rem;
+}
+.powerful-ingredients-sec .custom-button {
+    max-width: 42rem;
+    margin-inline: auto;
+    width: 100%;
+}
+.powerful-ingredients-sec .custom-button .button {
+    /* padding-block: 8px; */
+    width: 100%;
+    border-radius: 4px;
+}
+.powerful-ingredients-sec .custom-button .button:hover {
+    background: #004a2bbf;
+}
+.buttom-full media-with-text.media-with-text .button.button--xl {
+    width: 100%;
+}
+section .section.powerful-ingredients-sec .section-header .prose .subheading {
+    font-family: Lao MN !important;
+    letter-spacing: .05em;
+    color: #ab8744;
+    font-size: 1.50rem;
+    line-height: 1.2;
+    font-weight: 600;
+}
+.ingredients-result.powerful-ingredients-sec .section-header .prose p {
+    font-size: 1.250rem;
+}
+.coffee-results-rich-text .hyphenate {
+    margin-top: 8px;
+}
+.coffee-results-rich-text .rich-text__wrapper .prose>div {
+    max-width: 795px;
+    margin-top: 1.25rem;
+}
+.section-stack .multi-column .multi-column__item .prose p:empty {
+    display: none;
+}
+.section-stack .multi-column .multi-column__item .prose  p {
+    margin-top: 0;
+}
+.template-ashwagandhacoffee-landing .section.section-blends.section-full-width.text-custom {
+    padding-left: 0rem !important;
+    padding-right: 0rem !important;
+}
+.media-with-text .media-with-text__content .prose .subheading,
+.shopify-section--rich-text .rich-text__wrapper .bold {
+    font-family: Lao MN !important;
+    letter-spacing: .05em;
+    font-size: 1.250rem;
+    font-weight: 600;
+}
+.section .prose .custom-svg-jtpl {
+    margin: 0;
+    line-height: normal;
+}
+.media-with-text .media-with-text__content .prose p:empty {
+    display: none;
+}
+.our-story-text-sec .prose .bold {
+    font-weight: 600;
+    font-size: 1.250rem;
+    line-height: 1.2;
+    letter-spacing: .05em;
+    font-family: Lao MN !important;
+}
+.our-story-text-sec .prose .hyphenate {
+    margin-top: .5rem;
+    line-height: 1.2;
+}
+.our-story-text-sec .prose>div {
+    margin-top: 1.25rem;
+}
+.template-ashwagandhacoffee-landing .section.text-custom video,
+.template-ashwagandhacoffee-landing .section.text-custom  img {
+    border-radius: 4px;
+}
+.our-founder-info .prose>div {
+    margin-top: .75rem;
+}
+.media-with-text .media-with-text__content .prose .h3 {
+    margin-top: .5rem;
+}
+.template-ashwagandhacoffee-landing .shopify-section--faq .section-stack__main .accordion-box .accordion {
+    box-shadow: 3px 3px 15px #f2f2f2;
+}
+.shopify-section--faq .section-stack__main .accordion-box .accordion .accordion__toggle span.plus-svg {
+    transform: translateY(-3px);
+}
+.our-founder-info .rich-text__wrapper {
+    max-width: 75rem;
+}
+.our-founder-info .rich-text__wrapper .prose>div p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+}
+.template-ashwagandhacoffee-landing .shopify-section--faq .section-stack__main .accordion-box {
+    background: #FFF;
+}
+.section-stack__intro .prose p:empty {
+    display: none;
+}
+/* .w-20 {
+    width: 10rem;
+    min-width: 10rem;
+} */
+.comparison-table-wrapper table td .check-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: #004a2b;
+    border-radius: 100%;
+    margin-inline: auto;
+    color: #FFF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.comparison-table-wrapper thead tr th {
+    font-weight: 500;
+    font-size: 0.938rem;
+    vertical-align: middle;
+    line-height: 1.6; 
+}
+.comparison-table-wrapper tr th, 
+.comparison-table-wrapper tr td {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    vertical-align: middle;
+}
+.comparison-table-wrapper table tr td .table-title-sticky {
+    font-size: 1.250rem;
+    font-weight: 500;
+    line-height: 1.6;
+    max-width: 20rem;
+}
+.comparison-table-wrapper tr th:not(:first-child), 
+.comparison-table-wrapper tr td:not(:first-child) {
+    padding-left: .5rem;
+    padding-right: .5rem;
+}
+.scrollbar-none {
+    scrollbar-width: none;
+}
+.overflow-x-auto {
+    overflow-x: auto;
+}
+/* .comparison-table-wrapper table tr .title-sticky {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 150px;
+} */
+.section-stack .arrows-div {
+    display: none;
+}
+.desktop-section-slider .arrows-div {
+    display: block;
+}
+.section-stack .arrows-div {
+    padding-inline-start: var(--container-outer-width);
+    padding-inline-end: var(--container-outer-width);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    /* z-index: 2; */
+    height: 3rem;
+    left: auto;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+}
+.section-stack .arrows-div .carousel-arrow {
+    line-height: 1;
+    background: #004a2bbf;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    border-radius: 4px;
+    z-index: 3;
+}
+.section-stack .arrows-div .carousel-arrow.disabled {
+    opacity: .6;
+    pointer-events: none;
+    cursor: no-drop;
+}
+.section-stack .arrows-div .carousel-arrow svg {
+    width: 66.666%;
+}
+.section-stack .arrows-div button.left-arrow {
+    left: -10px;
+}
+.section-stack .arrows-div button.right-arrow {
+    right: -10px;
+}
+.section-stack .vr-container .vr-carosal video-media {
+    aspect-ratio: 9 / 12;
+}
+.section-stack .vr-container .vr-carosal video-media video.rounded {
+    border-radius: 4px;
+}
+.comparison-table-wrapper tr td:last-child svg {
+    width: 2rem;
+    height: 2rem;
+    transform: translateY(12px);
+    margin-right: -5px;
+}
+.comparison-table-wrapper tr td:last-child svg path {
+    stroke: #ff487c;
+}
+.comparison-table-wrapper thead tr th img {
+    max-width: 175px;
+    margin-inline: auto;
+}
+.shopify-section--rich-text .rich-text__wrapper .hyphenate {
+    margin-top: 0;
+    padding-top: .5rem;
+}
+.section-stack .section-stack__intro {
+    width: 100%;
+}
+.section-stack .section-stack__intro h2 {
+    margin-top: 0;
+    padding-top: .5rem;
+    font-size: 2.25rem;
+}
+.section-stack .section-stack__intro  .subheading {
+    font-family: Lao MN !important;
+    letter-spacing: .05em;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+
+
+
+section.product-card-section {
+    max-width: 80rem;
+    padding-inline: 1rem;
+}
+.product-card-section .section-stack--horizontal {
+    flex-wrap: wrap;
+}
+section.product-card-section .multi-column-card {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 3rem;
+}
+section.product-card-section .multi-column-card .multi-column-item {
+    border: 2px solid #000;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+}
+section.product-card-section .multi-column-item .custom-top-heading {
+    text-align: center;
+    padding: 0.15rem 1rem .15rem;
+}
+.product-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    margin: .5rem 1rem;
+    font-size: 1.25rem;
+}
+.product-icon-wrapper .media-with-text__icon {
+    max-width: 28px;
+    height: auto;
+    margin-bottom: 0;
+}
+section.product-card-section .multi-column-item .custom-top-heading .h5 {
+    font-weight: 600;
+    transform: translateY(1px);
+}
+section.product-card-section .multi-column-card .multi-column-item .product-card-info {
+    padding: 0 .5rem;
+}
+section.product-card-section .multi-column-card .multi-column-item .custom-button {
+    align-self: center;
+    padding-bottom: .5rem;
+    margin-top: 1.250rem;
+    width: calc(100% - 1rem);
+}
+section.product-card-section .multi-column-card .multi-column-item .custom-button .button {
+    /* padding-block: 8px;
+    line-height: 1.3;*/
+    width: 100%; 
+    border-radius: 4px;
+}
+section.product-card-section .multi-column-card .multi-column-item .custom-button .button:hover {
+    opacity: 0.8;
+}
+section.product-card-section .multi-column-item .product-card-info .product-price span {
+    font-size: 1.563rem;
+    line-height: 1.6;
+    font-weight: 600;
+}
+section.product-card-section .multi-column-item .product-card-info .product-price span {
+    font-size: 1.875rem;
+    line-height: 1.6;
+    font-weight: 600;
+}
+section.product-card-section .multi-column-item .product-card-info .custom-svg-jtpl>span {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: .25rem;
+}
+section.product-card-section .multi-column-item .product-card-info .custom-svg-jtpl>span .custom-subheading {
+    margin-left: .5rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+}
+section.product-card-section .multi-column-item .product-card-info  .product-text {
+    padding-top: .35rem;
+}
+section.product-card-section .multi-column-item .product-card-info .product-text p {
+    font-size: 1.250rem;
+    line-height: 1.6;
+}
+section.product-card-section .multi-column-item .product-card-info .product-text ul {
+    margin: .5rem 1rem;
+}
+/* section.product-card-section .multi-column-item .product-card-info .product-text ul li:not(:last-child) {
+    margin-bottom: 1rem;
+} */
+section.product-card-section .multi-column-item .product-card-info .product-text ul li {
+    /* position: relative; */
+    font-size: 1.250rem;
+    /* padding-left: 2rem; */
+}
+section.product-card-section .multi-column-item .product-card-info .product-text ul li:first-child strong {
+    position: relative;
+}
+section.product-card-section .multi-column-item .product-card-info .product-text ul li:first-child strong:after {
+    position: absolute;
+    content: "";
+    left: -33px;
+    width: 1.6rem;
+    height: 1.6rem;
+    top: 0;
+    background: url(/cdn/shop/files/check-arrow.png?v=1758710975);
+    background-size: contain;
+}
+section.product-card-section .multi-column-item:nth-of-type(2) .product-card-info .product-text ul:last-child li {
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+}
+section.product-card-section .multi-column-item:nth-of-type(2) .product-card-info .product-text ul:last-child li:after {
+    position: absolute;
+    content: "";
+    left: -33px;
+    width: 1.6rem;
+    height: 1.6rem;
+    top: 3px;
+    background: url(/cdn/shop/files/check-arrow.png?v=1758710975);
+    background-size: contain;
+}
+/* section.product-card-section .multi-column-item .product-card-info .product-text ul li:after {
+    position: absolute;
+    content: '';
+    left: 0;
+    width: 1.8rem;
+    height: 1.8rem;
+    top: 0;
+    background: url(https://cdn.shopify.com/s/files/1/2675/9476/files/check-arrow.png?v=1758710975);
+    background-size: contain;
+} */
+section.product-card-section .multi-column-item .offer-text-jtpl h2 {
+    text-align: center;
+    font-weight: 600 !important;
+    font-size: 1.563rem;
+    line-height: 1.2;
+    margin-top: 1rem;
+}
+section.product-card-section .multi-column-item .custom-offer-text-jtpl {
+    text-align: center;
+    margin-top: .5rem;
+}
+section.product-card-section .multi-column-item .custom-offer-text-jtpl  h3 {
+    font-weight: 600 !important;
+    font-family: Proxima Nova Rg !important;
+}
+section.product-card-section .multi-column-item .custom-offer-text-jtpl * {
+    font-size: 1.250rem;
+}
+.hero-banner  .section-stack__intro {
+    width: 100%;
+}
+.hero-banner .section-stack__intro .subheading {
+    font-family: Lao MN !important;
+    font-weight: 600;
+    letter-spacing: .05em;
+    line-height: 1.2;
+}
+.hero-banner .section-stack__intro .h2 {
+    margin-top: .5rem;
+    font-size: 2.334rem;
+    line-height: 1.2;
+}
+.hero-banner .section-stack__intro h5 {
+    margin-top: .75rem;
+    font-weight: 600;
+}
+.hero-banner .section-stack__intro h5 {
+    margin-top: .75rem;
+    font-weight: 600;
+    font-size: 1.563rem;
+    /* color: #161616b3; */
+    line-height: 1.2;
+}
+section .section .section-stack .prose .subheading, 
+.shopify-section--collection-tabs .section .section-stack .prose .subheading, 
+.shopify-section--text-with-media .section .prose .subheading {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: .05em;
+    font-family: Lao MN !important;
+    font-weight: 600;
+}
+.shopify-section--rich-text .section.our-founder-info {
+    padding-top: 35px;
+}
+.comparison-table-wrapper tr td .last-child {
+    transform: translateY(-6px);
+}
+.coffee-results-rich-text .rich-text__wrapper .prose>div p {
+    line-height: 1.6;
+}
+@media (min-width: 640px) {
+    .shopify-section--rich-text .rich-text__wrapper .h1 {
+        font-size: 3rem;
+        line-height: 1.2;
+    }
+    .hero-banner .section-stack__intro .h2 {
+        font-size: 2.813rem;
+    }
+}
+@media (min-width: 700px) {
+    .template-ashwagandhacoffee-landing .section.section-blends.section-full-width.text-custom {
+        padding-left: 2rem !important;
+        padding-right: 2rem !important;
+    }
+    section.product-card-section {
+        padding-inline: 2rem;
+    }
+}
+@media (min-width: 768px) {
+    .template-ashwagandhacoffee-landing section .section.slider-items-mobile {
+        padding-left: 2rem;
+        padding-right: 2rem;
+        overflow-x: hidden;
+    }
+    section.product-card-section .multi-column-item .offer-text-jtpl h2 {
+        font-size: 1.875rem;
+    }
+    section.product-card-section .multi-column-item .product-card-info .product-price span {
+        font-size: 1.875rem;
+    }
+    .custom-check-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 1.5rem;
+    }
+    .shopify-section--rich-text .rich-text__wrapper .h1 {
+        font-size: 3.75rem;
+        line-height: 1.2;
+    }
+    .shopify-section--rich-text .rich-text-custom .rich-text__wrapper p:nth-of-type(2){
+        margin-top: 1.25rem;
+        font-size: 1.563rem;
+    }
+    .shopify-section--rich-text .rich-text-custom .rich-text__wrapper .prose>div p {
+        margin-top: 1.25rem;
+        font-size: 1.406rem;
+    }
+    .powerful-ingredients-sec .multi-column {
+        margin-top: 2.25rem;
+    }
+    .section-stack .multi-column .v-stack .h4 {
+        font-size: 1.563rem;
+    }
+    .section-stack .multi-column .multi-column__item {
+        gap: 1rem;
+    }
+    .section-stack .multi-column .multi-column__item .gap-4 {
+        gap: .75rem;
+    }
+    .comparison-table-wrapper thead tr th {
+        font-size: 1.0946rem;
+    }
+}
+@media (min-width: 1024px) {
+    .comparison-table-wrapper table td .check-icon {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    .powerful-ingredients-sec .section-header .prose p {
+        font-size: 1.563rem;
+        line-height: 1.6;
+    }
+    .coffee-results-rich-text .rich-text__wrapper .prose>div p {
+        font-size: 1.250rem;
+    }
+    .lg\:w-56 {
+        width: 18rem;
+    }
+    .comparison-table-wrapper thead tr th {
+        font-size: 1.406rem;
+    }
+    .comparison-table-wrapper table tr td .table-title-sticky {
+        font-size: 1.406rem;
+    }
+    .comparison-table-wrapper tr th, 
+    .comparison-table-wrapper tr td {
+        padding-top: 1.75rem;
+        padding-bottom: 1.75rem;
+    }
+}
+@media (min-width: 1591px) {
+    .section-stack .arrows-div {
+        max-width: 1440px;
+        margin-inline: auto;
+    }
+}
+@media (max-width: 1590px) {
+    .section-stack .arrows-div {
+        width: calc(100% - 8rem);
+    }
+    .powerful-ingredients-sec  {
+        overflow-x: hidden;
+    }
+}
+@media (max-width: 1024px) {
+    .template-ashwagandhacoffee-landing section .section, 
+    .template-ashwagandhacoffee-landing .shopify-section--collection-tabs .section {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+    .section-stack .arrows-div {
+        width: calc(100% - 4rem);
+    }
+    .template-ashwagandhacoffee-landing {
+        overflow-x: hidden;
+    }
+}
+@media (max-width: 999px) {
+    /* .section-stack .multi-column {
+        --multi-column-list-row-min-gap: var(--spacing-16);
+        grid: auto / repeat(3,minmax(0,1fr));
+    } */
+    .section-stack .vr-container .vr-carosal video-media {
+        aspect-ratio: auto;
+    }
+}
+@media (max-width: 989px) {
+    section.product-card-section .multi-column-card {
+        grid-template-columns: repeat(1,minmax(0,1fr));
+        margin-top: 2rem;
+    }
+    section.product-card-section .multi-column-item .product-card-info .product-text ul li {
+        width: fit-content;
+        margin-inline: auto;
+    }
+}
+@media (max-width: 767px) {
+    /* .section-stack .multi-column {
+        grid: auto / repeat(1,minmax(0,1fr));
+        gap: 1.5rem; 
+        margin-top: 0rem;
+    } */
+    .section-stack .multi-column img {
+        width: 100%;
+    }
+    .mobile-section-slider .vr-container .vr-carosal .carousel-item {
+        flex: 0 0 50%;
+    }
+    .slider-items-mobile .vr-container .vr-carosal .carousel-item {
+        flex: 0 0 100%;
+        max-width: 100% !important;
+    }
+    .mobile-section-stack.desktop-section-slider .vr-container .vr-carosal .carousel-item {
+        flex: 0 0 100%;
+        max-width: 100% !important;
+    }
+    .template-ashwagandhacoffee-landing .section.text-custom video-media {
+        height: auto;
+    }
+    .template-ashwagandhacoffee-landing .section.text-custom .video-play-button img {
+        width: 4rem;
+    }
+    .custom-check-wrapper {
+        grid-template-columns: repeat(1,minmax(0,1fr));
+    }
+    .mobile-section-slider .arrows-div{
+        display: block;
+    }
+}
+@media (max-width: 699px) {
+    section.product-card-section .multi-column-card {
+        margin-top: 1.25rem;
+        gap: 1.25rem;
+    }
+    .section-stack .multi-column .multi-column__item {
+        gap: 1.25rem;
+    }
+    .template-ashwagandhacoffee-landing section .section#faq-id {
+        padding-block: 2.25rem;
+    }
+    /* section .section .ingredients-result .ingredients-result {
+        gap: 1.25rem;
+    } */
+    .template-ashwagandhacoffee-landing .section.section-blends.section-full-width {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    .template-ashwagandhacoffee-landing section .section, 
+    .template-ashwagandhacoffee-landing .shopify-section--collection-tabs .section,
+    .template-ashwagandhacoffee-landing .shopify-section--rich-text .section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        padding-block: 1.25rem;
+    }
+    .section-stack .arrows-div {
+        width: calc(100% - 2rem);
+    }
+}
+@media (max-width: 491px) {
+    .comparison-table-wrapper tr th:first-child, 
+    .comparison-table-wrapper tr td:first-child {
+        padding: .3rem;
+        padding-left: 0;
+    }
+    .comparison-table-wrapper tr th:not(:first-child), 
+    .comparison-table-wrapper tr td:not(:first-child) {
+        padding: .3rem;
+        font-size: .75rem;
+        line-height: 1.3;
+    }
+    .comparison-table-wrapper thead tr th img {
+        max-width: 90px;
+    }
+    .comparison-table-wrapper table tr td .table-title-sticky {
+        font-size: .85rem;
+        line-height: 1.3;
+    }
+    .comparison-table-wrapper thead tr th {
+        font-size: .75rem;
+        line-height: 1.3;
+    }
+    .comparison-table-wrapper .overflow-x-auto {
+        padding-top: 20px;
+    }
+    .comparison-table-wrapper tr td:last-child svg {
+        min-width: 16px;
+        min-height: 16px;
+        width: 16px;
+        height: 16px;
+        transform: unset;
+        margin-right: unset;
+    }
+    .comparison-table-wrapper tr td .last-child {
+        display: flex;
+        align-items: flex-start;
+    }
+    .comparison-table-wrapper tr td .last-child {
+        transform: unset;
+    }
+}
+@media (max-width: 401px) {
+    .section-stack .vr-container .vr-carosal .carousel-item {
+        flex: 0 0 100%;
+    }
+}
+@media (max-width: 381px) {
+    section.product-card-section .multi-column-item .product-card-info .product-text ul li:first-child strong:after {
+        left: -24px;
+        top: 3px;
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+    section.product-card-section .multi-column-item:nth-of-type(2) .product-card-info .product-text ul:last-child li:after {
+        width: 1.3rem;
+        height: 1.3rem;
+    }
+    section.product-card-section .multi-column-item:nth-of-type(2) .product-card-info .product-text ul:last-child li:after {
+        left: -24px;
+        top: 4px;
+    }
+}

@@ -1,0 +1,364 @@
+<style>
+  .slideshow-custom-section{
+    padding: 40px 0 32px 0;
+    background: #FEFAF2 !important;
+  }
+  .main-container-slideshow {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-container-slideshow .slide-show-section-subheading {
+    color: #161616;
+    text-align: center;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+
+  .main-container-slideshow .slide-show-block-container {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    width: 100%; 
+    margin-top: 16px;
+  }
+
+  .main-container-slideshow .slide-show-inner-block-container {
+    display: flex;
+    flex-direction: row;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;  
+  }
+
+  .main-container-slideshow .slide-show-block {
+    min-width: 100%; 
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    justify-content: space-between;
+  }
+
+  .main-container-slideshow .slide-show-block .slide-show-block-heading {
+    color: #ab8744;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 32px;
+  }
+  .main-container-slideshow .slide-show-block .slide-show-block-image{
+    padding: 0 16px;
+  }
+
+  .main-container-slideshow .slide-show-block .slide-show-block-image img {
+    width: 100%; 
+    height: auto; 
+    object-fit: cover;  
+  }
+
+  
+  .main-container-slideshow .pagination-container {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px;
+  }
+
+  .main-container-slideshow .pagination-container .pagination-dot {
+    width: 20px;
+    height: 3px;
+    background-color: #ab8744;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .main-container-slideshow .pagination-container .pagination-dot.active {
+    width: 20px;
+    background-color: #004A2B;
+  }
+
+  .slideshow-nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .slideshow-nav-button.prev {
+    left: 10px;
+    display: none;
+  }
+
+  .slideshow-nav-button.next {
+    right: 10px;
+    display: none;
+  }
+
+  .main-container-slideshow .slide-show-block .slide-show-block-image .desktop-banner {
+    display: none;
+  }
+  .text_content{
+    text-align: center;
+  }
+
+  @media only screen and (min-width: 700px) {
+  .slideshow-custom-section{
+    padding:48px 80px;
+  }
+  .main-container-slideshow .slide-show-block .slide-show-block-image{
+    padding: 0;
+  }
+   .main-container-slideshow .slide-show-block .slide-show-block-image .mobile-banner {
+      display: none;
+    }
+
+   .main-container-slideshow .slide-show-block .slide-show-block-image .desktop-banner {
+      display: block;
+    }
+
+    .main-container-slideshow .slide-show-section-subheading {
+      font-size: 18px;
+      line-height: 18px;
+    }
+
+    .main-container-slideshow .slide-show-block .slide-show-block-heading {
+      font-size: 45px;
+      line-height: 45px;
+    }
+    .main-container-slideshow .slide-show-block-container{
+      margin-top: 24px;
+    }
+  }
+
+</style>
+
+<div class="main-container-slideshow">
+  <div class="slide-show-section-subheading">
+    <p>{{ section.settings.sub_heading }}</p>
+  </div>
+  <div class="slide-show-block-container">
+    <div class="slide-show-inner-block-container" id="slideshow">
+      {%- for block in section.blocks -%}
+        <div class="slide-show-block">
+          <h1 class="slide-show-block-heading">{{ block.settings.heading }}</h1>
+          <div class="slide-show-block-image">
+            {% if block.settings.banner != blank %}
+              <img class="desktop-banner" src="/cdn/shop/{{ block.settings.banner }}" loading="lazy" alt="Slide Image">
+              {% else %}
+              {{- 'image' | placeholder_svg_tag: 'image-link-blocks__image placeholder' -}}
+            {% endif %}
+            {% if block.settings.mobile-banner != blank %}
+              <img class="mobile-banner" src="/cdn/shop/{{ block.settings.mobile-banner }}" loading="lazy" alt="Slide Image">
+            {% endif %}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    <!-- Optional: Add navigation buttons -->
+    <div class="slideshow-nav-button prev" id="prevButton">&#10094;</div>
+    <div class="slideshow-nav-button next" id="nextButton">&#10095;</div>
+  </div>
+
+  <!-- Pagination Dots -->
+  <div class="pagination-container" id="pagination"></div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+  let currentIndex = 0;
+  const slides = document.querySelectorAll(".slide-show-block");
+  const totalSlides = slides.length;
+  const slideshowContainer = document.getElementById("slideshow");
+  const paginationContainer = document.getElementById("pagination");
+  const nextButton = document.getElementById("nextButton");
+  const prevButton = document.getElementById("prevButton");
+
+  let speed = {{ section.settings.slide_speed }} || 5000;
+  let isSlideshowEnabled = {{ section.settings.enable_slideshow }};
+  let slideInterval;
+
+  // Create pagination dots
+  function createPaginationDots() {
+    paginationContainer.innerHTML = ""; // Clear existing dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement("div");
+      dot.classList.add("pagination-dot");
+      dot.setAttribute("data-index", i);
+      paginationContainer.appendChild(dot);
+    }
+    attachDotEventListeners();
+  }
+
+  // Attach event listeners to dots
+  function attachDotEventListeners() {
+    const dots = document.querySelectorAll(".pagination-dot");
+    dots.forEach((dot) => {
+      dot.addEventListener("click", function () {
+        currentIndex = parseInt(dot.getAttribute("data-index"));
+        updateSlideshowPosition();
+        updatePagination();
+      });
+    });
+  }
+
+  // Update slideshow position
+  function updateSlideshowPosition() {
+    slideshowContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+  }
+
+  // Update pagination
+  function updatePagination() {
+    document.querySelectorAll(".pagination-dot").forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentIndex);
+    });
+  }
+
+  // Next slide
+  function showNextSlide() {
+    currentIndex = (currentIndex + 1) % totalSlides;
+    updateSlideshowPosition();
+    updatePagination();
+  }
+
+  // Previous slide
+  function showPrevSlide() {
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    updateSlideshowPosition();
+    updatePagination();
+  }
+
+  // Start automatic slideshow
+  function startSlideshow() {
+    stopSlideshow(); // Ensure no duplicate intervals
+    if (isSlideshowEnabled) {
+      slideInterval = setInterval(showNextSlide, speed);
+    }
+  }
+
+  // Stop automatic slideshow
+  function stopSlideshow() {
+    if (slideInterval) {
+      clearInterval(slideInterval);
+    }
+  }
+
+  // Update slideshow settings dynamically when checkbox changes
+  function updateSlideshowSetting(newValue) {
+    isSlideshowEnabled = newValue;
+    if (isSlideshowEnabled) {
+      startSlideshow();
+    } else {
+      stopSlideshow();
+    }
+    createPaginationDots(); // Ensure pagination dots are recreated
+    updatePagination();
+  }
+
+  // Add click event listeners
+  nextButton.addEventListener("click", showNextSlide);
+  prevButton.addEventListener("click", showPrevSlide);
+
+  // Handle swipe gestures
+  let touchStartX = 0;
+  let touchEndX = 0;
+  slideshowContainer.addEventListener("touchstart", function (e) {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+  slideshowContainer.addEventListener("touchend", function (e) {
+    touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) {
+      showNextSlide();
+    } else if (touchEndX - touchStartX > 50) {
+      showPrevSlide();
+    }
+  });
+
+  // Listen for setting changes in Shopify Customizer
+  document.addEventListener("shopify:section:load", function () {
+    speed = {{ section.settings.slide_speed }} || 5000;
+    updateSlideshowSetting({{ section.settings.enable_slideshow }});
+  });
+
+  document.addEventListener("shopify:section:select", function () {
+    speed = {{ section.settings.slide_speed }} || 5000;
+    updateSlideshowSetting({{ section.settings.enable_slideshow }});
+  });
+
+  // Initial setup
+  createPaginationDots(); // Ensure dots are always created
+  startSlideshow();
+  updatePagination();
+});
+</script>
+
+{% schema %}
+{
+  "name": "Slideshow-new-pdp",
+  "class": "section shopify-section--reels-section slideshow-custom-section",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Banner",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner",
+          "label": "Banner"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile-banner",
+          "label": "Mobile Banner"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "range",
+      "id": "slide_speed",
+      "label": "Slide Speed",
+      "min": 1000,
+      "max": 9000,
+      "step": 100,
+      "default": 5000
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slideshow",
+      "label": "Enable Slideshow",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Slideshow-new-pdp",
+      "blocks": [
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

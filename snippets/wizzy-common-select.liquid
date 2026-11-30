@@ -1,0 +1,38 @@
+<script type='text/template' id='wizzy-common-select' wizzy-override>
+    <div class="wizzy-common-select-wrapper">
+        <div class="wizzy-common-select-container">
+            <div class="wizzy-common-select-overlay"></div>
+            <div class="wizzy-common-select-selector">
+            <span class="wizzy-common-select-label">
+                [[#label]]
+                [[&label]]
+                [[/label]]
+            </span>
+                <span class="wizzy-common-select-selectedItem">
+                [[&selectedItem]]
+            </span>
+            </div>
+
+            <div class="wizzy-common-select-options title-mobile" style="display:none">
+                  <span class="head">
+                  Sort by
+                  </span>
+                </div>
+            <div class="wizzy-common-select-options">
+                
+                [[#items]]
+                <div class="wizzy-common-select-option [[#isSelected]]selected[[/isSelected]]" title="[[&label]]">
+                    <div class="wizzy-sort-input"> 
+                      <input  class="checkbox" type="radio" name="sort_by" value="manual">
+                    </div>
+                    [[&label]]
+                   
+                </div>
+                [[/items]]
+                <button class="sortby-close" part="outside-close-button" is="close-button" aria-label="Close"><svg role="presentation" stroke-width="2" focusable="false" width="24" height="24" class="icon icon-close" viewBox="0 0 24 24">
+                  <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+                </svg></button>
+            </div>
+        </div>
+    </div>
+</script>

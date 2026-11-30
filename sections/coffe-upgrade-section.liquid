@@ -1,0 +1,209 @@
+<style>
+  section.section.coffe-upgrade{
+    background:#FEFAF2;
+    padding: 0;
+  }
+  section.section.coffe-upgrade .coffe-container{
+    padding: 40px 16px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  section.section.coffe-upgrade .coffe-container{
+     display: flex;
+     flex-direction: column;
+     gap: 32px;
+     align-items: center;
+    text-align: center;
+   }
+  section.section.coffe-upgrade .coffe-container .top-headings{
+    display: flex;
+     flex-direction: column;
+    gap: 24px;
+  }
+  section.section.coffe-upgrade .coffe-container .top-headings .h3-subheading{
+    color: #161616;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+  section.section.coffe-upgrade .coffe-container .top-headings h1{
+    color: #AB8744;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 32px; 
+  }
+  section.section.coffe-upgrade .coffe-container .img-box, section.section.coffe-upgrade .coffe-container .img-box img{
+    width: 100%;
+    height: auto;
+  }
+  section.section.coffe-upgrade .coffe-container .desk{
+    display: none;
+  }
+  section.section.coffe-upgrade .coffe-container .mobile{
+    display: block;
+  }
+  section.section.coffe-upgrade .coffe-container .bottom-btn{
+     display: flex;
+     flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+  section.section.coffe-upgrade .coffe-container .bottom-btn .try-btn{
+    padding: 16px 48px;
+    background: #AB8744;
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1; /* 135% */
+    max-width: 265px;
+    white-space: nowrap;
+    /* font-family: "Lao MN" !important; */
+  }
+  section.section.coffe-upgrade .coffe-container .bottom-btn .try-btn.new-page.ash-page{
+    display: none;
+  }
+  section.section.coffe-upgrade .coffe-container .bottom-btn .bottom-txt{
+    color: #161616;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px; /* 142.857% */
+  }
+  @media only screen and (min-width: 700px){
+    section.section.coffe-upgrade .coffe-container{
+      gap: 48px;
+      padding: 48px 80px;
+    }
+    section.section.coffe-upgrade .coffe-container .top-headings{
+      gap: 32px;
+    }
+    section.section.coffe-upgrade .coffe-container .top-headings .h3-subheading{
+      font-size: 18px; 
+      letter-spacing: 1.8px;
+     }
+     section.section.coffe-upgrade .coffe-container .top-headings h1{
+      font-size: 45px;
+      line-height: 45px;
+     }
+    section.section.coffe-upgrade .coffe-container .desk{
+    display: block;
+  }
+    section.section.coffe-upgrade .coffe-container .mobile{
+    display: none;
+  }
+  section.section.coffe-upgrade .coffe-container .bottom-btn .try-btn{
+    font-size: 20px;
+  }
+ section.section.coffe-upgrade .coffe-container .bottom-btn .bottom-txt{
+    line-height: 16px;
+ }
+  }
+</style>
+
+{% if template.suffix == 'ashwagandha-coffe-new-pg' %}
+  <style>
+    section.section.coffe-upgrade .coffe-container .bottom-btn .try-btn.other-pg{
+    display: none;
+  }
+    section.section.coffe-upgrade .coffe-container .bottom-btn .try-btn.new-page.ash-page{
+      display: block;
+    }
+  </style>
+{% endif %}
+
+<div class="coffe-container">
+  <div class="top-headings">
+    <p class="h3-subheading">{{ section.settings['sub-heading'] }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+  </div>
+  <div class="img-box">
+    {% if section.settings['destop-img'] != blnk %}
+      <img class="imge desk" src="/cdn/shop/{{ section.settings.destop-img }}" loading="lazy">
+    {% endif %}
+    {% if section.settings['mobile-img'] %}
+      <img class="imge mobile" src="/cdn/shop/{{ section.settings.mobile-img }}" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="bottom-btn">
+    <a class="try-btn other-pg" href="{{ section.settings.btn-url }}">{{ section.settings['btn-text'] }}</a>
+    <a class="try-btn new-page ash-page" href="">{{ section.settings['btn-text'] }}</a>
+    <p class="bottom-txt">{{ section.settings['botom-text'] }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "coffe-upgrade-section",
+  "class": "section coffe-upgrade",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "heading"
+    },
+    {
+      "type": "text",
+      "id": "sub-heading",
+      "label": "sub heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "destop-img",
+      "label": "Desktop Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile-img",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "btn-text",
+      "label": "button text"
+    },
+    {
+      "type": "url",
+      "id": "btn-url",
+      "label": "url"
+    },
+    {
+      "type": "text",
+      "id": "botom-text",
+      "label": "Bottom text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "coffe-upgrade-section"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    // Get both desktop and mobile buttons
+    const ashPageButtons = document.querySelectorAll('.new-page.ash-page');
+
+    // Loop through all buttons with .ash-page class
+    ashPageButtons.forEach(function(button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+
+        // Find the input with the variant ID
+        const productInput = document.querySelector('input[name="id"]');
+
+        if (productInput && productInput.value) {
+          const variantId = productInput.value;
+          const checkoutUrl = `/cart/${variantId}:1`;
+          window.location.href = checkoutUrl;
+        } else {
+          console.error('Product ID not found');
+        }
+      });
+    });
+  });
+
+</script>

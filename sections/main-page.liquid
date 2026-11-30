@@ -1,0 +1,95 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --page-max-width: {{ section.settings.content_width }};
+  }
+  .shopify-section--main-page .container {
+    margin-inline: 120px;
+  }
+  .page-spacer {
+    margin-block: 100px;
+  }
+  .page-spacer > .page > h1 {
+    color: #AB8744;
+    font-size: 45px;
+    line-height: 45px;
+    font-weight: 250;
+  }
+  .page-spacer > .page > .prose > h1, .page-spacer > .page > .prose > h2, .page-spacer > .page > .prose > h3, .page-spacer > .page > .prose > h4, .page-spacer > .page > .prose > h5, .page-spacer > .page > .prose > h6 {
+    color: #AB8744;
+    font-family: Lao MN !important;
+    font-weight: 250 !important;
+  }
+  .page-spacer > .page > .prose > p {
+    line-height: 25px;
+    margin-block-start: 0 !important;
+  }
+
+  @media screen and (max-width: 699px) {
+    .shopify-section--main-page .container {
+      margin-inline: 38px;
+    }
+    .page-spacer {
+      margin-block: 60px;
+    }
+    .page-spacer > .page > h1 {
+      font-size: 28px;
+      line-height: 35px;
+    }
+    .page-spacer > .page > .prose > p {
+      line-height: 20px;
+    }
+    
+  }
+</style>
+
+<div class="container">
+  <div class="page-spacer">
+    <div class="page">
+      <h1 class="h1 text-center">{{ page.title }}</h1>
+
+      {%- if page.content != empty -%}
+        <div class="prose">
+          {{ page.content }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page",
+  "class": "shopify-section--main-page",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "60ch",
+          "label": "Small"
+        },
+        {
+          "value": "80ch",
+          "label": "Medium"
+        },
+        {
+          "value": "100ch",
+          "label": "Large"
+        },
+        {
+          "value": "120ch",
+          "label": "X-Large"
+        },
+        {
+          "value": "100%",
+          "label": "Full width"
+        }
+      ],
+      "default": "80ch"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,773 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --multi-column-grid: {% if section.settings.stack_on_mobile %}none{% else %}auto / auto-flow 73vw{% endif %};
+      --multi-column-list-gap: {% if section.settings.gap == 'small' %}var(--grid-gutter){% elsif section.settings.gap == 'medium' %}var(--spacing-12){% elsif section.settings.gap == 'large' %}var(--spacing-20){% else %}var(--spacing-28){% endif %};
+     
+    }
+ {% if section.settings.stack_on_mobile == true %}
+ @media (max-width: 999px) {
+    #shopify-section-{{ section.id }} .section-stack .multi-column {
+        --multi-column-list-row-min-gap: var(--spacing-16);
+        grid: auto / repeat(3, minmax(0, 1fr)); 
+    }
+}
+   @media (max-width: 767px) {
+     #shopify-section-{{ section.id }} .section-stack .multi-column {
+         grid: auto / repeat(1, minmax(0, 1fr)); 
+        gap: 1.5rem; 
+         margin-top: 0rem; 
+    }
+}
+
+
+ {% endif %}
+  {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}
+   /* Optional: show grabbing cursor while dragging */
+.desktop-section-slider .carousel.vr-carosal.dragging {
+  cursor: grabbing;
+  cursor: -webkit-grabbing;
+}
+.section-stack .vr-container {
+  display: flex;
+}
+.section-stack .vr-container .vr-carosal {
+  display: flex;
+  column-gap: 16px;
+}
+.carousel-item {
+  max-width: 468px !important;
+  flex: 0 0 34%;
+  width: 100%;
+}
+.desktop-section-slider .vr-container .vr-carosal {
+  display: flex;
+  column-gap: 16px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  cursor: grab;
+  cursor: -webkit-grab;
+}
+@media (max-width: 767px) {
+  .mobile-section-slider .vr-container .vr-carosal {
+    display: flex;
+    column-gap: 16px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    cursor: grab;
+    cursor: -webkit-grab;
+  }
+  .mobile-section-stack.desktop-section-slider .vr-container .vr-carosal {
+    overflow-x: unset;
+    flex-wrap: wrap;
+    cursor: default;
+        gap: 1.5rem; 
+  }
+}
+ {% endif %}
+{% comment %} @media (min-width: 770px) {
+  #shopify-section-{{ section.id }} .multi-column  {
+    --multi-column-grid: {% if section.settings.stack_on_desktop %}none{% else %}auto / auto-flow 73vw{% endif %};
+  }
+} {% endcomment %}
+  </style>
+
+  <div {% render 'section-properties' %} class="{{ section.settings.custom_class }}">
+    <div class="section-stack  {% if section.settings.stack_on_mobile == true %} mobile-section-stack {% else %} mobile-section-slider custom-video{% endif %} {% if section.settings.stack_on_desktop == false %}desktop-section-slider custom-video{% else %}custom-stack{% endif %}" >
+      {%- render 'section-header', subheading: section.settings.subheading, select_rating:section.settings.select_rating, enable_ratings:section.settings.enable_ratings,ratings_text:section.settings.ratings_text,liquid: section.settings.liquid, heading: section.settings.title, content: section.settings.content, text_alignment: section.settings.text_alignment, custom_link_text: section.settings.custom_link_text, custom_link_url: section.settings.custom_link_url -%}
+
+      <div class="multi-column bleed {{ section.settings.stack_on_desktop }}-{{ section.settings.stack_on_mobile }} {% if section.settings.stack_on_desktop == true %}lg:unbleed{% else %}md:bleed{% endif %}  {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}carousel-container snap-start vr-container{% endif %}">
+         {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}
+          <div class="carousel vr-carosal" id="carousel">
+            {% endif %}
+        {%- for block in section.blocks -%}
+          {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}
+           <div class="carousel-item vr-item">
+            {% endif %}
+          {%- liquid
+            assign loading_strategy = nil
+  
+            if section.index > 3 or forloop.index > 3
+              assign loading_strategy = 'lazy'
+            endif
+          -%}
+
+          {%- case block.type -%}
+            {%- when 'item' -%}
+              <div class="multi-column__item justify-{{ section.settings.text_alignment }} snap-start" style="--multi-column-item-column-count: span {{ 12.0 | divided_by: block.settings.column_size | round }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.video != blank -%}
+               <video-media {% if block.settings.autoplay == 'true' %}autoplay {% else %} loaded can-play{% endif %}  style="--aspect-ratio: {{ block.settings.video.aspect_ratio }}">
+      {%- assign posterImage = block.settings.poster | img_url: 'master' -%}
+      {%- assign show_controls = block.settings.show_controls -%}
+      {%- assign loopJTPL = block.settings.autoplay -%}
+      
+      {%- if show_controls == true -%}
+        {%- assign mutedJTPL = false -%}
+      {%- else -%}
+        {%- assign mutedJTPL = true -%}
+      {%- endif -%}
+      
+      {%- if block.settings.poster != blank -%}
+        {{ block.settings.video | video_tag: playsinline: true, muted: mutedJTPL, loop: loopJTPL, preload: 'metadata', class: 'rounded', poster: posterImage, controls: show_controls }}
+      {%- else -%}                  
+        {{ block.settings.video | video_tag: playsinline: true, muted: mutedJTPL, loop: loopJTPL, preload: 'metadata', class: 'rounded', controls: show_controls }}
+      {%- endif -%}
+    </video-media>
+               
+                {%- elsif block.settings.image != blank -%}
+                  {%- capture sizes -%}(max-width: 699px) calc(73vw - 40px), (max-width: 999px) calc(38vw - 64px), calc(min({{ settings.page_width }}px, 100vw) / {{ block.settings.column_size }}){%- endcapture -%}
+                  {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800', class: 'rounded' -}}
+                {%- endif -%}
+
+                {%- if block.settings.title != blank or block.settings.content != blank or block.settings.link_text != blank -%}
+                  <div class="v-stack gap-4 text-{{ section.settings.text_alignment }}">
+                    {%- if block.settings.enable_ratings != blank or block.settings.ratings_text != blank -%}
+                      <div class="custom-svg-jtpl">
+                        {%- if block.settings.enable_ratings == true -%}
+                     <span>
+                      {%- assign select_rating = block.settings.select_rating | plus : 0 -%}
+                         {% if select_rating  == 4.5 %}
+                      {% render 'rating-svg' %}
+
+                         {% elsif select_rating  < 5 %}
+                          {% assign empty_star = 5 | minus : select_rating %}
+                          {% for x in (1..select_rating) %}
+                              <svg xmlns="http://www.w3.org/2000/svg" fill="#ab8744" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+                          {% endfor %}
+                          {% for j in (1..empty_star) %}                            
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="#999" viewBox="0 0 15 15" width="16px"><path d="M6.617.924c.3-.92 1.603-.92 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L.548 6.717c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69L6.618.925h-.001z"></path></svg>
+                       
+                          {% endfor %}
+                        {% else %}                       
+                      {% render 'rating-svg2' %}
+                      {%- endif -%}
+                    </span>{%- endif -%}
+                       {%- if block.settings.ratings_text != blank -%} <p class="custom-subheading">{{ block.settings.ratings_text }}</p> {%- endif -%}
+                     
+                      </div>
+                      {%- endif -%}
+                    {%- if block.settings.title != blank -%}
+                      <{{ block.settings.custom_tag }} class="{{ block.settings.heading_tag }}">{{ block.settings.title | escape }}</{{ block.settings.custom_tag }}>
+                    {%- endif -%}
+
+                    {%- if block.settings.content != blank or block.settings.link_text != blank -%}
+                      <div class="prose">
+                        {{- block.settings.content -}}
+
+                        {%- if block.settings.link_text != blank -%}
+                          <div>
+                            {%- if block.settings.link_style == 'link' -%}
+                              <a href="{{ block.settings.link_url }}" class="link">{{ block.settings.link_text | escape }}</a>
+                            {%- else -%}
+                              {%- render 'button', href: block.settings.link_url, content: block.settings.link_text, size: 'lg' -%}
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+
+            {%- when 'spacer' -%}
+              <div class="multi-column__item hidden md:block" style="--multi-column-item-column-count: span {{ 12.0 | divided_by: block.settings.column_size | round }}" {{ block.shopify_attributes }}></div>
+          {%- endcase -%}
+           {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}
+            </div>
+          {% endif %}
+        {%- endfor -%}
+         {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}</div>{% endif %}
+      {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}
+       <div class="arrows-div  {% if section.settings.stack_on_desktop == false %}desktop-slider{% endif %} {% if section.settings.stack_on_mobile == false %}mobile-slider{% endif %}">
+            <button class="carousel-arrow left-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left carousel__button__svg w-2/3" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+            </button>
+            <button class="carousel-arrow right-arrow">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right carousel__button__svg w-2/3" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </button>
+          </div>
+        {% endif %}
+      </div>
+      {% if section.settings.custom_link_text != blank  %}
+      <div class="custom-button justify-{{ section.settings.text_alignment }}">
+        {%- render 'button', href: section.settings.custom_link_url, content: section.settings.custom_link_text, size: 'lg' -%}
+      </div>
+    {% endif %}
+    </div>
+  </div>
+{%- endif -%}
+ {% if section.settings.stack_on_desktop == false or section.settings.stack_on_mobile == false %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const sliders = document.querySelectorAll(".custom-video");
+
+    sliders.forEach((slider) => {
+      const container = slider.querySelector(".carousel.vr-carosal");
+      const leftArrow = slider.querySelector(".left-arrow");
+      const rightArrow = slider.querySelector(".right-arrow");
+
+      if (!container || !leftArrow || !rightArrow) return;
+
+      function getSlideAmount() {
+         const width = window.innerWidth;
+        if (slider.closest(".ingredients-result")) {
+            if (width < 408) return 370;
+            if (width < 700) return 430;  
+            return 490; 
+          }
+
+          if (width < 376) return 370;   
+          if (width < 700) return 420;  
+          return 490;    
+      }
+
+      // Update arrow state
+      function updateArrows() {
+        if (container.scrollLeft <= 0) {
+          leftArrow.classList.add("disabled");
+        } else {
+          leftArrow.classList.remove("disabled");
+        }
+
+        if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 2) {
+          rightArrow.classList.add("disabled");
+        } else {
+          rightArrow.classList.remove("disabled");
+        }
+      }
+
+      // Initial state
+      updateArrows();
+
+      // Arrow Clicks
+      leftArrow.addEventListener("click", () => {
+        container.scrollBy({ left: -getSlideAmount(), behavior: "smooth" });
+        setTimeout(updateArrows, 400); // thoda delay for smooth scroll
+      });
+
+      rightArrow.addEventListener("click", () => {
+        container.scrollBy({ left: getSlideAmount(), behavior: "smooth" });
+        setTimeout(updateArrows, 400);
+      });
+
+      // Drag to scroll
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      container.addEventListener("mousedown", (e) => {
+        isDown = true;
+        container.classList.add("dragging");
+        startX = e.pageX - container.offsetLeft;
+        scrollLeft = container.scrollLeft;
+      });
+
+      container.addEventListener("mouseleave", () => {
+        isDown = false;
+        container.classList.remove("dragging");
+      });
+
+      container.addEventListener("mouseup", () => {
+        isDown = false;
+        container.classList.remove("dragging");
+        updateArrows();
+      });
+
+      container.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - container.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        container.scrollLeft = scrollLeft - walk;
+        updateArrows();
+      });
+
+      // Scroll listener (in case of touchpad / manual scroll)
+      container.addEventListener("scroll", updateArrows);
+    });
+  });
+</script>
+{% endif %}
+{% schema %}
+{
+  "name": "Multi-column",
+  "class": "shopify-section--multi-column",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom Class",
+      "default": "custom class"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_on_mobile",
+      "label": "Stack on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_on_desktop",
+      "label": "Stack on Desktop",
+      "default": false
+    },
+
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Gap spacing",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+        "value": "x-large",
+        "label": "X-Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "About"
+    },
+    {
+          "type": "select",
+          "id": "custom_tag",
+          "label": "Tag",
+          "options": [
+            {
+              "value": "h1",
+              "label": "h1"
+            },
+            {
+              "value": "h2",
+              "label": "h2"
+            },
+            {
+              "value": "h3",
+              "label": "h3"
+            },
+            {
+              "value": "h4",
+              "label": "h4"
+            },
+            {
+              "value": "h5",
+              "label": "h5"
+            },
+            {
+              "value": "h6",
+              "label": "h6"
+            },
+            {
+              "value": "p",
+              "label": "p"
+            }
+          ],
+          "default": "p"
+        },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured content"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Organize content into multiple columns to share useful information to your customers about your products, values...</p>"
+    },
+    {
+          "type": "text",
+          "id": "custom_link_text",
+          "label": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "custom_link_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_ratings",
+          "label": "Enable star ratings"
+
+        },
+         {
+      "type": "header",
+      "content": "Ratings"
+    },
+         {
+          "type": "text",
+          "id": "ratings_text",
+          "label": "Ratings Text",
+          "info": "Show text with star ratings"
+        },
+        {
+          "type": "select",
+          "id": "select_rating",
+          "label": "Select Rating",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "4.5",
+              "label": "4.5"
+            },
+            {
+              "value": "5",
+              "label": "5"
+            }
+          ],
+          "default": "5"
+        },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1400 x 1400px .jpg recommended"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Video are muted automatically and will autoplay."
+        },
+        {
+        "type": "image_picker",
+        "id": "poster",
+        "label": "Poster image",
+        "info": "3200 x 1600px .jpg recommended. Poster is not visible when autoplay is enabled."
+       },
+        {
+        "type": "checkbox",
+        "id": "show_controls",
+        "label": "Show Controls",
+        "default": false
+        },
+       
+        {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Autoplay",
+        "info": "Video are muted to allow autoplay. For best results, do not add any content on top of the video when autoplay is enabled.",
+        "default": false
+        },
+        {
+          "type": "select",
+          "id": "column_size",
+          "label": "Desktop item size",
+          "options": [
+            {
+              "value": "4",
+              "label": "25%"
+            },
+            {
+              "value": "3",
+              "label": "33%"
+            },
+            {
+              "value": "2",
+              "label": "50%"
+            },
+            {
+              "value": "1.5",
+              "label": "66%"
+            }
+          ],
+          "default": "3"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Column title"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "select",
+          "id": "custom_tag",
+          "label": "Tag",
+          "options": [
+            {
+              "value": "h1",
+              "label": "h1"
+            },
+            {
+              "value": "h2",
+              "label": "h2"
+            },
+            {
+              "value": "h3",
+              "label": "h3"
+            },
+            {
+              "value": "h4",
+              "label": "h4"
+            },
+            {
+              "value": "h5",
+              "label": "h5"
+            },
+            {
+              "value": "h6",
+              "label": "h6"
+            },
+            {
+              "value": "p",
+              "label": "p"
+            }
+          ],
+          "default": "p"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_ratings",
+          "label": "Enable star ratings"
+
+        },
+         {
+          "type": "text",
+          "id": "ratings_text",
+          "label": "Ratings Text",
+          "info": "Show text with star ratings"
+        },
+        {
+          "type": "select",
+          "id": "select_rating",
+          "label": "Select Rating",
+          "options": [
+            {
+              "value": "1",
+              "label": "1"
+            },
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "3",
+              "label": "3"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "4.5",
+              "label": "4.5"
+            },
+            {
+              "value": "5",
+              "label": "5"
+            }
+          ],
+          "default": "5"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text"
+        },
+        {
+          "type": "select",
+          "id": "link_style",
+          "label": "Link style",
+          "options": [
+            {
+              "value": "link",
+              "label": "Link"
+            },
+            {
+              "value": "button",
+              "label": "Button"
+            }
+          ],
+          "default": "link"
+        }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Spacer",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add extra space between columns. Ignored on mobile and tablets."
+        },
+        {
+          "type": "select",
+          "id": "column_size",
+          "label": "Desktop item size",
+          "options": [
+            {
+              "value": "12",
+              "label": "8%"
+            },
+            {
+              "value": "6",
+              "label": "16%"
+            },
+            {
+              "value": "4",
+              "label": "25%"
+            },
+            {
+              "value": "3",
+              "label": "33%"
+            }
+          ],
+          "default": "12"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi-column",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

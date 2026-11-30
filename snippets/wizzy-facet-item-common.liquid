@@ -1,0 +1,36 @@
+<script type='text/template' id='wizzy-facet-item-common' wizzy-override>
+    <li class="wizzy-facet-list-item [[#isSwatch]]facet-has-swatch[[/isSwatch]] [[#isSelected]]active[[/isSelected]]"
+        data-key="[[ key ]]" data-term="[[& label ]]" title="[[& label ]]">
+    <span class="wizzy-facet-list-item-label">
+    
+
+[[#isSwatch]]
+<span class="wizzy-facet-item-swatch-wrapper [[#isVisualSwatch]]facet-visual-swatch[[/isVisualSwatch]]
+    [[^isVisualSwatch]]facet-text-swatch[[/isVisualSwatch]]">
+    <span class="wizzy-facet-item-swatch [[#isVisualSwatch]]facet-visual-swatch[[/isVisualSwatch]]
+        [[^isVisualSwatch]]facet-text-swatch[[/isVisualSwatch]]"
+          style="[[#isVisualSwatch]][[#isURLSwatch]]background-image:url([[swatchValue]]);[[/isURLSwatch]]
+            [[^isURLSwatch]]background-color:[[swatchValue]];[[/isURLSwatch]][[/isVisualSwatch]]">
+        [[#value]]
+            <span class="wizzy-facet-swatch-individual-value">[[value]]</span>
+        [[/value]]
+        [[^isVisualSwatch]]
+            <span class="wizzy-facet-swatch-value">[[swatchValue]]</span>
+        [[/isVisualSwatch]]
+    </span>
+</span>
+[[/isSwatch]]
+
+
+    <span class="facet-item-label-value">[[& label ]]</span>
+    <span class="wizzy-facet-list-item-count">
+      ([[ count ]])
+    </span>
+    </span>
+        
+    <span class="wizzy-facet-list-item-checkbox">
+        <input type="checkbox" class="wizzy-facet-list-item-checkbox-input" [[#isSelected]]checked[[/isSelected]] />
+        <div class="checkbox-indicator"></div>
+    </span>
+    </li>
+</script>

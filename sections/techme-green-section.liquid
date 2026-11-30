@@ -1,0 +1,113 @@
+<style>
+  section.techme-green{
+     max-width: unset;
+  }
+  .techme-green .section{
+    padding: 32px;
+    background: #004A2B;
+  }
+  .techme-green .section .section-stack{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .techme-green .section .section-stack .green-text{
+    max-width: 720px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .techme-green .section .section-stack .green-text .gold-txt{
+    color: var(--Gold, #AB8744);
+    font-size: 14px;
+    line-height: 1; 
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+  .techme-green .section .section-stack .green-text .white-txt p{
+    color: #FFF;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px; /* 142.857% */
+  }
+  .techme-green .section .section-stack .img-div{
+    max-width: 169px;
+    display: flex;
+    align-items: center;
+  }
+   @media screen and (min-width: 700px){
+       .techme-green .section{
+          padding: 48px 160px;
+        }
+       .techme-green .section .section-stack{
+          justify-content: space-between;
+          flex-direction: row; 
+       }
+       .techme-green .section .section-stack .green-text{
+         gap: 24px;
+         align-items: normal;
+       }
+      .techme-green .section .section-stack .img-div{
+         max-width: 301px;
+      }
+     .techme-green .section .section-stack .green-text .gold-txt{
+        font-size: 18px;
+        letter-spacing: 1.8px;
+     }
+     .techme-green .section .section-stack .green-text .white-txt p{
+        font-size: 18px;
+        line-height: 23px;
+        text-align: left;
+     }
+   }
+</style>
+
+  <div {% render 'section-properties' %}>
+    <div class="section-stack">
+      {% if section.settings.tm-logo %}
+        <div class="img-div">
+          <img src="{{ section.settings.tm-logo | img_url: 'original' }}">
+        </div>
+      {% endif %}
+      <div class="green-text">
+        <h2 class="gold-txt">{{ section.settings.title }}</h2>
+        <div class="white-txt">
+          {{ section.settings.content }}
+        </div>
+      </div>
+    </div>
+  </div>
+{% schema %}
+  {
+    "name": "techme-green-section",
+    "tag": "section",
+    "class": "techme-green",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "tm-logo",
+        "label": "tech-me Logo"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "title"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "content",
+        "default":"<p>content</p>"
+      }
+    ],
+    "presets": [
+      {
+        "name": "techme-green-section"
+      }
+    ]
+  }
+{% endschema %}

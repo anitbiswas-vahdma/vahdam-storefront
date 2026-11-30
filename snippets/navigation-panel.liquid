@@ -1,0 +1,281 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+MEGA MENU PANEL
+----------------------------------------------------------------------------------------------------------------------
+
+This component is used to show the different links in different panel for the menu drawer
+
+********************************************
+Supported variables
+********************************************
+
+* main_menu: the menu to show for the primary menu
+* secondary_menu: the secondary menu (shown on mobile)
+* mega_menu_block: use when mega menu is set to drawer
+* is_mega_menu: set to true if mega menu is set to drawer
+* layout
+{%- endcomment -%}
+
+<div class="panel-list__wrapper">
+  <div class="panel">
+    <div class="panel__wrapper" {% if mega_menu_block.settings.promo_content_layout == 'grid' or mega_menu_block.settings.promo_content_layout == 'collage' %}style="--panel-wrapper-justify-content: flex-start"{% endif %}>
+
+      {% if section.settings.mobile_top_banner != blank or section.settings.mobile_top_banner2 != blank %}
+        {% assign currtemp = page.metafields.custom.jewels_diamonds.value[0] | strip %}
+
+        {% if currtemp == blank %}
+          {% assign currtemp = collection.metafields.custom.jewels_diamonds.value[0] | strip %}
+        {% endif %}
+
+        {% if currtemp == blank %}
+          {% assign currtemp = product.metafields.custom.jewels_diamonds.value[0] | strip %}
+        {% endif %}
+      
+        {% if currtemp != blank and currtemp == 'Diamonds' %}
+          <a class="new-menu_banner" href="{{ section.settings.mobile_top_banner_link2 }}">
+            <img src="/cdn/shop/{{ section.settings.mobile_top_banner2 }}" alt="Mega Menu Banner">
+          </a>
+        {% else %}
+          <a class="new-menu_banner" href="{{ section.settings.mobile_top_banner_link }}">
+            <img src="/cdn/shop/{{ section.settings.mobile_top_banner }}" alt="Mega Menu Banner">
+          </a>
+        {% endif %}
+      {% endif %}
+      
+      <div class="panel__scroller v-stack gap-8">
+        {%- if is_mega_menu -%}
+          <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}" {%- if section.settings.opening_from == 'bottom' -%}class="sm-max:hidden"{%- endif -%}>
+            {%- render 'icon' with 'close', width: 19, height: 19 -%}
+          </button>
+        {%- endif -%}
+
+        <div class="searchandaccount">
+          <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+            <input type="hidden" name="type" value="product" /> <!-- restrict search to products -->
+            <div class="search-input-wrapper">
+              <span class="search-icon">
+                <!-- magnifying glass icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 17" fill="none">
+                  <path d="M7.13086 0.576294C10.5963 0.576304 13.4159 3.34795 13.416 6.76477C13.416 10.1308 10.6797 12.8685 7.28516 12.9493V12.9611H7.13086C3.66507 12.9611 0.845703 10.1814 0.845703 6.76477C0.845785 3.34794 3.66537 0.576294 7.13086 0.576294ZM7.13086 1.31848C4.07856 1.31848 1.59579 3.76645 1.5957 6.76477C1.5957 9.7633 4.07872 12.2189 7.13867 12.2189C10.1987 12.2188 12.6816 9.77075 12.6816 6.76477C12.6816 3.75938 10.1914 1.31849 7.13086 1.31848Z" fill="#808080" stroke="#808080" stroke-width="0.308"/>
+                  <path d="M10.3477 11.2028C10.5001 11.0779 10.7351 11.0852 10.8711 11.2448L15.1367 16.1813L15.1377 16.1823C15.264 16.3314 15.2576 16.5601 15.1035 16.6959L15.1045 16.6969C15.1032 16.6982 15.101 16.6986 15.0996 16.6998C15.0977 16.7015 15.0967 16.7041 15.0947 16.7057L15.0938 16.7047C15.0205 16.7709 14.9297 16.7946 14.8574 16.7946C14.7567 16.7945 14.6504 16.7562 14.5713 16.6656L14.5703 16.6647L10.3057 11.7272L10.3047 11.7262C10.1757 11.5738 10.1836 11.3373 10.3477 11.2028Z" fill="#808080" stroke="#808080" stroke-width="0.308"/>
+                </svg>
+              </span>
+              <input type="search" name="q" placeholder="Search for a Product" class="search-input" required>
+            </div>
+          </form>
+          <a href="/account">
+            <svg width="50" height="50" viewBox="0 0 50 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="50" height="50" transform="translate(0 0.685303)" fill="#FEFAF2"/>
+              <path d="M25 16.5941C22.5698 16.5941 20.5957 18.5682 20.5957 20.9984C20.5957 23.4286 22.5698 25.4027 25 25.4027H25.1543V25.389C27.5131 25.3076 29.4043 23.3681 29.4043 20.9896C29.4041 18.5592 27.4297 16.5941 25 16.5941ZM25 17.3851C26.9894 17.3851 28.6133 19.001 28.6133 20.9984C28.6133 22.9958 26.9894 24.6117 25 24.6117C23.0108 24.6117 21.3867 22.9876 21.3867 20.9984C21.3867 19.0093 23.0108 17.3851 25 17.3851Z" fill="#AB8744" stroke="#AB8744" stroke-width="0.308"/>
+              <path d="M24.9902 24.7179V24.7189C21.6085 24.7287 18.8458 27.3548 18.8457 30.5958V34.3732C18.8457 34.595 19.0309 34.7765 19.2617 34.7765H19.6768V30.587C19.6768 27.7994 22.0546 25.5236 25 25.5236C27.9454 25.5236 30.3232 27.7994 30.3232 30.587V34.7765H30.7383C30.9525 34.7765 31.1543 34.6109 31.1543 34.3732V30.5958C31.1542 27.3548 28.3915 24.7287 25.0098 24.7189V24.7179H24.9902Z" fill="#AB8744" stroke="#AB8744" stroke-width="0.308"/>
+            </svg>
+          </a>
+        </div>
+
+        <ul class="v-stack gap-4 first-level">
+          
+          {%- for link in main_menu.links -%}
+            <li class="menu-item general-link-item">
+              {%- if link.links.size > 0 -%}
+              
+                <button class="menu-toggle-btn text-with-icon w-full group justify-between" aria-expanded="false" data-panel="1-{% increment level_1 %}">
+                  <div class="linkcollbtntext">
+                    <div class="img-txt">
+                      <p class="collshopnow firstlevellink">{{ link.title }}</p>
+                    </div>
+                    <span class="plus_arrow firstlevelsvg"><!-- Plus Icon -->
+                      <svg class="plus" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                        <path d="M6.90951 1.5V12.1667M12.2428 6.83333H1.57617" stroke="#282828" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      <!-- Minus Icon (will be displayed when submenu is open) -->
+                      <svg class="minus" xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                        <path d="M13.3327 8.5H2.66602" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+                
+                <!-- Second-level submenu (hidden by default) -->
+                {% comment %} <div class="submenu second-level hidden">
+                  <ul>
+                    {%- for sub_link in link.links -%}
+                      <li>
+                        <a href="{{ sub_link.url }}">
+                          <span>{{ sub_link.title }}</span>
+                        </a>
+                      </li>
+                    {%- endfor %}
+                  </ul>
+                </div> {% endcomment %}
+                <div class="submenu second-level hidden">
+                  <ul class="secondlevelul">
+                    {%- for sub_link in link.links -%}
+                      <li class="menu-item">
+                        {%- if sub_link.links.size > 0 -%}
+                          <!-- Level 2 toggle behaves like level 1 -->
+                          <button class="menu-toggle-btn text-with-icon w-full group justify-between secondullinks" aria-expanded="false" data-level="2" data-panel="2-{% increment level_2 %}">
+                            <div class="linkcollbtntext">
+                              <div class="img-txt">
+                                <p class="collshopnow secondlevellink">{{ sub_link.title }}</p>
+                              </div>
+                              <span class="plus_arrow secondlevelsvg">
+                                <!-- Plus -->
+                                <svg class="plus" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                                  <path d="M6.90951 1.5V12.1667M12.2428 6.83333H1.57617" stroke="#282828" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <!-- Minus -->
+                                <svg class="minus" xmlns="http://www.w3.org/2000/svg" width="16" height="17" viewBox="0 0 16 17" fill="none">
+                                  <path d="M13.3327 8.5H2.66602" stroke="#141B34" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </div>
+                          </button>
+
+                          <!-- Third-level submenu -->
+                          <div class="submenu third-level hidden">
+                            <ul class="thirdlevelul">
+                              {%- for sub_sub_link in sub_link.links -%}
+                                <li class="thirdlevellink">
+                                  <a class="thirdullinks" href="{{ sub_sub_link.url }}">
+                                    <span>{{ sub_sub_link.title }}</span>
+                                  </a>
+                                </li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        {%- else -%}
+                          <!-- Level 2 simple link (no children) -->
+                          <a href="{{ sub_link.url }}" class="general-link menu-item-link text-with-icon w-full group justify-between secondullinks">
+                            <div class="linkcollbtntext">
+                              <div class="img-txt">
+                                <p class="collshopnow secondlevellink">{{ sub_link.title }}</p>
+                              </div>
+                            </div>
+                          </a>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- else -%}
+                <a href="{{ link.url }}" class="general-link menu-item-link text-with-icon w-full group justify-between">
+  
+                  <div class="linkcollbtntext">
+                    <div class="img-txt">
+                      <p class="collshopnow firstlevellink">{{ link.title }}</p>
+                    </div>
+                  </div>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor %}
+          
+        </ul>
+
+        {% if section.settings.mobilepromo != blank %}
+          <a href="{{ section.settings.mobilepromolink }}" class="mobilepromo">
+            <img src="/cdn/shop/{{ section.settings.mobilepromo }}" loading="lazy" width="100%" height="100%">
+          </a>
+        {% endif %}
+
+        {%- if secondary_menu != blank -%}
+          <ul class="v-stack gap-3">
+            {%- for link in secondary_menu.links -%}
+              <li>
+                <a href="{{ link.url }}" class="h6 group"><span><span class="reversed-link">{{ link.title }}</span></span></a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+      </div>
+
+      {%- if is_mega_menu -%}
+        {%- render 'navigation-promo-block', navigation_layout: layout, mega_menu_block: mega_menu_block, is_navigation_drawer: true, link_col: link.links.size -%}
+      {%- else -%}
+        {%- comment -%}
+        ----------------------------------------------------------------------------------------------------------------
+        SOCIAL MEDIA + LOCALIZATION
+        ----------------------------------------------------------------------------------------------------------------
+        {%- endcomment -%}
+
+        {%- if section.settings.show_social_media -%}
+          {%- capture social_media -%}{%- render 'social-media' -%}{%- endcapture -%}
+        {%- endif -%}
+
+        {%- if show_country_selector and localization.available_countries.size > 1 -%}
+          {%- assign country_selector = true -%}
+        {%- endif -%}
+
+        {%- if show_locale_selector and localization.available_languages.size > 1 -%}
+          {%- assign locale_selector = true -%}
+        {%- endif -%}
+
+        {%- if social_media != blank or country_selector or locale_selector or shop.customer_accounts_enabled -%}
+          <div class="panel-footer v-stack gap-5">
+            {{- social_media -}}
+
+            {%- if country_selector or locale_selector or shop.customer_accounts_enabled -%}
+              <div class="panel-footer__localization-wrapper h-stack gap-6 border-t md:hidden">
+                {%- if country_selector -%}
+                  {%- render 'localization-selector', type: 'country', show_country_name: show_country_name, show_country_flag: show_country_flag -%}
+                {%- endif -%}
+
+                {%- if locale_selector -%}
+                  {%- render 'localization-selector', type: 'locale' -%}
+                {%- endif -%}
+
+                {% comment %} {%- if shop.customer_accounts_enabled -%}
+                  <a href="{{ routes.account_url }}" class="panel-footer__account-link text-sm">{{- 'header.general.account' | t -}}</a>
+                {%- endif -%} {% endcomment %}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    (function($){
+      // initial state: hide all submenus
+      $('.submenu').addClass('hidden').removeClass('visible');
+
+      // delegate click so dynamically-rendered items work too
+      $(document).on('click', '.menu-toggle-btn', function(e){
+        e.preventDefault();
+
+        var $btn = $(this);
+        var $li  = $btn.closest('li');
+        var $submenu = $li.children('.submenu').first();
+        var $iconWrap = $btn.find('.plus_arrow');
+
+        if (!$submenu.length) return; // nothing to toggle
+
+        // Toggle only this submenu — do NOT touch siblings
+        if ($submenu.hasClass('visible')) {
+          // close this one
+          $submenu
+            .removeClass('visible')
+            .slideUp(200, function(){
+              $(this).addClass('hidden');
+              $btn.attr('aria-expanded', 'false');
+              $iconWrap.removeClass('open');
+            });
+        } else {
+          // open this one (leave others alone)
+          $submenu
+            .removeClass('hidden')
+            .slideDown(200, function(){
+              $(this).addClass('visible');
+              $btn.attr('aria-expanded', 'true');
+              $iconWrap.addClass('open');
+            });
+        }
+      });
+
+    })(window.jQuery || window.$);
+  });
+</script>

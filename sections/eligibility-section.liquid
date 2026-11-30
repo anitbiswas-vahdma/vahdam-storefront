@@ -1,0 +1,254 @@
+<style>
+  section.white-block-section{
+  max-width: unset;
+  }
+.white-block-section .section{
+  padding: 48px 32px;
+  background: #FBF5EA;
+}
+.white-block-section .section .section-stack{
+  gap: 24px;
+  justify-items: center;
+}
+.white-block-section .section .section-stack h2{
+  color: #AB8744;
+  font-size: 28px;
+  font-weight: 400;
+  font-family: Lao MN !important;
+  line-height: 32px; /* 114.286% */
+}
+.white-block-section .section .section-stack .block-container{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.white-block-section .section .section-stack .block-container .inner-box{
+  padding: 24px;
+  background: #FFF;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.white-block-section .section .section-stack .block-container .inner-box .bold-txt{
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px; /* 128.571% */
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.white-block-section .section .section-stack .block-container .inner-box .block-content p{
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+  .white-block-section .section .vib-tabs-wrapper{
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+} 
+.white-block-section .section .vib-tabs-wrapper .vib-tab-buttons{
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-content {
+  display: none;
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-content.active {
+  display: flex;
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-btn{
+  color: #AB8744;
+  opacity: 0.4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  text-transform: uppercase
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-btn.active{
+  color: #161616;
+  border-bottom: 2px solid #000;
+  opacity: 1;
+}
+  
+@media screen and (min-width: 700px){
+  .white-block-section .section{
+    padding: 48px 120px 80px 120px;
+  }
+  .white-block-section .section .section-stack{
+    gap: 48px;
+  }
+  .white-block-section .section .section-stack h2{
+    font-size: 45px;
+    line-height: 45px;
+  }
+  .white-block-section .section .section-stack .block-container{
+    flex-direction: row;
+    gap: 24px;
+  }
+  .white-block-section .section .section-stack .block-container .inner-box{
+    padding: 32px;
+    max-width: 384px;
+    gap: 24px;
+  }
+  .white-block-section .section .section-stack .block-container .inner-box .bold-txt{
+    font-size: 18px;
+    line-height: 27px; /* 150% */
+    letter-spacing: 1.8px;
+  }
+  .white-block-section .section .section-stack .block-container .inner-box .block-content p{
+    font-size: 18px;
+    line-height: 23px;
+  }
+  .white-block-section .section .vib-tabs-wrapper{
+    gap: 48px;
+  }
+  .white-block-section .section .vib-tabs-wrapper .vib-tab-buttons{
+    gap: 32px;
+  }
+  .white-block-section .section .vib-tabs-wrapper .vib-tab-btn{
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 1.8px;
+  }
+}
+</style>
+
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    <h2>{{ section.settings.heading }}</h2>
+      
+        <div class="vib-tabs-wrapper" id="vib-tabs">
+          {% assign total_tabs = section.blocks.size %}
+        
+          {% if total_tabs > 1 %}
+            <div class="vib-tab-buttons">
+              {% for block in section.blocks %}
+                <button class="vib-tab-btn {% if forloop.first %}active{% endif %}" data-tab-index="{{ forloop.index0 }}">
+                  {{ block.settings.tab_title }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        
+          <div class="vib-tab-contents">
+            {% for block in section.blocks %}
+              <div class="vib-tab-content {% if forloop.first or total_tabs == 1 %}active{% endif %}" data-tab-index="{{ forloop.index0 }}">
+                <div class="block-container">
+                  <div class="inner-box">
+                    <p class="bold-txt">{{ block.settings.box-title1 }}</p>
+                    <div class="block-content">
+                      {{ block.settings.box-content1 }}
+                    </div>
+                  </div>
+                  
+                  <div class="inner-box">
+                    <p class="bold-txt">{{ block.settings.box-title2 }}</p>
+                    <div class="block-content">
+                      {{ block.settings.box-content2 }}
+                    </div>
+                  </div>
+                  
+                  <div class="inner-box">
+                    <p class="bold-txt">{{ block.settings.box-title3 }}</p>
+                    <div class="block-content">
+                      {{ block.settings.box-content3 }}
+                    </div>
+                  </div>  
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+  </div>
+
+  
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabButtons = document.querySelectorAll('.vib-tab-btn');
+    const tabContents = document.querySelectorAll('.vib-tab-content');
+
+    tabButtons.forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.querySelector(`.vib-tab-content[data-tab-index="${index}"]`).classList.add('active');
+      });
+    });
+  });
+</script>
+
+
+{% schema %}
+  {
+    "name": "eligibility-section",
+    "tag": "section",
+    "class": "white-block-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "tab",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "tab_title",
+            "label": "Tab Title",
+            "default": "Tab 1"
+          },
+          {
+            "type": "text",
+            "id": "box-title1",
+            "label": "box-title1"
+          },
+          {
+            "type": "richtext",
+            "id": "box-content1",
+            "label": "box-content1",
+            "default":"<p>content</p>"
+          },
+          {
+            "type": "text",
+            "id": "box-title2",
+            "label": "box-title2"
+          },
+          {
+            "type": "richtext",
+            "id": "box-content2",
+            "label": "box-content2",
+            "default":"<p>content</p>"
+          },
+          {
+            "type": "text",
+            "id": "box-title3",
+            "label": "box-title3"
+          },
+          {
+            "type": "richtext",
+            "id": "box-content3",
+            "label": "box-content3",
+            "default":"<p>content</p>"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "eligibility-section"
+      }
+    ]
+  }
+{% endschema %}

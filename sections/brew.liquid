@@ -1,0 +1,334 @@
+{% comment %}{% if section.settings.if_image != blank and product.metafields.custom.steeping_instructions_hot_brew.value != blank %}{% endcomment %}
+{% if section.settings.if_image != blank %}
+  {% if product.metafields.custom.steeping_instructions_hot_brew.value != blank or product.metafields.custom.steeping_instructions_iced_brew.value != blank %}
+    {%- render 'section-spacing-collapsing' -%}
+  
+    <style>
+      #shopify-section-{{ section.id }} {
+        --text-with-icons-template: {% if section.settings.stack_on_mobile %}minmax(0, 1fr){% else %}auto-flow 100%{% endif %};
+        --text-with-icons-justify: center;
+        --text-with-icons-text-align: center;
+        --text-with-icons-gap: {% if section.settings.icon_spacing == 'small' %}var(--spacing-5){% elsif section.settings.icon_spacing == 'medium' %}var(--spacing-6){% else %}var(--spacing-7){% endif %};
+      }
+  
+      {%- if section.settings.stack_on_mobile -%}
+        @media screen and (min-width: 699px) {
+          #shopify-section-{{ section.id }} {
+            --text-with-icons-template: repeat(2, minmax(0, 1fr));
+          }
+        }
+      {%- endif -%}
+  
+      @media screen and (min-width: 1150px) {
+        #shopify-section-{{ section.id }} {
+          --text-with-icons-gap: {% if section.settings.icon_spacing == 'small' %}var(--spacing-5){% elsif section.settings.icon_spacing == 'medium' %}var(--spacing-6){% else %}var(--spacing-8){% endif %};
+        }
+      }
+  
+      {%- if section.blocks.size <= 3 -%}
+        @media screen and (min-width: 1000px) {
+          #shopify-section-{{ section.id }} {
+            --text-with-icons-template: repeat({{ section.blocks.size }}, minmax(0, 630px));
+            --text-with-icons-justify: {% if section.settings.text_alignment == 'center' %}center{% else %}start{% endif %};
+            --text-with-icons-text-align: {% if section.settings.text_alignment == 'center' %}center{% else %}start{% endif %};
+          }
+        }
+      {%- else -%}
+        @media screen and (min-width: 1150px) {
+          #shopify-section-{{ section.id }} {
+            --text-with-icons-template: repeat({{ section.blocks.size }}, 1fr);
+            --text-with-icons-justify: {% if section.settings.text_alignment == 'center' %}center{% else %}start{% endif %};
+            --text-with-icons-text-align: {% if section.settings.text_alignment == 'center' %}center{% else %}start{% endif %};
+          }
+        }
+      {%- endif -%}
+    </style>
+    <hr style="color: #D1C4AA;" class="image-icon-text-border">
+    <div {% render 'section-properties' %}>
+      <div class="section-stack">
+        <div class="image-text-container">
+          <div class="left-side-image desktop-seeping-img">
+            {{- section.settings.if_image | image_url: width: '610' | image_tag: loading: loading_strategy -}}
+          </div>
+          <div class="right-side-text">
+            <div class="prose break-all">
+              {%- if section.settings.subtitle != blank -%}
+                <p class="subheading">{{ section.settings.subtitle | escape }}</p>
+              {%- endif -%}
+              {%- if section.settings.title != blank -%}
+                <p class="h2">{{ section.settings.title | escape }}</p>
+              {%- endif -%}
+            </div>
+            <div class="left-side-image mobile-seeping-img">
+              {{- section.settings.if_image | image_url: width: '610' | image_tag: loading: loading_strategy -}}
+            </div>
+            <div class="text-with-icons">
+              <scroll-carousel
+                class="text-with-icons__list scroll-area full-bleed {% if section.blocks.size <= 3 %}md:unbleed{% else %}lg:unbleed{% endif %}"
+                id="carousel-{{ section.id }}"
+                role="region"
+              >
+                {% if product.metafields.custom.steeping_instructions_hot_brew.value %}
+                  <div
+                    id="block-{{ section.id }}-{{ block.id }}"
+                    class="text-with-icons__item snap-center seeping-head-div"
+                    role="group"
+                    aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: forloop.index, count: section.blocks.size }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <div
+                      {% render 'surface', text_color: block.settings.icon_color %}
+                      class="section-icon"
+                      style="height: 0 !important;"
+                    ></div>
+                    <div class="text-with-icons__text-wrapper">
+                      <div class="prose">
+                        <p class="{{ section.settings.heading_tag }} seeping-head">Hot Brew</p>
+                      </div>
+                    </div>
+                  </div>
+                  {%- for block in product.metafields.custom.steeping_instructions_hot_brew.value -%}
+                    {%- liquid
+                      assign loading_strategy = null
+  
+                      if section.index > 3 or forloop.index > 3
+                        assign loading_strategy = 'lazy'
+                      endif
+                    -%}
+  
+                    <div
+                      id="block-{{ section.id }}-{{ block.id }}"
+                      class="text-with-icons__item snap-center"
+                      role="group"
+                      aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: forloop.index, count: section.blocks.size }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      <div {% render 'surface', text_color: block.settings.icon_color %} class="section-icon">
+                        {{-
+                          block.icon.value
+                          | image_url: width: '55', height: '55'
+                          | image_tag: loading: loading_strategy, class: 'image-icon'
+                        -}}
+                      </div>
+  
+                      <div class="text-with-icons__text-wrapper">
+                        <div class="prose">
+                          <p class="{{ section.settings.heading_tag }}">Step {{ forloop.index }}</p>
+                          <p>{{- block.title.value -}}</p>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                {% endif %}
+                {% if product.metafields.custom.steeping_instructions_iced_brew.value %}
+                  <div
+                    id="block-{{ section.id }}-{{ block.id }}"
+                    class="text-with-icons__item snap-center seeping-head-div"
+                    role="group"
+                    aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: forloop.index, count: section.blocks.size }}"
+                    {{ block.shopify_attributes }}
+                  >
+                    <div
+                      {% render 'surface', text_color: block.settings.icon_color %}
+                      class="section-icon"
+                      style="height: 0 !important;"
+                    ></div>
+                    <div class="text-with-icons__text-wrapper">
+                      <div class="prose">
+                        <p class="{{ section.settings.heading_tag }} seeping-head">Iced Brew</p>
+                      </div>
+                    </div>
+                  </div>
+                  {%- for block in product.metafields.custom.steeping_instructions_iced_brew.value -%}
+                    {%- liquid
+                      assign loading_strategy = null
+  
+                      if section.index > 3 or forloop.index > 3
+                        assign loading_strategy = 'lazy'
+                      endif
+                    -%}
+  
+                    <div
+                      id="block-{{ section.id }}-{{ block.id }}"
+                      class="text-with-icons__item snap-center"
+                      role="group"
+                      aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: forloop.index, count: section.blocks.size }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      <div {% render 'surface', text_color: block.settings.icon_color %} class="section-icon">
+                        {{-
+                          block.icon.value
+                          | image_url: width: '55', height: '55'
+                          | image_tag: loading: loading_strategy, class: 'image-icon'
+                        -}}
+                      </div>
+  
+                      <div class="text-with-icons__text-wrapper">
+                        <div class="prose">
+                          <p class="{{ section.settings.heading_tag }}">Step {{ forloop.index }}</p>
+                          <p>{{- block.title.value -}}</p>
+                        </div>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                {% endif %}
+              </scroll-carousel>
+  
+              {%- if section.blocks.size > 1 -%}
+                <page-dots aria-controls="carousel-{{ section.id }}" class="page-dots peer-not-scrollable:hidden">
+                  {%- for index in (1..section.blocks.size) -%}
+                    <button
+                      type="button"
+                      class="tap-area"
+                      aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                    >
+                      <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: index }}</span>
+                    </button>
+                  {%- endfor -%}
+                </page-dots>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr style="color: #D1C4AA;" class="image-icon-text-border">
+  {% endif %}
+{% endif %}
+{% schema %}
+{
+  "name": "Brew",
+  "class": "shopify-section--text-with-icons shopify-section--brew",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_on_mobile",
+      "label": "Stack on mobile",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "if_image",
+      "label": "Image",
+      "info": "1500 x 1500px .jpg recommended"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Item"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "X-Large"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h3",
+          "label": "Medium"
+        },
+        {
+          "value": "h4",
+          "label": "Small"
+        },
+        {
+          "value": "h5",
+          "label": "X-Small"
+        },
+        {
+          "value": "h6",
+          "label": "XX-Small"
+        }
+      ],
+      "default": "h5"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment (desktop)",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "icon_spacing",
+      "label": "Icon spacing",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brew"
+    }
+  ]
+}
+{% endschema %}

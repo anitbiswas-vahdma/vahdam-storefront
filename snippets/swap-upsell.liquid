@@ -1,0 +1,417 @@
+<style>
+.cart-upsell-item-wrapper span.price.price--compare {
+    text-decoration-line: line-through;
+}
+.cart-upsell-row span.price.price--compare {
+    text-decoration-line: line-through;
+}
+.cart-upsell-item {
+  display: flex;
+} 
+.cart-item__media img {
+  object-fit: cover;
+  border-radius: 4px;
+}
+.cart-item__details {
+  width:100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.drawer-price-button {
+    text-align: right;
+}
+.cart-item__price span.price {
+  color: rgb(var(--text-color) / .7);
+}
+.cart-item__name {
+  margin-bottom: 4px;
+  line-height: normal;
+}
+.cart-item__price {
+    line-height: normal;
+    margin-bottom: 5px;
+}
+
+/* Button base */
+.upgrade-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 18px;
+  line-height: normal;
+  font-weight: 500;
+  min-height: 30px;
+  min-width: 76px;
+}
+
+/* Hide loader initially */
+.dots-loader {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Dots */
+.dots-loader span {
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0;
+  animation: dotsFade 1.4s infinite ease-in-out;
+}
+
+/* Stagger animation */
+.dots-loader span:nth-child(1) { animation-delay: 0s; }
+.dots-loader span:nth-child(2) { animation-delay: 0.2s; }
+.dots-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Loading state */
+.upgrade-btn.loading {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.upgrade-btn.loading .btn-text {
+  display: none;
+}
+
+.upgrade-btn.loading .dots-loader {
+  display: inline-flex;
+}
+
+@keyframes dotsFade {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  60%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+.cart-item.cart-upsell-item {
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+.cart-item.cart-upsell-item .cart-item__media {
+    height: 85px;
+    min-width: 5rem;
+    width: 5rem;
+}
+.cart-upsell-row td.align-start .h-stack img {
+    height: 85px;
+    min-width: 5rem;
+}
+.cart-upsell-item-wrapper {
+    background: #fefaf2;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 9px;
+}
+.cart-upsell-item-wrapper h3 {
+    text-align: center;
+    padding-bottom: 6px;
+}
+.cart-upsell-row .v-stack .h-stack {
+    align-items: flex-start;
+}
+.cart-upsell-row .v-stack .h-stack .v-stack p {
+    line-height: normal;
+}
+.cart-item__details p {
+    line-height: normal;
+}
+.cart-order table.order-summary tr td:last-child {
+    padding-right: var(--spacing-3);
+}
+tr.cart-swap-row,
+tr.cart-upsell-row {
+    background: #fefaf3;
+}
+.cart-order table.order-summary tr td {
+    padding-block: var(--spacing-3);
+}
+.cart-order table.order-summary .cart-swap-row td {
+  padding-block-end: 0;
+  padding-inline: var(--spacing-3);
+}
+.cart-order safe-sticky.cart-order__recap form.cart-form {
+    padding-inline: var(--spacing-5);
+}
+@media screen and (min-width: 700px) {
+  .cart-item.cart-upsell-item .cart-item__media {
+    height: 102px;
+    min-width: 6rem;
+    width: 6rem;
+  }
+  .cart-upsell-row td.align-start .h-stack img {
+    height: 102px;
+    min-width: 6rem;
+    width: 6rem;
+  }
+}
+@media screen and (max-width: 381px) {
+  .cart table td:first-child {
+    padding-left: 0;
+  }
+  .cart table th, .cart table td {
+    padding: var(--spacing-2);
+  }
+}
+</style>    
+
+
+
+
+{%- for offer in shop.metaobjects.upsell_swap.values -%}
+  
+  {%- assign current_variant_id = line_item.variant.id -%}
+  {% comment %} current_variant_id--{{ current_variant_id }} {% endcomment %}
+  {%- assign upgrade_variant = offer.upgrade_variant.value -%}
+
+
+{% comment %} for getting highest intrval allways {% endcomment %}
+
+{%- assign upgrade_selling_plan_id = nil -%}
+{%- assign max_interval_days = 0 -%}
+
+{%- for allocation in upgrade_variant.selling_plan_allocations -%}
+  {%- assign plan_name = allocation.selling_plan.name -%}
+  {%- assign plan_words = plan_name | split: ' ' -%}
+  {%- assign interval_days = 0 -%}
+
+  {%- for word in plan_words -%}
+    {%- assign numeric = word | plus: 0 -%}
+    {%- if numeric > 0 -%}
+      {%- assign interval_days = numeric -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if interval_days > max_interval_days -%}
+    {%- assign max_interval_days = interval_days -%}
+    {%- assign upgrade_selling_plan_id = allocation.selling_plan.id -%}
+  {%- endif -%}
+{%- endfor -%}
+
+
+    {% comment %} Check for if same product with same plan is already in cart {% endcomment %}
+    {%- assign upgrade_already_in_cart = false -%}
+    {%- for cart_item in cart.items -%}
+      {%- if cart_item.variant.id == upgrade_variant.id -%}
+
+        {%- assign cart_plan_id = nil -%}
+        {%- if cart_item.selling_plan_allocation -%}
+          {%- assign cart_plan_id = cart_item.selling_plan_allocation.selling_plan.id -%}
+        {%- endif -%}
+
+        {%- if cart_plan_id == upgrade_selling_plan_id -%}
+          {%- assign upgrade_already_in_cart = true -%}
+        {%- endif -%}
+
+      {%- endif -%}
+    {%- endfor -%}
+
+
+{%- if offer.trigger_variant.value.id == current_variant_id and upgrade_already_in_cart == false and upgrade_variant
+  and upgrade_variant.available
+  and upgrade_variant.product.available-%} 
+    {% comment %} upgrade_variant.id-{{ upgrade_variant.id }} {% endcomment %}
+    {% comment %} gift iD for adding its product id but i send variant id through button {% endcomment %}
+
+
+    {%- assign gift_ids_string = "" -%}
+
+    {%- for product in offer.free_gifts.value -%}
+      {%- assign gift_variant = product.variants.first -%}
+
+      {%- if gift_variant and gift_variant.available -%}
+        {%- if gift_ids_string != "" -%}
+          {%- assign gift_ids_string = gift_ids_string | append: "|" -%}
+        {%- endif -%}
+
+        {%- assign gift_ids_string = gift_ids_string | append: gift_variant.id -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- assign gift_ids = gift_ids_string | split: "|" -%}
+    {%- assign upgrade_product = upgrade_variant.product -%}
+    {%- assign upsell_image = upgrade_variant.featured_image | default: upgrade_product.featured_image -%}
+
+  {% if drawer %} 
+   
+  <!-- drawer layout -->
+<div class="cart-upsell-item-wrapper">
+  <h3>{{settings.swap_upsell_heading}} </h3>
+ 
+  <div class="cart-item cart-upsell-item">
+    <div class="cart-item__media">
+      <img
+        src="{{ upsell_image | image_url: width: 120 }}"
+        alt="{{ upgrade_product.title | escape }}"
+        loading="lazy"
+        width="120"
+        height="120">
+    </div>
+
+  <!-- Content -->
+    <div class="cart-item__details">
+      <div class="cart-item-text">
+      <p class="cart-item__name">
+        {{ upgrade_product.title }}
+      </p>
+
+      <!-- Selling plan -->
+    {% assign compareprice = null %} 
+      {%- if upgrade_selling_plan_id -%}
+        {%- for allocation in upgrade_variant.selling_plan_allocations -%}
+          {%- if allocation.selling_plan.id == upgrade_selling_plan_id -%}
+            <p class="text-sm text-subdued cart-item__selling-plan">
+              {{ allocation.selling_plan.name }}
+            </p>
+            {% assign compareprice = allocation.per_delivery_price | money %} 
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="drawer-price-button">
+
+    <!-- Price -->
+    <div class="cart-item__price">
+      <span class="price">
+        {% if compareprice %}
+          {{ compareprice }}
+        {% else %}
+        {{ upgrade_variant.price | money }}
+        {% endif %}
+      </span>
+
+      {%- if compareprice -%}
+        <span class="price price--compare">
+          {{ upgrade_variant.price | money }}
+        </span>
+        {% elsif upgrade_variant.compare_at_price > upgrade_variant.price %}
+        <span class="price price--compare">
+          {{ upgrade_variant.compare_at_price | money }}
+        </span>
+      {%- endif -%}
+    </div>
+
+      <!-- Swap button -->
+    <button
+      class="button upgrade-btn"
+      data-line="{{ line_item.key }}"
+      data-qty="{{ line_item.quantity }}"
+      data-upgrade="{{ upgrade_variant.id }}"
+      data-old-variant="{{ line_item.variant_id }}"
+      data-selling-plan="{{ upgrade_selling_plan_id }}"
+      data-parent-title="{{ upgrade_variant.product.title | escape }}"
+      data-gifts='{{ gift_ids | json }}'>
+        <span class="btn-text">Swap</span>
+
+            <span class="dots-loader" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+      </button>
+    </div>
+      </div>
+    </div> 
+</div> 
+{% else %}
+  <!-- cart page layout -->
+   <tr class="cart-swap-row">
+      <td colspan="3" class="cart-swap-head">{{settings.swap_upsell_heading}}</td>
+    </tr>  
+  <tr class="cart-upsell-row">
+  <!-- Product info -->
+  <td class="align-start">
+    <div class="v-stack gap-2">
+      <div class="h-stack gap-5">
+        <!-- Image -->
+        <img
+          src="{{ upsell_image | image_url: width: 80 }}"
+          alt="{{ upgrade_product.title | escape }}"
+          loading="lazy"
+          width="80"
+          height="80"
+          style="border-radius: 6px;"
+        >
+
+        <!-- Text -->
+        <div class="v-stack gap-1">
+          <p class="font-medium">
+            {{ upgrade_product.title }}
+          </p>
+        {% assign compareprice = null %}
+          {%- if upgrade_selling_plan_id -%}
+            {%- for allocation in upgrade_variant.selling_plan_allocations -%}
+              {%- if allocation.selling_plan.id == upgrade_selling_plan_id -%}
+                <p class="text-xs text-subdued">
+                  {{ allocation.selling_plan.name }}
+                  {% assign compareprice = allocation.per_delivery_price | money %}
+                </p>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </td>
+
+  <!-- Action (Swap button) -->
+  <td class="text-center">
+    <button
+      class="button upgrade-btn"
+      data-line="{{ line_item.key }}"
+      data-qty="{{ line_item.quantity }}"
+      data-upgrade="{{ upgrade_variant.id }}"
+      data-old-variant="{{ line_item.variant_id }}"
+      data-selling-plan="{{ upgrade_selling_plan_id }}"
+      data-parent-title="{{ upgrade_variant.product.title | escape }}"
+      data-gifts='{{ gift_ids | json }}'
+    >
+      <span class="btn-text">Swap</span>
+
+      <span class="dots-loader" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </td>
+  <!-- Price -->
+  <td class="text-end text-subdued">
+    <div class="v-stack gap-0">
+      <span class="price">
+        {% if compareprice %}
+          {{ compareprice }}
+        {% else %}
+         {{ upgrade_variant.price | money }}
+        {% endif %}
+      </span>
+
+      {%- if compareprice -%}
+        <span class="price price--compare text-xs">
+          {{ upgrade_variant.price | money }}
+        </span>
+      {%- elsif upgrade_variant.compare_at_price > upgrade_variant.price -%}
+        <span class="price price--compare text-xs">
+          {{ upgrade_variant.compare_at_price | money }}
+        </span>
+      {%- endif -%}
+    </div>
+  </td>
+</tr>
+
+{% endif %}
+
+
+
+{%- endif -%}
+{%- endfor -%}
+
+
+
+ 

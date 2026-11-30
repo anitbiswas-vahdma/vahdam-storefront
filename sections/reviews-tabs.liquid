@@ -1,0 +1,375 @@
+<style>
+  section.white-block-section{
+  max-width: unset;
+  }
+.white-block-section .section{
+  padding: 48px 32px;
+  background: #FBF5EA;
+}
+.white-block-section .section .section-stack{
+  gap: 24px;
+}
+.white-block-section .section .section-stack h2{
+  color: #AB8744;
+  font-size: 28px;
+  font-weight: 400;
+  font-family: Lao MN !important;
+  line-height: 32px; /* 114.286% */
+}
+.white-block-section .section .section-stack .block-container{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.white-block-section .section .section-stack .block-container .inner-box{
+  padding: 24px;
+  background: #FFF;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.white-block-section .section .section-stack .block-container .inner-box .bold-txt{
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px; /* 128.571% */
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.white-block-section .section .section-stack .block-container .inner-box .block-content p{
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+  .white-block-section .section .vib-tabs-wrapper{
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+} 
+.white-block-section .section .vib-tabs-wrapper .vib-tab-buttons{
+  text-align: center;
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-content {
+  display: none;
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-content.active {
+  display: flex;
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-btn{
+  color: #AB8744;
+  opacity: 0.4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.4px;
+  cursor: pointer;
+  text-transform: uppercase
+}
+.white-block-section .section .vib-tabs-wrapper .vib-tab-btn.active{
+  color: #161616;
+  border-bottom: 2px solid #000;
+  opacity: 1;
+}
+
+#shopify-section-{{ section.id }} {
+    justify-items: center;
+}
+#shopify-section-{{ section.id }} .section {
+    background: transparent;
+    padding: 40px 16px;
+}
+#shopify-section-{{ section.id }} .section .section-stack {
+    justify-items: unset;
+    gap: 14px;
+}
+#shopify-section-{{ section.id }} .section .section-header {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+}
+#shopify-section-{{ section.id }} .section .vib-tabs-wrapper .vib-tab-buttons{
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+}
+#shopify-section-{{ section.id }} .section .vib-tabs-wrapper .vib-tab-btn.active {
+    border: unset;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box {
+    background: #FEFAF2;
+    padding: 16px;
+    width: 100%;
+    min-width: unset;
+    max-width: unset;
+    gap: 12px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header .verified {
+    background: var(--Gold, #AB8744);
+    padding: 6px 12px;
+    color: #FBF5EA;
+    font-size: 14px;
+    line-height: 1;
+    text-transform: capitalize;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header .header-stars-name {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header .header-stars-name h4 {
+    font-family: 'Proxima Nova Sb' !important;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header .header-stars-name .stars {
+    display: flex;
+    gap: 2px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-text {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    align-self: stretch;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-text img {
+    max-width: 59px;
+    width: 100%;
+    height: auto;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-text .review-text-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-text .review-text-inner .review-text-inner-heading {
+    color: #05461F;
+    font-family: 'Proxima Nova Sb' !important;
+    font-size: 14px;
+    line-height: 16px;
+}
+#shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-text .review-text-inner .review-text-inner-content {
+    color: #05461F;
+    font-size: 14px;
+    line-height: 16px;
+}
+
+
+  
+@media screen and (min-width: 700px){
+  .white-block-section .section{
+    padding: 48px 120px 80px 120px;
+  }
+  .white-block-section .section .section-stack{
+    gap: 48px;
+  }
+  .white-block-section .section .section-stack h2{
+    font-size: 45px;
+    line-height: 45px;
+  }
+  .white-block-section .section .section-stack .block-container{
+    flex-direction: row;
+    gap: 24px;
+  }
+  .white-block-section .section .section-stack .block-container .inner-box{
+    padding: 32px;
+    max-width: 384px;
+    gap: 24px;
+  }
+  .white-block-section .section .section-stack .block-container .inner-box .bold-txt{
+    font-size: 18px;
+    line-height: 27px; /* 150% */
+    letter-spacing: 1.8px;
+  }
+  .white-block-section .section .section-stack .block-container .inner-box .block-content p{
+    font-size: 18px;
+    line-height: 23px;
+  }
+  .white-block-section .section .vib-tabs-wrapper{
+    gap: 48px;
+  }
+  .white-block-section .section .vib-tabs-wrapper .vib-tab-buttons{
+    gap: 32px;
+  }
+  .white-block-section .section .vib-tabs-wrapper .vib-tab-btn{
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 1.8px;
+  }
+    #shopify-section-{{ section.id }} .section {
+        padding: 80px;
+    }
+    #shopify-section-{{ section.id }} .section .vib-tabs-wrapper .vib-tab-buttons{
+        margin: 0 -80px;
+        padding: 0 80px;
+    }
+    #shopify-section-{{ section.id }} .section .section-stack .block-container {
+        margin: 0 -80px;
+        padding: 0 80px;
+    }
+    #shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box {
+        padding: 16px;
+        gap: 14px;
+    }
+    #shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header .header-stars-name {
+        gap: 12px;
+    }
+    #shopify-section-{{ section.id }} .section .section-stack .block-container .inner-box .review-header .header-stars-name h4 {
+        font-size: 18px;
+        letter-spacing: 1.8px;
+    }
+
+
+}
+
+@media screen and (max-width: 699px){
+    #shopify-section-{{ section.id }} .section .vib-tabs-wrapper .vib-tab-buttons{
+        {% comment %} justify-content: unset; {% endcomment %}
+    }
+
+}
+</style>
+
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.heading, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, link_text: section.settings.link_text, link_url: section.settings.link_url -%}
+      
+        <div class="vib-tabs-wrapper" id="vib-tabs">
+          {% assign total_tabs = section.blocks.size %}
+        
+          {% if total_tabs > 1 %}
+            <div class="vib-tab-buttons">
+              {% for block in section.blocks %}
+                <button class="vib-tab-btn {% if forloop.first %}active{% endif %}" data-tab-index="{{ forloop.index0 }}">
+                  {{ block.settings.tab_title }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        
+          <div class="vib-tab-contents">
+            {% for block in section.blocks %}
+              <div class="vib-tab-content {% if forloop.first or total_tabs == 1 %}active{% endif %}" data-tab-index="{{ forloop.index0 }}">
+                <div class="block-container">
+                  
+                    {% for review in block.settings.reviews %}
+                        <div class="inner-box">
+                            <div class="review-header">
+                                <div class="header-stars-name">
+                                    <div class="stars">
+                                        {%- for i in (1..5) -%}
+                                            {%- if i <= review.star_rating -%}
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.33727 0.393822L8.40574 3.8538C8.53544 4.27381 8.92421 4.55987 9.36379 4.55874L12.8102 4.54987C13.3386 4.54987 13.5377 5.23537 13.0744 5.58709L10.2901 7.6929C9.95345 7.9475 9.81291 8.38604 9.93886 8.78888L11.0294 12.277C11.1975 12.8081 10.5867 13.228 10.1853 12.8692L7.44279 10.7766C7.08462 10.5033 6.58794 10.5032 6.22972 10.7764L3.45302 12.8943C2.99322 13.2424 2.48539 12.7722 2.67754 12.1621L3.73352 8.78877C3.8596 8.38599 3.71923 7.94742 3.38271 7.6927L0.553558 5.5512C0.121212 5.2246 0.37513 4.51398 0.900121 4.54987L4.30879 4.55872C4.74838 4.55986 5.13716 4.2738 5.26687 3.85378L6.33533 0.393822C6.48974 -0.115814 7.18286 -0.112225 7.33727 0.393822Z" fill="#AB8744"/>
+                                                </svg>
+                                            {%- else -%}
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15" fill="none">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M7.33727 1.39382L8.40574 4.8538C8.53544 5.27381 8.92421 5.55987 9.36379 5.55874L12.8102 5.54987C13.3386 5.54987 13.5377 6.23537 13.0744 6.58709L10.2901 8.6929C9.95345 8.9475 9.81291 9.38604 9.93886 9.78888L11.0294 13.277C11.1975 13.8081 10.5867 14.228 10.1853 13.8692L7.44279 11.7766C7.08462 11.5033 6.58794 11.5032 6.22972 11.7764L3.45302 13.8943C2.99323 14.2424 2.48539 13.7722 2.67754 13.1621L3.73352 9.78877C3.8596 9.38599 3.71923 8.94742 3.38272 8.6927L0.553558 6.5512C0.121212 6.2246 0.37513 5.51398 0.900121 5.54987L4.30879 5.55872C4.74838 5.55986 5.13716 5.2738 5.26687 4.85378L6.33533 1.39382C6.48974 0.884186 7.18286 0.887775 7.33727 1.39382Z" fill="#FBF5EA" stroke="#AB8744" stroke-width="0.2"/>
+                                                </svg>
+                                            {%- endif -%}
+                                        {%- endfor -%}
+                                    </div>
+                                    <h4>{{ review.name }}</h4>
+                                </div>
+                                <p class="verified">verified</p>
+                            </div>
+                            <hr style="background: #EFDEC3;">
+                            <div class="review-text">
+                                {% if review.image %}
+                                    <img src="{{ review.image | image_url: width: 80 }}" alt="{{ review.name }}">
+                                {% endif %}
+                                <div class="review-text-inner">
+                                    <p class="review-text-inner-heading">{{ review.title }}</p>
+                                    <p class="review-text-inner-content">{{ review.review }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+  </div>
+
+  
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const tabButtons = document.querySelectorAll('.vib-tab-btn');
+    const tabContents = document.querySelectorAll('.vib-tab-content');
+
+    tabButtons.forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.querySelector(`.vib-tab-content[data-tab-index="${index}"]`).classList.add('active');
+      });
+    });
+  });
+</script>
+
+
+{% schema %}
+  {
+    "name": "Reviews Tabs",
+    "tag": "section",
+    "class": "white-block-section shopify-section--reviews-tabs",
+    "settings": [
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Sub-Heading"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "tab",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "tab_title",
+            "label": "Tab Heading"
+          },
+            {
+            "type": "metaobject_list",
+            "id": "reviews",
+            "label": "Select Reviews",
+            "metaobject_type": "ash_image_reviews"
+            }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Reviews Tabs"
+      }
+    ]
+  }
+{% endschema %}

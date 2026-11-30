@@ -1,0 +1,148 @@
+<style>
+  section.techme-hero{
+    max-width: unset;
+  }
+  section.techme-hero .section{
+    padding: 0;
+  }
+  section.techme-hero .section-stack{
+    gap: 0;
+  }
+  section.techme-hero .section-stack .top-text, section.techme-hero .section-stack .top-text .heading-text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  section.techme-hero .section-stack .top-text{
+    gap: 24px;
+    padding: 32px;
+  }
+  section.techme-hero .section-stack .top-text .discription p{
+    font-size: 14px;
+    text-align: center;
+    font-weight: 400;
+    line-height: 20px; 
+  }
+  section.techme-hero .section-stack .top-text .heading-text{
+    gap: 16px;
+    text-align: center;
+  }
+  section.techme-hero .section-stack .top-text .heading-text p{
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1; /* 128.571% */
+    letter-spacing: 1.4px;
+  }
+  section.techme-hero .section-stack .top-text .heading-text .h2{
+    color: #AB8744;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 32px; /* 114.286% */
+  }
+  section.techme-hero .section-stack .img-box img{
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+  }
+ section.techme-hero .section-stack .top-text .heading-text img {
+   max-width: 300px;
+ }
+   @media screen and (min-width: 700px){
+     section.techme-hero .section{
+       padding: 48px 120px 96px 120px;
+     }
+     section.techme-hero .section-stack{
+        gap: 48px;
+      }
+     section.techme-hero .section-stack .img-box img{
+       height: auto;
+     }
+     section.techme-hero .section-stack .top-text{
+       padding: 0;
+     }
+     section.techme-hero .section-stack .top-text .discription p{
+       font-size: 18px;
+       line-height: 23px
+     }
+     section.techme-hero .section-stack .top-text .heading-text{
+       gap: 24px;
+     }
+     section.techme-hero .section-stack .top-text .heading-text p{
+       font-size: 18px;
+       letter-spacing: 1.8px;
+     }
+     section.techme-hero .section-stack .top-text .heading-text .h2{
+       font-size: 45px;
+       line-height: 45px;
+     }
+     section.techme-hero .section-stack .top-text .heading-text img {
+       max-width: 500px;
+     }
+   }
+</style>
+
+  <div {% render 'section-properties' %}>
+    <div class="section-stack">
+      <div class="top-text">
+        <div class="heading-text">
+          {% if section.settings.subtitle != blank %}
+            <p>{{ section.settings.subtitle }}</p>
+          {% endif %}
+          {% if section.settings.hero-logo != blank %}
+            <img src="/cdn/shop/{{ section.settings.hero-logo }}" />
+          {% endif %}
+          {% if section.settings.title != blank %}
+            <p class="h2">{{ section.settings.title }}</p>
+          {% endif %}
+        </div>
+        <div class="discription">
+          {{ section.settings.content }}
+        </div>
+      </div>
+      {% if section.settings.hero-img != blank %}
+        <div class="img-box">
+          <img src="{{ section.settings.hero-img | img_url: 'original' }}">
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% schema %}
+  {
+    "name": "techme-hero-section",
+    "tag": "section",
+    "class": "techme-hero",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "hero-logo",
+        "label": "Logo"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "Content",
+        "default": "<p>Content</p>"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero-img",
+        "label": "image"
+      }
+    ],
+    "presets": [
+      {
+        "name": "techme-hero-section"
+      }
+    ]
+  }
+{% endschema %}

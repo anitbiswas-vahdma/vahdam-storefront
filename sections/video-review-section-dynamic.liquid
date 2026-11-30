@@ -1,0 +1,751 @@
+{% if section.blocks.size > 0 %}
+  <style>
+      section.section.video-review{
+         padding: 32px 16px;
+       }
+     .video-review-box .main-vr_container{
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+       align-items: flex-start;
+      }
+       .reels-section-container .heading-star .newc-color{
+         color: #161616;
+       }
+    .reels-section-container .heading-star .newc-heding-color{
+      color: #AB8744;
+    }
+       .left-container{
+        display: flex;
+        max-width: 447px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .left-container .container-top-sub_heading{
+        color: #161616;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 27px; /* 150% */
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+      .left-container .review-block{
+        display:flex;
+        flex-direction:column;
+        padding:16px 8px;
+        gap:8px;
+        /* border-radius: 8px; */
+        border: 0.5px solid #AB8744;
+        background: #FEFAF2;
+      }
+     .left-container .top {
+            display: flex;
+        flex-direction: column;
+       gap: 8px;
+      }
+      .left-container .top .title-tag{
+        display:flex;
+        justify-content:space-between;
+        align-items: center;
+      }
+     .left-container .top .title-tag .name .profile-name{
+        color:  #161616;
+        font-size: 14px;
+        font-weight: 600 !important;
+        line-height: 18px; /* 150% */
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+      }
+     .left-container .top .title-tag .tag{
+        display: flex;
+        padding: 3.5px 12px;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        /* border-radius: 8px; */
+        background: #AB8744;
+      }
+      .left-container .top .title-tag .tag .badge{
+        color: #FBF5EA;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 16px; /* 100% */
+        padding: 0;
+      }
+     .left-container .view-all{
+        display: flex;
+        height: 41px;
+        padding: 16px 32px;
+        align-items: center;
+       justify-content: center;
+        gap: 10px;
+       width: 100%;
+        border-radius: 4px;
+        border: 1px solid #AB8744;
+      }
+     .left-container .view-all a{
+        color: #AB8744;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+
+        line-height: 14px; /* 100% */
+       width: 100%;
+      }
+    .left-container .bottom .bottom-text .question{
+        color: #AB8744;
+        /* color: #05461F; */
+        font-size: 14px;
+        /* font-weight: 700; */
+        line-height: 20px; /* 100% */
+      }
+    .left-container .bottom .bottom-text .answer{
+        /* color: #05461F; */
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px; /* 100% */
+      }
+     .left-container .bottom .bottom-text{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+       justify-content: flex-end;
+      }
+     .left-container .bottom{
+        display:flex;
+        gap:14px;
+      }
+      .left-container .img-class{
+        max-width:59px;
+        width:100%;
+      }
+    section.section.video-review .video-review-box{
+      gap: 32px;
+      display: flex;
+      /* align-items: center; */
+    flex-direction: column;
+    }
+     .video-review-box .text-video-box .top-text {
+        color: #161616;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 27px; /* 150% */
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+      }
+      section.section.video-review  .video-review-box .vr-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      box-sizing: border-box;
+      justify-content: center;
+      width: 100%;
+    }
+     section.section.video-review  .video-review-box .vr-container .vr-carosal {
+      display: flex;
+      column-gap: 16px;
+    }
+      .vr-container .vr-carosal .vr-item, .review-discription,  .video-review-box .text-video-box{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .video-review-box .text-video-box {
+        width: 100%;
+        overflow: hidden;
+      }
+    .vr-container .vr-carosal .vr-item{
+      max-width: 244px;
+      flex-shrink: 0;
+    }
+    .vr-container .vr-carosal .vr-item .play-pause-button svg path {
+      fill: #004A2B;
+    }
+      .vr-container .vr-carosal .vr-item .vr-nail img{
+        border-radius: 0 !important;
+        width: 100%;
+        min-height: 419px;
+        max-height: 419px;
+      }
+     .vr-carosal .vr-item .review-discription{
+       /* color: #004A2B; */
+     }
+     .vr-carosal .vr-item .review-discription .text1{
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+     color: #AB8744;
+       font-family: 'Proxima Nova Rg' !important;
+      }
+      .vr-carosal .vr-item .review-discription .text2, .text4{
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px; /* 114.286% */
+      }
+       .vr-carosal .vr-item .review-discription .text3 {
+        color:#161616;
+    font-size: 14px;
+    /* font-weight: 700; */
+    line-height: 20px; /* 114.286% */
+      }
+      .video-review-box .heading-star .video-review-text{
+        width: 100%;
+        text-align: center;
+      }
+      .video-review-box .heading-star{
+        gap: 24px;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+      }
+     .video-review-box .heading-star .rating{
+        align-items: flex-end;
+        flex-shrink: 0;
+        gap: 8px;
+      }
+     .video-review-box .heading-star .rating .rating__stars{
+        display: flex;
+        gap: 2px;
+      }
+      .video-review-box .heading-star .rating .rating__stars svg{
+        padding: 1px;
+      }
+     .video-review-box .heading-star .rating .rating-text1{
+        /* color: #AB8744; */
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+      }
+      .rt1{
+        text-decoration-line: underline;
+      }
+      .rt2{
+        border-left: 1px solid #AB8744;
+        padding-left: 8px;
+      }
+      .vr-carosal .vr-item .review-discription .text2 {
+        margin-top: -8px;
+        color: #AB8744;
+      }
+     .video-review-box .text-video-box .arrows-div{
+        display: flex;
+        gap: 32px;
+        justify-content: center;
+       margin-top: 16px;
+    }
+    .video-review-box .text-video-box .arrows-div .carousel-arrow{
+      line-height: 1;
+      padding: 8px 12px 8px 16px;
+      background:  #AB8744;
+    }
+    .video-review-box .text-video-box .arrows-div .carousel-arrow svg{
+        width: 8px;
+        height: 15px;
+      }
+    section.section.video-review .video-review-box .thumbnail{
+      display: none;
+    }
+    .video-review-box .main-vr_container .text-video-box .vr-item .video-container video{
+      object-position: center;
+      object-fit: cover;
+     }
+    @media only screen and (min-width: 700px){
+       section.section.video-review{
+         padding: 80px;
+       }
+      .video-review-box .main-vr_container{
+         gap: 48px;
+        flex-direction: row;
+       }
+      .left-container .view-all{
+        width: auto;
+      }
+      .left-container .top .title-tag .name .profile-name{
+            font-size: 18px;
+            /* font-weight: 600; */
+            line-height: 1;
+        }
+         .left-container .top .title-tag .tag .badge{
+            font-size: 14px;
+            line-height: 14px;
+        }
+      .video-review-box .heading-star .video-review-text{
+        text-align: left;
+      }
+      section.section.video-review .video-review-box{
+      gap: 40px !important;
+        align-items: normal;
+    }
+     .vr-carosal .vr-item .review-discription .text1{
+        font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+        letter-spacing: 1.8px;
+      }
+     .vr-carosal .vr-item .review-discription .text2, .text4{
+        font-size: 18px;
+    font-weight: 400;
+    line-height: 20px;
+      }
+      .vr-carosal .vr-item .review-discription .text3  {
+        font-size: 18px;
+    /* font-weight: 600; */
+    line-height: 23px;
+      }
+      .video-review-box .heading-star{
+        flex-direction: row;
+        gap: 10px;
+      }
+      .video-review-box .heading-star .rating .rating-text1{
+        font-size: 18px;
+      }
+      .left-container .review-block{
+        padding:16px;
+        gap:14px;
+      }
+      .video-review-box .text-video-box .arrows-div{
+         justify-content: end;
+      }
+      .video-review-box .text-video-box .arrows-div .carousel-arrow{
+         padding: 16px 12px 16px 16px;
+      }
+      .video-review-box .text-video-box .arrows-div .carousel-arrow svg{
+        width: 12px;
+        height: 22px;
+      }
+       .left-container .bottom .bottom-text .question, .left-container .bottom .bottom-text .answer{
+        font-size: 18px;
+        line-height: 23px;
+      }
+    }
+  </style>
+
+  <div class="reels-section-container video-review-box {{ section.id }}"  id="video-review-id">
+     {%  if section.settings['top-rating'] != blank  or  section.settings['rating-point'] != blank or section.settings['rating-user'] != blank %}
+    <div class="heading-star">
+      {% if section.settings.sub_heading != blank or section.settings.heading != blank %}
+      <div class="reels-section-text video-review-text">
+        {% if section.settings.sub_heading != blank %}
+        <p class="newc-color">{{ section.settings.sub_heading }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+        <h1 class="newc-heding-color">{{ section.settings.heading }}</h1>
+        {% endif %}
+      </div>
+    {% endif %}
+    {%  if section.settings['top-rating'] != blank  or  section.settings['rating-point'] != blank or section.settings['rating-user'] != blank %}
+      <div class="rating">
+      {% if section.settings['top-rating'] != blank %}
+       <div class="rating__stars" role="img" aria-label="{{ 'general.rating.info' | t: rating_value: rating_value, rating_max: 5 }}">
+            {%- assign rating_raw = section.settings['top-rating'] | default: '5.0' | strip -%} 
+            {%- assign rating_value = rating_raw | times: 1.0 -%}
+              {%- if rating_value == 0 or rating_value > 5 or rating_value < 0 -%}
+                {%- assign rating_value = 5.0 -%}
+              {%- endif -%}
+          {%- for i in (1..5) -%}
+            {%- assign star_value = i | minus: 0.5 -%}
+
+            {%- if rating_value >= i -%}
+              {%- render 'icon' with 'rating', class: 'rating__star' -%}
+            {%- elsif rating_value >= star_value -%}
+              {%- render 'icon' with 'half-rating', class: 'rating__star' -%}    
+            {%- else -%}
+              {%- render 'icon' with 'rating-empty', class: 'rating__star rating__star--empty' -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {% endif %}
+        {% if section.settings['rating-point'] != blank %}
+        <p class="rating-text1 rt1">{{ section.settings['rating-point'] }}</p>
+        {% endif %}
+        {% if section.settings['rating-user'] != blank %}
+        <p class="rating-text1 rt2">{{ section.settings['rating-user'] }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    </div>
+  {%  endif %}
+
+    <div class="main-vr_container">
+      {% if section.blocks.size > 0 %}
+        <div class="left-container">
+          {% if section.settings.review_sub_title != blank %}
+          <div class="container-top-sub_heading">{{ section.settings.review_sub_title }}</div>
+          {%  endif %}
+          {% for block in section.blocks %}
+            {% if block.settings.vid_picker == blank and block.settings.person_img != blank %}
+              <div class="review-block">
+                <div class="top">
+                  <div class="rating">
+                    <div
+                      class="rating__stars"
+                      role="img"
+                      aria-label="{{ 'general.rating.info' | t: rating_value: block.settings.ratingstar, rating_max: 5 }}"
+                    >
+                      {%- for i in (1..5) -%}
+                        {% assign curntstar = block.settings.ratingstar | times: 1 %}
+                        {%- if i <= curntstar -%}
+                          {%- render 'icon' with 'rating', class: 'rating__star' -%}
+                        {%- else -%}
+                          {%- render 'icon' with 'half-rating', class: 'rating__star rating__star--empty' -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                  <div class="title-tag">
+                    <div class="name">
+                      <p class="profile-name">{{ block.settings.name }}</p>
+                    </div>
+                    <div class="tag">
+                      <p class="badge">Verified</p>
+                    </div>
+                  </div>
+                </div>
+                <div style="height:1px; border-top:1px solid #EFDEC3; background:EFDEC3;"></div>
+                <div class="bottom">
+                  {% if block.settings.person_img != blank %}
+                  <div class="img-class">
+                    {% if block.settings.person_img %}
+                      <img src="{{ block.settings.person_img | img_url: 'medium' }}" loading="lazy" class="img" alt="Person Image" width="100%" height="100%">
+                    {% else %}
+                      <p>No image available</p>
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+
+                {% if block.settings.question != blank or block.settings.answer != blank %}
+                  <div class="bottom-text">
+                    {% if block.settings.question != blank %}
+                    <p class="question">{{ block.settings.question }}</p>
+                    {% endif %}
+                    {% if block.settings.answer != blank %}
+                    <p class="answer">{{ block.settings.answer | strip_html }}</p>
+                    {% endif %}
+                  </div>
+                {% endif %}
+
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+          {% if section.settings.view_all_link != blank and section.settings.view_all != blank %}
+            <div class="view-all">
+              <a href="{{ section.settings.view_all_link }}">{{ section.settings.view_all }}</a>
+            </div>
+          {% endif %}
+        </div>
+        <div class="text-video-box">
+          {% if section.settings['video-box-text'] != blank %}
+          <p class="top-text">{{ section.settings['video-box-text'] }}</p>
+          {% endif %}
+          <div class="carousel-container vr-container">
+            <div class="carousel vr-carosal" id="carousel">
+              {%- for block in section.blocks -%}
+                {% if block.settings.vid_picker != blank and block.settings.person_img != blank %}
+                  <div class="carousel-item vr-item">
+                    <div class="thumbnail vr-nail">
+                      <img src="/cdn/shop/{{ block.settings.person_img }}" loading="lazy" alt="Thumbnail" width="100%" height="100%">
+                      {% if block.settings.vid_picker != blank %}
+                        <button class="play-pause-button" onclick="showVideo(this)">
+                          <svg
+                            width="68"
+                            height="68"
+                            viewBox="0 0 68 68"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <circle cx="33.9168" cy="33.5384" r="33.5164" fill="white" fill-opacity="0.38"></circle>
+                            <path d="M26.8881 26.3418C26.8678 24.7613 28.5661 23.7515 29.9451 24.5243L42.4307 31.521C43.8096 32.2938 43.8349 34.2694 42.4763 35.0772L30.1741 42.3917C28.8154 43.1995 27.0918 42.2336 27.0715 40.6531L26.8881 26.3418Z" fill="#AB8744"></path>
+                          </svg>
+                        </button>
+                      {% endif %}
+                    </div>
+                    {% if block.settings.vid_picker != blank %}
+                      <div class="video-container review-videos" data-video-src="{{ block.settings.vid_picker.sources[1].url }}">
+              
+                      </div>
+                    {% endif %}
+                    <div class="steps review-discription">
+                      <div class="rating">
+                        <div
+                          class="rating__stars"
+                          role="img"
+                          aria-label="{{ 'general.rating.info' | t: rating_value: block.settings.ratingstar, rating_max: 5 }}"
+                        >
+                          {%- for i in (1..5) -%}
+                            {% assign vcurntstar = block.settings.ratingstar | times: 1 %}
+                            {%- if i <= vcurntstar -%}
+                              {%- render 'icon' with 'rating', class: 'rating__star' -%}
+                            {%- else -%}
+                              {%- render 'icon' with 'half-rating', class: 'rating__star rating__star--empty' -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                      <h3 class="text1">{{ block.settings.name }}</h3>
+                      <p class="text2">{{ block.settings.question }}</p>
+                      <p class="text3">{{ block.settings.answer | strip_html }}</p>
+                      <p class="text4">{{ block.settings.verified }}</p>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="arrows-div">
+            <button class="carousel-arrow left-arrow" aria-label="Left">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 23" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5298 0.100116C11.875 0.100116 12.2225 0.234978 12.4865 0.502418C13.0145 1.0373 13.0145 1.90591 12.4888 2.44079L3.51923 11.5292L12.4888 20.6176C13.0145 21.1524 13.0145 22.021 12.4865 22.5559C11.9562 23.0931 11.101 23.0931 10.5708 22.5559L1.42521 13.2892C0.560976 12.2675 0.560975 10.7909 1.35526 9.8491L10.5708 0.502418C10.8348 0.234977 11.1845 0.100116 11.5298 0.100116Z" fill="white"/>
+              </svg>
+            </button>
+            <button class="carousel-arrow right-arrow" aria-label="Right">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 23" fill="none">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.23586 22.9588C1.89061 22.9588 1.54311 22.8239 1.2791 22.5565C0.751087 22.0216 0.751087 21.153 1.27685 20.6181L10.2464 11.5297L1.27685 2.44134C0.75109 1.90646 0.75109 1.03785 1.27911 0.502972C1.80938 -0.0341936 2.66459 -0.0341935 3.19487 0.502972L12.3404 9.76965C13.2046 10.7914 13.2047 12.268 12.4104 13.2098L3.19486 22.5565C2.93085 22.8239 2.5811 22.9588 2.23586 22.9588Z" fill="white"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+        function showVideo(element) { // reels
+          var carouselItem = element.closest('.carousel-item');
+          var thumbnail = carouselItem.querySelector('.thumbnail');
+          var videoContainer = carouselItem.querySelector('.video-container');
+          var video = carouselItem.querySelector('video');
+
+          thumbnail.style.display = 'none';
+          videoContainer.style.display = 'block';
+          video.play();
+        }
+
+       document.addEventListener("DOMContentLoaded", function () {
+        const container = document.querySelector(".carousel-container");
+        const leftArrow = document.querySelector(".left-arrow");
+        const rightArrow = document.querySelector(".right-arrow");
+
+        function getSlideAmount() {
+            return window.innerWidth < 700 ? 260 : 318; // 250px for mobile, 308px for larger screens
+        }
+
+        leftArrow.addEventListener("click", function () {
+            container.scrollLeft -= getSlideAmount();
+        });
+
+        rightArrow.addEventListener("click", function () {
+            container.scrollLeft += getSlideAmount();
+        });
+    });
+  </script>
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+  var loaded = false;
+
+  function loadLazyVideo() {
+    if (loaded) return;
+    loaded = true;
+
+    // Select all review-videos divs
+    var wrappers = document.querySelectorAll(".review-videos");
+    wrappers.forEach(function(wrapper) {
+      var videoSrc = wrapper.getAttribute("data-video-src");
+      if(videoSrc) {
+        wrapper.innerHTML = `
+          <video 
+            src="${videoSrc}" 
+            srclang="en" 
+            loop 
+            muted 
+            autoplay 
+            playsinline 
+            preload="none" 
+            loading="lazy" 
+            controls="true">
+          </video>
+        `;
+      }
+    });
+
+    // Remove event listeners
+    interactionEvents.forEach(event =>
+      window.removeEventListener(event, loadLazyVideo)
+    );
+  }
+
+  const interactionEvents = ['scroll', 'mousemove', 'touchstart', 'keydown'];
+  interactionEvents.forEach(event =>
+    window.addEventListener(event, loadLazyVideo, { once: true })
+  );
+});
+</script>
+
+
+{% else %}
+  <style>
+    #shopify-section-{{ section.id }}{
+       padding: 0;
+     }
+  </style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "video-review (H/F)",
+  "class": "section shopify-section--reels-section video-review video-review-dynamic",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+      {
+      "type": "blocks",
+      "name":"Review Blocks",
+      "settings": [
+        {
+          "type": "text",
+          "id": "ratingstar",
+          "label": "Rating Star"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "verified",
+          "label": "Instagram Id"
+        },
+        {
+          "type": "image_picker",
+          "id": "person_img",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "vid_picker",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Review"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "videorating",
+          "label": "Rating Star"
+        },
+        {
+          "type": "text",
+          "id": "steps-heading",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "steps-subheading",
+          "label": "post"
+        },
+        {
+          "type": "richtext",
+          "id": "long-text",
+          "label": "discription"
+        },
+        {
+          "type": "text",
+          "id": "i-id",
+          "label": "Instagram Id"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading"
+    },
+      {
+    "type": "text",
+    "id": "top-rating",
+    "label": "Rating",
+    "info": "Please enter a rating between 1 and 5"
+  },
+    {
+      "type": "text",
+      "id": "rating-point",
+      "label": "Rating Point"
+    },
+    {
+      "type": "text",
+      "id": "rating-user",
+      "label": "Rating User"
+    },
+    {
+      "type": "text",
+      "id": "video-box-text",
+      "label": "Video Text"
+    },
+     {
+      "type": "text",
+      "id": "review_sub_title",
+      "label": "Review Sub Title"
+    },
+    {
+      "type": "text",
+      "id": "view_all",
+      "label": "View All"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All"
+    }
+  ],
+  "presets": [
+    {
+      "name": "video-review-dynamic (Header/Footer)",
+      "blocks": [
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

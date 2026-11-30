@@ -1,0 +1,1033 @@
+<cart-drawer
+  {% if request.design_mode %}
+    handle-section-events
+  {% endif %}
+  class="cart-drawer drawer drawer--lg"
+  id="cart-drawer"
+>
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-drawer__inner">
+      <div class="cart-drawer__top">
+        <div class="h-stack items-center justify-between">
+          <div class="h-stack grow gap-2 sm:gap-2.5">
+            <p class="h5">YOUR CART</p>
+          </div>
+
+          <button type="button" is="close-button" class="drawer__close-icon">
+            <span class="sr-only">Close</span>
+            <svg
+              role="presentation"
+              stroke-width="2"
+              focusable="false"
+              width="24"
+              height="24"
+              class="icon icon-close"
+              viewBox="0 0 24 24"
+            >
+              <path d="M17.658 6.343 6.344 17.657M17.658 17.657 6.344 6.343" stroke="currentColor"></path>
+            </svg>
+          </button>
+        </div>
+
+        {%- if settings.cart_show_free_shipping_threshold == true -%}
+          {% if settings.cart_show_milestone_threshold == true %}
+            <style>
+                        .tgl-progress-bar-container {
+                            position: relative;
+                            width: 100%;
+                            height: auto;
+                            margin: 22px 0 70px;
+                        }
+                        .tgl-progress-bar {
+                            position: relative;
+                            width: 100%;
+                            height: 6px;
+                            background-color: #FBF5EA;
+                            border-radius: 63px;
+                        }
+                        .tgl-progress-fill {
+                            position: absolute;
+                            height: 100%;
+                            background-color: #AB8744;
+                            width: 0%;
+                            border-radius: 63px;
+                        }
+                        .tgl-milestone {
+                            position: absolute;
+                            top: -13px;
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                        }
+                        .tgl-milestone img {
+                            width: auto;
+                            height: 32px;
+                            max-width: unset;
+                        }
+                        #tgl-milestone-1 {
+                {% if settings.cart_free_goal_4_threshold != blank %}
+                  left: 8%;
+                {% elsif settings.cart_free_goal_3_threshold != blank %}
+                  left: 10%;
+                  {% elsif settings.cart_free_goal_2_threshold != blank %}
+                  left: 42%;
+                {% else %}
+                  left: 80%;
+                {% endif %}
+              }
+              #tgl-milestone-2 {
+                {% if settings.cart_free_goal_4_threshold != blank %}
+                  left: 29%;
+                {% elsif settings.cart_free_goal_3_threshold != blank %}
+                  left: 40%;
+                {% else %}
+                  left: 80%;
+                {% endif %}
+              }
+              #tgl-milestone-3 {
+                {% if settings.cart_free_goal_4_threshold != blank %}
+                  left: 54%;
+                {% else %}
+                  left: 75%;
+                {% endif %}
+              }
+              #tgl-milestone-4 {
+                left: 78%;
+              }
+                        .message {
+                          /* font-family: Proxima Nova Rg !important; */
+                          font-size: 14px;
+                          line-height: 20px;
+                          color: #ab8744;
+                        }
+                        .cart-drawer__top {
+                          gap: 5px !important;
+                        }
+                        .cart-drawer__top>.items-center>.h-stack>p.h5 {
+                          color: #161616;
+                          font-size: 14px;
+                          line-height: 22px;
+                          letter-spacing: 1.4px;
+                        }
+                        p.save-more {
+                          font-weight: 600;
+                          font-size: 24px;
+                          line-height: 22px;
+                          letter-spacing: 2.4px;
+                          text-transform: uppercase;
+                        }
+                        p.milestone-text {
+                          color: #ab8744;
+                          font-weight: 600;
+                          font-size: 12px;
+                          line-height: normal;
+                          text-transform: uppercase;
+                          margin-top: 10px;
+                          max-width: 110px;
+                        }
+                        @media screen and (max-width: 699px) {
+                          #tgl-milestone-1 {
+                            {% if settings.cart_free_goal_4_threshold != blank %}
+                              left: 7%;
+                            {% elsif settings.cart_free_goal_3_threshold != blank %}
+                              left: 10%;
+                            {% elsif settings.cart_free_goal_2_threshold != blank %}
+                              left: 38%;
+                            {% else %}
+                              left: 80%;
+                            {% endif %}
+                          }
+                          #tgl-milestone-2 {
+                            {% if settings.cart_free_goal_4_threshold != blank %}
+                            left: 28%;
+                            {% elsif settings.cart_free_goal_3_threshold != blank %}
+                              left: 38%;
+                            {% else %}
+                              left: 80%;
+                            {% endif %}
+                          }
+                          #tgl-milestone-3 {
+                            {% if settings.cart_free_goal_4_threshold != blank %}
+                              left: 53%;
+                            {% else %}
+                              left: 80%;
+                            {% endif %}
+                          }
+                          #tgl-milestone-4 {
+                              left: 78%;
+                          }
+                        }
+                        @media screen and (max-width: 421px) {
+                          p.milestone-text {
+                            font-size: 10px;
+                          }
+                        }
+                        @media screen and (max-width: 421px) {
+                          p.milestone-text {
+                            font-size: 10px;
+                          }
+                        }
+            </style>
+            <p class="save-more">Buy More, Save More</p>
+            <div class="message" id="progress-message">You are $42.01 away from Free Shipping!</div>
+            <div class="tgl-progress-bar-container">
+              <div class="tgl-progress-bar">
+                <div class="tgl-progress-fill" id="tgl-progress-fill" style="width: 5%;"></div>
+              </div>
+              <div class="tgl-milestone" id="tgl-milestone-1">
+                <img id="milestone1-img" src="/cdn/shop/{{ settings.cart_goal_1_icon }}" alt="Goal 1">
+                <p class="milestone-text">
+                  Free<br>
+                  Shipping
+                </p>
+              </div>
+              {% if settings.cart_free_goal_2_threshold != blank %}
+                <div class="tgl-milestone" id="tgl-milestone-2">
+                  <img id="milestone2-img" src="/cdn/shop/{{ settings.cart_goal_2_icon }}" alt="Goal 2">
+                  <p class="milestone-text">{{ settings.cart_goal_2_text }}</p>
+                </div>
+              {% endif %}
+              {% if settings.cart_free_goal_3_threshold != blank %}
+                <div class="tgl-milestone" id="tgl-milestone-3">
+                  <img id="milestone3-img" src="/cdn/shop/{{ settings.cart_goal_3_icon }}" alt="Goal 3">
+                  <p class="milestone-text">{{ settings.cart_goal_3_text }}</p>
+                </div>
+              {% endif %}
+              {% if settings.cart_free_goal_4_threshold != blank %}
+                <div class="tgl-milestone" id="tgl-milestone-4">
+                  <img id="milestone4-img" src="/cdn/shop/{{ settings.cart_goal_4_icon }}" alt="Goal 4">
+                  <p class="milestone-text">{{ settings.cart_goal_4_text }}</p>
+                </div>
+              {% endif %}
+            </div>
+            <script>
+              $(document).ready(function() {
+                  var lastCartTotal = 0;
+
+                  function updateProgressBar() {
+                      $.getJSON('/cart.js', function(cart) {
+                          var cartTotal = cart.items_subtotal_price / 100; // Convert cents to currency
+
+                          // Always update the progress bar regardless of cart total change
+                          lastCartTotal = cartTotal;
+
+                          var milestone1Value = {{ settings.cart_free_goal_1_threshold }};
+                          var milestone2Value = {% if settings.cart_free_goal_2_threshold != blank %}{{ settings.cart_free_goal_2_threshold }}{% else %}0{% endif %};
+                          var milestone3Value = {% if settings.cart_free_goal_3_threshold != blank %}{{ settings.cart_free_goal_3_threshold }}{% else %}0{% endif %};
+                          var milestone4Value = {% if settings.cart_free_goal_4_threshold != blank %}{{ settings.cart_free_goal_4_threshold }}{% else %}0{% endif %};
+
+                          var progressFill = $('#tgl-progress-fill');
+                          var progressMessage = $('#progress-message');
+                          var milestone1Img = $('#milestone1-img');
+                          var milestone2Img = $('#milestone2-img');
+                          var milestone3Img = $('#milestone3-img');
+                          var milestone4Img = $('#milestone4-img');
+
+                          var progressPercentage = 5; // Initial progress
+                          var message = "Add items to your cart to reach milestones!"; // Default message
+
+                          if (milestone4Value !== 0 && cartTotal >= milestone4Value) {
+                              progressPercentage = 100;
+                              message = "Congrats, you have unlocked maximum savings!";
+                              milestone4Img.attr('src', '/cdn/shop/{{ settings.cart_goal_4_reached_icon }}');
+                              milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_reached_icon }}');
+                              milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                              milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                          } else if (milestone3Value !== 0 && cartTotal >= milestone3Value) {
+                              if (milestone4Value == 0) {
+                                progressPercentage = 100;
+                                message = "Congrats, you have unlocked maximum savings!";
+                                milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_reached_icon }}');
+                                milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              } else{
+                                progressPercentage = 80;
+                                var amountToMilestone4 = milestone4Value - cartTotal;
+                                message = "You are $" + Math.floor(amountToMilestone4 * 100) / 100 + " away from {{ settings.cart_goal_4_text }}!";
+                                milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_reached_icon }}');
+                                milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              }
+                          } else if (milestone2Value !== 0 && cartTotal >= milestone2Value) {
+                               if (milestone3Value == 0) {
+                                progressPercentage = 100;
+                                message = "Congrats, you have unlocked maximum savings!";
+                                milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              } else {
+                                if (milestone4Value != 0) {
+                                  progressPercentage = 54;
+                                }else{
+                                  progressPercentage = 65;
+                                }
+                                var amountToMilestone3 = milestone3Value - cartTotal;
+                                message = "You are $" + Math.floor(amountToMilestone3 * 100) / 100 + " away from {{ settings.cart_goal_3_text }}!";
+                                milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_icon }}');
+                                milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              }
+                          } else if (cartTotal >= milestone1Value) {
+                              if (milestone2Value == 0) {
+                                progressPercentage = 100;
+                                message = "Congrats, you have unlocked maximum savings!";
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              }else if (milestone3Value == 0) {
+                                progressPercentage = 70;
+                                var amountToMilestone2 = milestone2Value - cartTotal;
+                                message = "You are $" + Math.floor(amountToMilestone2 * 100) / 100 + " away from {{ settings.cart_goal_2_text }}!";
+                                milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_icon }}');
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              } else {
+                                progressPercentage = 25;
+                                var amountToMilestone2 = milestone2Value - cartTotal;
+                                message = "You are $" + Math.floor(amountToMilestone2 * 100) / 100 + " away from {{ settings.cart_goal_2_text }}!";
+                                milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_icon }}');
+                                milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_icon }}');
+                                milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                              }
+                          } else {
+                              var amountToMilestone1 = milestone1Value - cartTotal;
+                              message = "You are $" + Math.floor(amountToMilestone1 * 100) / 100 + " away from {{ settings.cart_goal_1_text }}!";
+                              milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_icon }}');
+                              milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_icon }}');
+                              milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_icon }}');
+                          }
+
+                          progressFill.css('width', progressPercentage + '%');
+                          message = message.replace(/<[^>]*>/g, ' '); // to replace html tags with white-spaces
+                          progressMessage.text(message);
+                      }).fail(function() {
+                          console.log("Failed to fetch cart data"); // Debugging line
+                      });
+                  }
+
+                  // Initial load
+                  updateProgressBar();
+
+                  // Polling approach with slightly reduced interval for consistency
+                  setInterval(updateProgressBar, 2000); // Check every 2 seconds
+              });
+            </script>
+          {% else %}
+            <free-shipping-bar
+              class="free-shipping-bar"
+              threshold="{{ settings.cart_free_shipping_threshold | times: 100.0 }}"
+              total-price="{{ calculated_total_price }}"
+              reached-message="{{ 'cart.free_shipping_bar.limit_reached_html' | t | escape }}"
+              unreached-message="You’re {{ settings.cart_free_shipping_threshold | times: 100.0 | money_without_trailing_zeros }} away from Free Express Shipping"
+            >
+              <span>&nbsp;</span>
+              <progress-bar
+                class="progress-bar blank-progress-bar"
+                role="progressbar"
+                aria-valuemin="0"
+                style="--progress: 0.013333333333333334;"
+                aria-valuemax="{{ settings.cart_free_shipping_threshold }}"
+                aria-valuenow="100"
+              ></progress-bar>
+            </free-shipping-bar>
+          {% endif %}
+        {%- endif -%}
+      </div>
+
+      <div class="empty-state align-self-center">
+        <div class="prose">
+          <p class="h5">Your Cart is Empty</p>
+          <p class="empty-cart-note">Looks like you haven’t added anything to your cart yet.</p>
+        </div>
+      </div>
+
+      <div class="align-self-center v-stack gap-6 sm:gap-8 coll-plus-shop">
+        <collection-list class="collection-list" style="display: flex;">
+          <a
+            href="{{ settings.collection1.url }}"
+            class="collection-card collection-card--reverse-transition shadow is-selected"
+            reveal-js=""
+            style="opacity: 1;"
+          >
+            <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: 0 0 0 / 0.0">
+              {%- assign imagecoll = settings.image1 -%}
+              {%- if imagecoll != blank -%}
+                {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: 3 }}px{%- endcapture -%}
+                {{-
+                  imagecoll
+                  | image_url: width: imagecoll.width
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '200,300,400,500,600,800,1000,1200,1400,1600',
+                    class: 'zoom-image'
+                -}}
+              {%- endif -%}
+            </div>
+            <p class="h5 coll-list-title">{{ settings.text1 }}</p>
+          </a>
+          <a
+            href="{{ settings.collection2.url }}"
+            class="collection-card collection-card--reverse-transition shadow is-selected"
+            reveal-js=""
+            style="opacity: 1;"
+          >
+            <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: 0 0 0 / 0.0">
+              {%- assign imagecoll = settings.image2 -%}
+              {%- if imagecoll != blank -%}
+                {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: 3 }}px{%- endcapture -%}
+                {{-
+                  imagecoll
+                  | image_url: width: imagecoll.width
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '200,300,400,500,600,800,1000,1200,1400,1600',
+                    class: 'zoom-image'
+                -}}
+              {%- endif -%}
+            </div>
+            <p class="h5 coll-list-title">{{ settings.text2 }}</p>
+          </a>
+          <a
+            href="{{ settings.collection3.url }}"
+            class="collection-card collection-card--reverse-transition shadow is-selected"
+            reveal-js=""
+            style="opacity: 1;"
+          >
+            <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: 0 0 0 / 0.0">
+              {%- assign imagecoll = settings.image3 -%}
+              {%- if imagecoll != blank -%}
+                {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: 3 }}px{%- endcapture -%}
+                {{-
+                  imagecoll
+                  | image_url: width: imagecoll.width
+                  | image_tag:
+                    loading: 'lazy',
+                    sizes: sizes,
+                    widths: '200,300,400,500,600,800,1000,1200,1400,1600',
+                    class: 'zoom-image'
+                -}}
+              {%- endif -%}
+            </div>
+            <p class="h5 coll-list-title">{{ settings.text3 }}</p>
+          </a>
+        </collection-list>
+
+        {%- assign button_content = 'cart.general.continue_shopping' | t -%}
+        {%- render 'button', href: settings.cart_empty_button_link, size: 'xl', content: button_content -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="cart-drawer__inner cart-items">
+      <div class="cart-drawer__top">
+        <div class="h-stack items-center justify-between">
+          <div class="h-stack grow gap-2 sm:gap-2.5">
+            <p class="h5">{{- 'cart.general.title' | t -}}</p>
+            {% comment %}<cart-count class="count-bubble count-bubble--md">{{ cart.item_count }}</cart-count>{% endcomment %}
+          </div>
+
+          <button type="button" is="close-button" class="drawer__close-icon">
+            <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
+            {%- render 'icon' with 'close' -%}
+          </button>
+        </div>
+
+        {%- if settings.cart_show_free_shipping_threshold -%}
+          {%- render 'free-shipping-bar' -%}
+        {%- endif -%}
+      </div>
+
+      <div class="v-stack gap-6 sm:gap-8 items-plus-recomm">
+        <div class="cart-drawer__line-items">
+          {%- for line_item in cart.items -%}
+            {% comment %} <pre>{{ line_item.properties | json }}</pre>  {% endcomment %}
+            {%- render 'line-item', line_item: line_item, show_desktop_quantity: true -%}
+            {% comment %} <p class="-------tt-t---  ">test</p> {% endcomment %}
+
+            {% render 'swap-upsell', line_item: line_item, drawer: true %}
+          {%- endfor -%}
+        </div>
+
+        {%- liquid
+          comment
+            "You may also like" products: prefer the selected collection when one is
+            chosen in the section settings, otherwise fall back to the manually
+            picked product list.
+          endcomment
+
+          assign recommendation_source = section.settings.recommendation_collection.products
+          assign fbt_limit = section.settings.product_card_range | default: 4
+          assign fbt_rendered = 0
+        -%}
+        {%- if section.settings.recommendation_collection.products != blank and fbt_limit > 0 -%}
+          <div class="cart-drawer__recommendations">
+            <div class="v-stack gap-2.5 sm:gap-4 recomm-start">
+              {%- capture carousel_id -%}cart-drawer-recommendations{%- endcapture -%}
+              {%- liquid
+                assign horizontal_products_blends = true
+                assign product_card_background = product.settings.product_card_background
+
+                if product_card_background != 'rgba(0,0,0,0)' and product_card_background != blank and product_card_background != settings.dialog_background
+                  assign horizontal_products_blends = false
+                endif
+
+                assign fbt_rendered = 0
+
+                capture recommendations
+                  for recommended_product in recommendation_source
+                    assign item_count_in_cart = cart | line_items_for: recommended_product
+
+                    if item_count_in_cart.size == 0
+                      render 'horizontal-product', product: recommended_product, show_add_to_cart: true, disable_quick_buy: true, rating_style: 'badge', show_rating: section.settings.show_product_reviews
+                      assign fbt_rendered = fbt_rendered | plus: 1
+
+                      if fbt_rendered >= fbt_limit
+                        break
+                      endif
+                    endif
+                  endfor
+                endcapture
+              -%}
+              {%- if fbt_rendered > 0 -%}
+                <div class="h-stack justify-center gap-4">
+                  {%- if section.settings.fbt_title != blank -%}
+                    <p class="brought-head-text">{{ section.settings.fbt_title | escape }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if recommendations != blank -%}
+                <scroll-carousel
+                  selector=".horizontal-product"
+                  id="{{ carousel_id }}"
+                  class="horizontal-product-list-carousel {% unless horizontal_products_blends %}separate{% endunless %} scroll-area bleed"
+                >
+                  <div class="horizontal-product-list {% if horizontal_products_blends %}divide-x{% else %}separate{% endif %}">
+                    {{- recommendations -}}
+                  </div>
+                </scroll-carousel>
+              {%- endif -%}
+            </div>
+          </div>
+        {% endif %}
+
+        {%- if section.settings.products != blank and section.settings.products.count > 0 -%}
+          <div class="cart-drawer__recommendations">
+            <div class="v-stack gap-2.5 sm:gap-4 recomm-start">
+              {%- capture carousel_id -%}cart-drawer-recommendations{%- endcapture -%}
+
+              {%- liquid
+                assign horizontal_products_blends = true
+                assign product_card_background = section.settings.product_card_background | default: product.settings.product_card_background
+
+                if product_card_background != 'rgba(0,0,0,0)' and product_card_background != blank and product_card_background != settings.dialog_background
+                  assign horizontal_products_blends = false
+                endif
+
+                assign rendered_recommendations = 0
+
+                capture recommendations
+                  for recommended_product in section.settings.products
+                    assign item_count_in_cart = cart | line_items_for: recommended_product
+
+                    if item_count_in_cart.size == 0
+                      render 'horizontal-product', product: recommended_product, show_add_to_cart: true, background: section.settings.product_card_background, text_color: section.settings.product_card_text_color
+                      assign rendered_recommendations = rendered_recommendations | plus: 1
+                    endif
+                  endfor
+                endcapture
+              -%}
+
+              {%- if rendered_recommendations > 0 -%}
+                <div class="h-stack justify-center gap-4">
+                  {%- if section.settings.recommendations_title != blank -%}
+                    <p class="brought-head-text">{{ section.settings.recommendations_title | escape }}</p>
+                  {%- endif -%}
+
+                  {%- if rendered_recommendations > 1 -%}
+                    <div class="h-stack gap-2 hidden sm:flex">
+                      {% comment %}
+                        <button is="prev-button" class="circle-chevron hover:colors" aria-controls="{{ carousel_id }}" aria-label="{{ 'general.accessibility.previous' | t | escape }}" disabled>{%- render 'icon' with 'chevron-left-small', direction_aware: true -%}</button>
+                        <button is="next-button" class="circle-chevron hover:colors" aria-controls="{{ carousel_id }}" aria-label="{{ 'general.accessibility.next' | t | escape }}">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</button>
+                      {% endcomment %}
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if recommendations != blank -%}
+                <scroll-carousel
+                  selector=".horizontal-product"
+                  id="{{ carousel_id }}"
+                  class="horizontal-product-list-carousel {% unless horizontal_products_blends %}separate{% endunless %} scroll-area bleed"
+                >
+                  <div class="horizontal-product-list {% if horizontal_products_blends %}divide-x{% else %}separate{% endif %}">
+                    {{- recommendations -}}
+                  </div>
+                </scroll-carousel>
+                {% comment %}
+                    {%- if rendered_recommendations > 1 -%}
+                    <button is="prev-button" class="circle-chevron hover:colors" aria-controls="{{ carousel_id }}" aria-label="{{ 'general.accessibility.previous' | t | escape }}" disabled><svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="30" rx="15" transform="matrix(-1 0 0 1 30 0)" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18.7498 24.1085C19.025 24.1085 19.3019 24.001 19.5123 23.7879C19.9331 23.3616 19.9331 22.6694 19.5141 22.2431L12.3659 15.0003L19.5141 7.75742C19.9331 7.33116 19.9331 6.63893 19.5123 6.21267C19.0897 5.78458 18.4082 5.78458 17.9856 6.21267L10.6971 13.5976C10.0084 14.4119 10.0084 15.5887 10.6414 16.3392L17.9856 23.7879C18.196 24.001 18.4747 24.1085 18.7498 24.1085Z" fill="#AB8744"/></svg></button>
+                    <button is="next-button" class="circle-chevron hover:colors" aria-controls="{{ carousel_id }}" aria-label="{{ 'general.accessibility.next' | t | escape }}"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="30" rx="15" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M11.2502 24.1085C10.975 24.1085 10.6981 24.001 10.4877 23.7879C10.0669 23.3616 10.0669 22.6694 10.4859 22.2431L17.6341 15.0003L10.4859 7.75742C10.0669 7.33116 10.0669 6.63893 10.4877 6.21267C10.9103 5.78458 11.5918 5.78458 12.0144 6.21267L19.3029 13.5976C19.9916 14.4119 19.9916 15.5887 19.3586 16.3392L12.0144 23.7879C11.804 24.001 11.5253 24.1085 11.2502 24.1085Z" fill="#AB8744"/></svg></button>
+                  {% endif %}
+                {% endcomment %}
+              {%- endif -%}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="v-stack gap-4 sm:gap-6" slot="footer">
+            <div class="cart-discount">
+               <details data-cart-discount-details open>
+              <summary class="cart-discount__summary">
+                <span>Discount</span>
+                <span class="cart-discount__icon">+</span>
+              </summary>
+
+              <div class="cart-discount__content">
+                <form
+                  class="cart-discount__form"
+                  action="/discount"
+                  method="get"
+                  data-cart-discount-form
+                >
+                  <input
+                    id="CartDiscount-{{ section.id }}"
+                    class="cart-discount__input"
+                    type="text"
+                    name="code"
+                    placeholder="Discount code"
+                    autocomplete="off"
+                    required
+                  >
+
+                  <button type="submit" class="cart-discount__button">Apply</button>
+                </form>
+
+                {% assign shown_codes = '|' %}
+
+                <div class="cart-applied-discounts">
+                  {% for discount in cart.cart_level_discount_applications %}
+                    {% if discount.type == 'discount_code' %}
+                      {% assign discount_code_key = discount.title | append: '|' %}
+                      {% unless shown_codes contains discount_code_key %}
+                        <div class="cart-applied-discount">
+                          <span>{{ discount.title }}</span>
+                          <button
+                            type="button"
+                            class="cart-discount-remove"
+                            data-discount-code="{{ discount.title | escape }}"
+                            aria-label="Remove {{ discount.title | escape }} discount"
+                          >
+                            ×
+                          </button>
+                        </div>
+                        {% assign shown_codes = shown_codes | append: discount_code_key %}
+                      {% endunless %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% for item in cart.items %}
+                    {% for allocation in item.line_level_discount_allocations %}
+                      {% assign discount = allocation.discount_application %}
+                      {% if discount.type == 'discount_code' %}
+                        {% assign discount_code_key = discount.title | append: '|' %}
+                        {% unless shown_codes contains discount_code_key %}
+                          <div class="cart-applied-discount">
+                            <span>{{ discount.title }}</span>
+                            <button
+                              type="button"
+                              class="cart-discount-remove"
+                              data-discount-code="{{ discount.title | escape }}"
+                              aria-label="Remove {{ discount.title | escape }} discount"
+                            >
+                              ×
+                            </button>
+                          </div>
+                          {% assign shown_codes = shown_codes | append: discount_code_key %}
+                        {% endunless %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endfor %}
+                </div>
+              </div>
+            </details>
+          </div>
+          <div class="v-stack gap-1 totaling">
+            {% comment %}
+              {% for discount_application in cart.cart_level_discount_applications %}
+                <div class="h-stack gap-4 justify-between">
+                  <div class="badge">
+                    {%- render 'icon' with 'discount' -%} {{- discount_application.title -}}
+                  </div>
+
+                  <span class="text-subdued">-{{ discount_application.total_allocated_amount | money }}</span>
+                </div>
+              {% endfor %}
+            {% endcomment %}
+
+            <div class="h-stack gap-4 justify-between total-items-count">
+              <span class="h5">
+                {{- 'cart.general.total' | t }} ({{ cart.item_count }} ITEM)<br>
+                <span class="text-sm" style="font-size: 12px;font-weight: 600;letter-spacing: 0;"
+                  >Promo codes applied at checkout</span
+                ></span
+              >
+              <span class="h5 subtotal-total">
+                {% assign total_c_item_price = 0 %}
+                {% assign total_c_compare_price = 0 %}
+                {% for item in cart.items %}
+                  {% assign total_c_item_price = total_c_item_price | plus: item.price %}
+                  {% if item.variant.compare_at_price > 0 %}
+                    {% assign c_price = item.variant.compare_at_price | times: item.quantity %}
+                  {% else %}
+                    {% assign c_price = item.variant.price | times: item.quantity %}
+                  {% endif %}
+                  {% assign total_c_compare_price = total_c_compare_price | plus: c_price %}
+                {% endfor %}
+                {% if total_c_compare_price > cart.total_price %}
+                  {{ total_c_compare_price | money }}
+                  {{- cart.total_price | money -}}
+                {% else %}
+                  <p class="real-price">
+                    {{- cart.total_price | money -}}
+                    <p />
+                {% endif %}
+              </span>
+            </div>
+
+            {%- if section.settings.show_shipping_text -%}
+              {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                <p class="text-subdued text-sm">
+                  {{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                </p>
+              {%- elsif cart.taxes_included -%}
+                <p class="text-subdued text-sm">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</p>
+              {%- elsif shop.shipping_policy.body != blank -%}
+                <p class="text-subdued text-sm">
+                  {{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+                </p>
+              {%- else -%}
+                <p class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- if section.settings.show_cart_note -%}
+              <button type="button" class="justify-self-start" aria-controls="cart-drawer-note">
+                <span class="link text-sm text-subdued">
+                  {%- if cart.note == blank -%}
+                    {{- 'cart.general.add_order_note' | t -}}
+                  {%- else -%}
+                    {{- 'cart.general.edit_order_note' | t -}}
+                  {%- endif -%}
+                </span>
+              </button>
+
+              <cart-note-dialog id="cart-drawer-note" class="cart-drawer__note">
+                <div class="cart-drawer__note-inner">
+                  <div class="v-stack gap-4 sm:gap-6">
+                    <p class="h5">{{ 'cart.general.order_note' | t }}</p>
+
+                    <cart-note class="v-stack gap-4">
+                      {%- assign order_note = 'cart.general.order_note' | t -%}
+                      {%- assign order_save_label = 'cart.general.save_note' | t -%}
+
+                      {%- render 'input', name: 'note', multiline: 3, label: order_note, value: cart.note -%}
+
+                      <div class="justify-self-start">
+                        {%- render 'button',
+                          type: 'button',
+                          content: order_save_label,
+                          size: 'lg',
+                          is: 'close-button',
+                          secondary: true
+                        -%}
+                      </div>
+                    </cart-note>
+                  </div>
+                </div>
+              </cart-note-dialog>
+            {%- endif -%}
+          </div>
+          {% assign total_c_item_price = 0 %}
+          {% assign total_c_compare_price = 0 %}
+          {% for item in cart.items %}
+            {% assign total_c_item_price = total_c_item_price | plus: item.price %}
+            {% if item.variant.compare_at_price > 0 %}
+              {% assign c_price = item.variant.compare_at_price | times: item.quantity %}
+            {% else %}
+              {% assign c_price = item.variant.price | times: item.quantity %}
+            {% endif %}
+            {% assign total_c_compare_price = total_c_compare_price | plus: c_price %}
+          {% endfor %}
+          {% assign discountedvar = total_c_compare_price | minus: cart.total_price %}
+          {% if discountedvar != 0 %}
+            {% comment %}<p class="total-saved">You’ve saved total&nbsp;{{- discountedvar | money -}}</p>{% endcomment %}
+            <p class="total-saved">*30 Day Money Back Guarantee</p>
+          {% endif %}
+          <form
+            action="{{ routes.cart_url }}"
+            method="POST"
+            class="buy-buttons {% if section.settings.show_checkout_button %}buy-buttons--compact{% endif %}"
+          >
+            {%- assign checkout_label = 'cart.general.checkout' | t -%}
+
+            {%- if section.settings.show_view_cart_button or section.settings.show_checkout_button == false -%}
+              <a
+                href="{{ routes.cart_url }}"
+                class="button button--xl {% if section.settings.show_checkout_button %}button--secondary{% endif %}"
+                data-no-instant
+              >
+                {{- 'cart.general.view_cart' | t -}}
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.show_checkout_button -%}
+              {%- render 'button',
+                type: 'submit',
+                content: checkout_label,
+                icon: 'custom-lock',
+                name: 'checkout',
+                size: 'xl'
+              -%}
+            {%- endif -%}
+          </form>
+          <!-- <p class="payment-trust">100% Satisfaction Guarantee</p> -->
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</cart-drawer>
+<style>
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1;
+    color: #555;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  .rating-badge__score,
+  .rating-badge__count { display: inline-flex; align-items: center; gap: 4px; }
+  .rating-badge__divider { width: 1px; height: 12px; background: #bbb; }
+  .form-plus-disc .button,
+  .form-plus-disc button {
+    background: #AB8744;
+    color: #fff;
+    border-color: #AB8744;
+    padding-block-start: 7px;
+    padding-inline: 0;
+    padding-block-end: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    width: 120px;
+  }
+  .form-plus-disc .button:hover,
+  .form-plus-disc button:hover {
+    background: #96763b;
+    color: #fff;
+  }
+
+
+
+  .cart-discount {
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .cart-discount__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 25px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .cart-discount__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cart-discount__icon {
+    font-size: 22px;
+    transition: transform 0.2s ease;
+  }
+
+  .cart-discount details[open] .cart-discount__icon {
+    transform: rotate(45deg);
+  }
+
+  .cart-discount__content {
+      padding-inline: 25px;
+      padding-bottom: 14px;
+  }
+
+  .cart-discount__form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .cart-discount__input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 12px;
+    font: inherit;
+  }
+
+  .cart-discount__button {
+    border: 0;
+    background: #ab8744;
+    color: #fff;
+    padding: 12px 24px;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .cart-discount__message:not([hidden]) {
+    margin-top: 10px;
+    font-size: 13px;
+  }
+
+  .cart-applied-discount {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 8px 0 0;
+    padding: 5px 10px;
+    background: #f2f2f2;
+    font-size: 14px;
+  }
+
+  .cart-discount-remove {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .cart-discount-remove:hover {
+    color: #000;
+  }
+  .v-stack .cart-discount span.cart-discount__icon {
+      color: #ab8744;
+      font-size: 30px;
+      line-height: 0;
+  }
+  .v-stack .cart-discount button.cart-discount__button {
+      height: 42px;
+      padding-block: 6px;
+      line-height: normal;
+  }
+  .v-stack .cart-discount .cart-discount__input {
+      height: 42px;
+  }
+  .v-stack .cart-discount .cart-discount__input:focus-visible {
+    outline: none;
+  }
+  .v-stack .cart-discount summary.cart-discount__summary {
+      padding-block: 10px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Cart drawer won't appear to your customers if you have set the cart type to Page in the global theme settings."
+    },
+    {
+      "type": "paragraph",
+      "content": "Free shipping bar can be configured in global cart settings."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_note",
+      "label": "Show cart note",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping_text",
+      "label": "Show shipping text",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_cart_button",
+      "label": "Show view cart button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_checkout_button",
+      "label": "Show checkout button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Frequently bought together"
+    },
+    {
+      "type": "text",
+      "id": "fbt_title",
+      "label": "Heading",
+      "default": "Frequently bought together"
+    },
+    {
+      "type": "collection",
+      "id": "recommendation_collection",
+      "label": "Collection",
+      "info": "If a collection is selected, its products will be used for 'You may also like'. Leave empty to use the manually selected products below instead."
+    },
+    {
+      "type": "range",
+      "id": "product_card_range",
+      "label": "Product card range bar",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 10,
+      "info": "Adjust the range bar value displayed on product cards."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_reviews",
+      "label": "Show product reviews",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product recommendations"
+    },
+    {
+      "type": "text",
+      "id": "recommendations_title",
+      "label": "Heading",
+      "default": "Trending this month"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Recommendations",
+      "info": "Suggest additional products to your customers. Recommendations already in the cart are automatically hidden.",
+      "limit": 10
+    },
+    {
+      "type": "color",
+      "id": "product_card_background",
+      "label": "Product card background"
+    },
+    {
+      "type": "color",
+      "id": "product_card_text_color",
+      "label": "Product card text"
+    }
+  ]
+}
+{% endschema %}

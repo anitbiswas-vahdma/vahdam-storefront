@@ -1,0 +1,298 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --logo-list-grid: 1fr / auto-flow;
+    }
+
+
+    /* -----------------------------
+   Marquee: optimized, no overflow
+   ----------------------------- */
+
+    /* 1) Ensure the section acts as the viewport and hides horizontal overflow */
+    #shopify-section-{{ section.id }} .section-stack {
+      overflow-x: hidden; /* ← prevents page horizontal scroll */
+      position: relative; /* creates a containing block for transforms */
+      box-sizing: border-box;
+    }
+
+    /* 2) The track (the element you duplicated in Liquid).
+      We animate this element. Keep it as a flex-row of items. */
+    #shopify-section-{{ section.id }} .logo-list {
+      --speed: 45s;                 /* change for speed */
+      display: flex;                /* track is a single long row */
+      width: max-content;           /* track is as wide as content (duplicated) */
+      box-sizing: border-box;
+      transform: translate3d(0,0,0);/* GPU accel */
+      will-change: transform;
+      animation: marquee var(--speed) linear infinite;
+    }
+
+    /* 3) Remove any pseudo-space helpers that previously caused extra width */
+    #shopify-section-{{ section.id }} .logo-list::before,
+    #shopify-section-{{ section.id }} .logo-list::after {
+      content: none !important;
+    }
+
+    /* 4) Items — ensure they don't grow and images don't inject extra whitespace */
+    #shopify-section-{{ section.id }} .logo-list .logo-list__item {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      background: unset;
+      border: none;
+      box-sizing: border-box;
+    }
+
+    #shopify-section-{{ section.id }} .logo-list .logo-list__item img,
+    #shopify-section-{{ section.id }} .logo-list__image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-height: 56px;  /* keep your visual size */
+      max-width: none;
+    }
+
+    /* 5) Keyframes — move by half the track (since you duplicated blocks once) */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); } /* move by exactly one group's width */
+    }
+
+    /* 6) Pause on hover for desktop */
+    @media (hover:hover) {
+      #shopify-section-{{ section.id }} .logo-list:hover {
+        animation-play-state: paused;
+      }
+    }
+
+    /* 7) Desktop tuning (matches the rest of your CSS) */
+    @media screen and (min-width: 700px) {
+      #shopify-section-{{ section.id }} .logo-list {
+        --speed: 35s;      /* optional: speed up on larger screens */
+      }
+    }
+
+    #shopify-section-{{ section.id }} .section-full {
+        background: #fbf5ea;
+        padding: 48px 0 0;
+    }
+    #shopify-section-{{ section.id }} .section-full hr {
+        margin-top: 48px !important;
+    }
+    #shopify-section-{{ section.id }} .section-full .section-stack {
+        gap: 32px;
+        max-width: unset;
+    }
+    #shopify-section-{{ section.id }} .section-full .section-stack .prose h2 {
+        color: #AB8744;
+        font-family: 'Lao MN' !important;
+    }
+    #shopify-section-{{ section.id }} .section-full .section-stack .logo-list {
+        gap: 24px;
+        align-items: center;
+        margin: 0;
+        padding: 0 16px;
+    }
+    #shopify-section-{{ section.id }} .section-full .section-stack > a {
+        background: #004A2B;
+        padding: 10px 32px;
+        width: fit-content;
+        color: #FFFDF2;
+        justify-self: center;
+        font-family: 'Lao MN' !important;
+        font-size: 13px;
+    }
+
+    @media screen and (min-width: 700px) {
+        #shopify-section-{{ section.id }} .section-full {
+            padding: 80px 0 0;
+        }
+        #shopify-section-{{ section.id }} .section-full hr {
+            margin-top: 80px !important;
+        }
+        #shopify-section-{{ section.id }} .section-full .section-stack {
+            gap: 64px;
+        }
+        #shopify-section-{{ section.id }} .section-full .section-stack .prose {
+            gap: 14px;
+        }
+        #shopify-section-{{ section.id }} .section-full .section-stack .logo-list {
+            gap: 32px;
+            {% comment %} margin: 0 -80px;
+            padding: 0 80px; {% endcomment %}
+        }
+        #shopify-section-{{ section.id }} .section-full .section-stack > a {
+            padding: 10px 50px;
+            font-size: 16px;
+        }
+
+    }
+  </style>
+
+  <div {% render 'section-properties' %}>
+    <div class="section-stack">
+      <div class="prose {% if section.settings.text_alignment == 'center' %}text-center{% endif %}">
+        <p class="subheading">{{- section.settings.content -}}</p>
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="h2">
+            {%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
+          </h2>
+        {%- endif -%}
+      </div>
+
+      <reveal-items class="logo-list {% unless section.settings.stack_mobile %}scroll-area bleed{% endunless %}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign loading_strategy = nil
+  
+            if section.index > 3 or forloop.index > 3
+              assign loading_strategy = 'lazy'
+            endif
+          -%}
+
+          {%- capture block_content -%}
+            {%- if block.settings.logo != blank -%}
+              <img src="/cdn/shop/{{ block.settings.logo }}" class="logo-list__image" />
+            {%- else -%}
+              {{- 'image' | placeholder_svg_tag: 'logo-list__image' -}}
+            {%- endif -%}
+          {%- endcapture -%}
+
+          {% capture item_attribute %}
+           {%- render 'surface', class: 'logo-list__item', background: section.settings.logo_item_background, background_fallback: 'bg-secondary' -%}
+          {%- endcapture -%}
+
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" {{ item_attribute }} {{ block.shopify_attributes }}>
+              {{- block_content -}}
+            </a>
+          {%- else -%}
+            <div {{ item_attribute }} {{ block.shopify_attributes }}>
+              {{- block_content -}}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign loading_strategy = nil
+  
+            if section.index > 3 or forloop.index > 3
+              assign loading_strategy = 'lazy'
+            endif
+          -%}
+
+          {%- capture block_content -%}
+            {%- if block.settings.logo != blank -%}
+              <img src="/cdn/shop/{{ block.settings.logo }}" class="logo-list__image" />
+            {%- else -%}
+              {{- 'image' | placeholder_svg_tag: 'logo-list__image' -}}
+            {%- endif -%}
+          {%- endcapture -%}
+
+          {% capture item_attribute %}
+           {%- render 'surface', class: 'logo-list__item', background: section.settings.logo_item_background, background_fallback: 'bg-secondary' -%}
+          {%- endcapture -%}
+
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" {{ item_attribute }} {{ block.shopify_attributes }}>
+              {{- block_content -}}
+            </a>
+          {%- else -%}
+            <div {{ item_attribute }} {{ block.shopify_attributes }}>
+              {{- block_content -}}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </reveal-items>
+      {% if section.settings.btnurl != blank %}
+        <a href="{{ section.settings.btnurl }}">{{ section.settings.btncontent }}</a>
+      {% endif %}
+      {% comment %} <hr style="color: #D1C4AA;"> {% endcomment %}
+    </div>
+    <hr style="color: #D1C4AA;width: 80%;margin: 0 auto;">
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Icons List Scrollable",
+  "class": "shopify-section--logo-list shopify-section--icons-list-scrollable",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "content",
+      "label": "Subheading"
+    },
+    {
+        "type": "text",
+        "id": "btncontent",
+        "label": "Button Text"
+    },
+    {
+        "type": "url",
+        "id": "btnurl",
+        "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "start"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Icon"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icons List Scrollable",
+      "blocks": [
+        {
+          "type": "icon"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

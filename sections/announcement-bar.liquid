@@ -1,0 +1,355 @@
+
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  CSS
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+  <style>
+    :root {
+      --sticky-announcement-bar-enabled: {%- if section.settings.enable_sticky -%}1{% else %}0{% endif %};
+    }
+
+    {%- if section.settings.enable_sticky -%}
+      #shopify-section-{{ section.id }} {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .shopify-section--header ~ #shopify-section-{{ section.id }} {
+        top: calc(var(--sticky-header-enabled, 0) * var(--header-height, 0px));
+      }
+    {%- endif -%}
+
+    {% if section.settings.countdowntimer != blank %}
+      #countdown {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .countdown-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .countdown-item span {
+        display: block;
+        font-size: 10px;
+        line-height: 1;
+      }
+      .countdown-item .count-value {
+        font-family: 'Proxima Nova Sb' !important;
+        font-size: 18px;
+        line-height: 23px;
+      }
+      .colon {
+        display: grid;
+        align-items: center;
+        font-family: 'Proxima Nova Sb' !important;
+        font-size: 18px;
+        line-height: 23px;
+      }
+      @media screen and (min-width: 700px) {
+        .countdown-item span {
+          font-size: 12px;
+        }
+        .countdown-item .count-value, .colon {
+          font-size: 24px;
+        }
+      }
+    {% endif %}
+  </style>
+
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+
+{% assign total_messages = section.blocks.size %}
+{% assign show_countdown = false %}
+
+{% if section.settings.countdown_message != blank %}
+  {% if section.settings.tpd == blank or request.path contains section.settings.tpd %}
+    {% assign show_countdown = true %}
+    {% assign total_messages = total_messages | plus: 1 %}
+  {% endif %}
+{% endif %}
+
+{% if total_messages > 0 %}
+  <height-observer variable="announcement-bar">
+    <div {% render 'surface', class: 'announcement-bar', background_gradient: section.settings.background_gradient, background: section.settings.background, text_color: section.settings.text_color %}>
+
+      {%- if section.settings.navigation_mode == 'scrolling' -%}
+        <marquee-text scrolling-speed="{{ section.settings.scrolling_speed }}" class="announcement-bar__scrolling-list">
+          {%- capture content -%}
+            {%- for block in section.blocks -%}
+              <p class="bold {{ section.settings.text_size }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.url != blank -%}
+                  <a href="{{ block.settings.url }}">{{ block.settings.text | escape }}</a>
+                {%- else -%}
+                  {{ block.settings.text | escape }}
+                {%- endif -%}
+              </p>
+              <span class="shape-circle shape--sm"></span>
+            {%- endfor -%}
+            {%- if show_countdown -%}
+              <p class="bold {{ section.settings.text_size }}">
+                <a href="#" class="countdown-link">{{ section.settings.countdown_message | escape }}</a>
+              </p>
+              <span class="shape-circle shape--sm"></span>
+            {%- endif -%}
+          {%- endcapture -%}
+
+          {%- for i in (1..10) -%}
+            <span class="announcement-bar__item" {% unless forloop.first %}aria-hidden="true"{% endunless %}>
+              {{- content -}}
+            </span>
+          {%- endfor -%}
+        </marquee-text>
+      {%- else -%}
+        <div class="container">
+          <div class="announcement-bar__wrapper {% if total_messages > 1 %}justify-between{% else %}justify-center{% endif %}">
+
+            {% if total_messages > 1 %}
+              <button class="tap-area" is="prev-button" aria-controls="announcement-bar" aria-label="{{ 'general.accessibility.previous' | t }}">
+                {% render 'icon' with 'chevron-left', direction_aware: true %}
+              </button>
+            {% endif %}
+
+            <announcement-bar swipeable id="announcement-bar" class="announcement-bar__static-list">
+              {% for block in section.blocks %}
+                <p class="bold {{ section.settings.text_size }} {% unless forloop.first %}reveal-invisible{% endunless %}" {{ block.shopify_attributes }}>
+                  {% if block.settings.url != blank %}
+                    <a href="{{ block.settings.url }}">{{ block.settings.text | escape }}</a>
+                  {% else %}
+                    {{ block.settings.text | escape }}
+                  {% endif %}
+                </p>
+              {% endfor %}
+
+              {% if show_countdown %}
+                <p class="bold {{ section.settings.text_size }} countdown-message-block {% if section.blocks.size > 0 %}reveal-invisible{% endif %}">
+                  <a href="#" class="countdown-link">{{ section.settings.countdown_message | escape }}</a>
+                </p>
+              {% endif %}
+            </announcement-bar>
+
+            {% if total_messages > 1 %}
+              <button class="tap-area" is="next-button" aria-controls="announcement-bar" aria-label="{{ 'general.accessibility.next' | t }}">
+                {% render 'icon' with 'chevron-right', direction_aware: true %}
+              </button>
+            {% endif %}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </height-observer>
+
+  <script>
+    document.documentElement.style.setProperty('--announcement-bar-height', Math.round(document.getElementById('shopify-section-{{ section.id }}').clientHeight) + 'px');
+
+    {% if section.settings.countdowntimer != blank %}
+      function startCountdown(futureDate, appendTo) {
+        const container = document.createElement("div");
+        container.id = "countdown";
+
+        const timeUnits = ["Days", "Hrs", "Mins", "Secs"];
+        const elements = [];
+
+        timeUnits.forEach((unit, index) => {
+          const div = document.createElement("div");
+          div.classList.add("countdown-item");
+          div.innerHTML = `<span class="count-value">00</span><span>${unit}</span>`;
+          container.appendChild(div);
+          elements.push(div.querySelector(".count-value"));
+
+          if (index < timeUnits.length - 1) {
+            const colon = document.createElement("div");
+            colon.classList.add("colon");
+            colon.textContent = ":";
+            container.appendChild(colon);
+          }
+        });
+
+        const targetElement = document.querySelector(appendTo);
+        if (targetElement) {
+          targetElement.appendChild(container);
+        }
+
+        const targetTime = new Date(
+          futureDate.replace(/(\d+)-(\d+)-(\d+)-(\d+)-(\d+)-(\d+)/, "$2/$1/$3 $4:$5:$6")
+        ).getTime();
+
+        function updateCountdown() {
+          const now = new Date().getTime();
+          const distance = targetTime - now;
+
+          if (distance < 0) {
+            clearInterval(interval);
+            container.innerHTML = "00:00:00:00";
+            return;
+          }
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          const values = [days, hours, minutes, seconds];
+          values.forEach((value, index) => {
+            elements[index].textContent = String(value).padStart(2, "0");
+          });
+        }
+
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+      }
+
+      (function () {
+        const targetUrl = "{{ section.settings.tpd | escape }}";
+        const countdownDate = "{{ section.settings.countdowntimer }}";
+        const message = "{{ section.settings.countdown_message | escape }}";
+        const currentPath = window.location.pathname;
+
+        const shouldShowEverywhere = !targetUrl;
+        const shouldShowHere = targetUrl && currentPath.includes(new URL(targetUrl, window.location.origin).pathname);
+
+        if (!countdownDate) return;
+
+        if (!message) {
+          if (shouldShowEverywhere || shouldShowHere) {
+            startCountdown(countdownDate, "#announcement-bar p");
+          }
+        } else {
+          if (shouldShowEverywhere || shouldShowHere) {
+            startCountdown(countdownDate, ".countdown-message-block");
+          }
+        }
+      })();
+    {% endif %}
+  </script>
+{% endif %}
+
+
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "shopify-section--announcement-bar",
+  "tag": "aside",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Announce something here"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable sticky bar",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "Text size",
+      "options": [
+        {
+          "value": "text-xxs",
+          "label": "X-Small"
+        },
+        {
+          "value": "text-xs",
+          "label": "Small"
+        },
+        {
+          "value": "text-base",
+          "label": "Medium"
+        },
+        {
+          "value": "text-lg",
+          "label": "Large"
+        }
+      ],
+      "default": "text-xs"
+    },
+    {
+      "type": "select",
+      "id": "navigation_mode",
+      "label": "Multiple message navigation",
+      "options": [
+        {
+          "value": "arrows",
+          "label": "Arrows"
+        },
+        {
+          "value": "scrolling",
+          "label": "Auto-scrolling"
+        }
+      ],
+      "default": "arrows"
+    },
+    {
+      "type": "range",
+      "id": "scrolling_speed",
+      "label": "Scrolling speed",
+      "min": 10,
+      "max": 30,
+      "unit": "s",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "countdowntimer",
+      "label": "Countdown",
+      "info": "format: dd-mm-year-hour-minute-seconds"
+    },
+    {
+      "type": "url",
+      "id": "tpd",
+      "label": "Select where to countdown displays"
+    },
+    {
+      "type": "text",
+      "id": "countdown_message",
+      "label": "Countdown Message (must if page selected above)"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    }
+  ]
+}
+{% endschema %}

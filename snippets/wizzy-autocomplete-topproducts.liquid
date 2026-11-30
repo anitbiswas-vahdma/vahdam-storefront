@@ -1,0 +1,102 @@
+<script type='text/template' id='wizzy-autocomplete-topproducts' wizzy-override>
+    <div class="wizzy-autocomplete-top-products">
+        <div class="top-products-container">
+          <p class="top-products-title">[[topProductsTitle]]</p>
+          [[^isForDefault]]
+          <div class="autocomplete-top-products-view-more">
+              <button type="button" class="btn btn--small wizzy-autocomplete-top-products-view-more">
+                  View More
+              </button>
+          </div>
+          [[/isForDefault]]
+        </div>
+        <ul class="autocomplete-top-products">
+            [[#products]]
+
+            <li class="topproduct-item" title="[[& name ]]" data-id="[[id]]"
+                data-groupId="[[#groupId]][[groupId]][[/groupId]][[#singleVarientGroupId]][[singleVarientGroupId]][[/singleVarientGroupId]]">
+            <a href="[[&url]]" class="topproduct-item-link">
+                <div class="topproduct-item-image">
+                    <img src="[[ mainImage ]]" class="topproduct-image" loading="lazy" />
+                </div><!-- ending of topproduct-item-image -->
+                <div class="topproduct-item-image hover-image">
+                    [[#hoverImage]]
+                    <img src="[[ hoverImage ]]" class="topproduct-image" loading="lazy" />
+                    [[/hoverImage]]
+                    [[^hoverImage]]
+                    <img src="[[ mainImage ]]" class="topproduct-image" loading="lazy" />
+                    [[/hoverImage]]
+                </div><!-- ending of topproduct-item-image -->
+                <div class="topproduct-item-info">
+                    <p class="topproduct-title">[[& name ]]</p>
+                    [[#hasCategories]]
+                    <p class="topproduct-in-category">in [[&category]]</p>
+                    [[/hasCategories]]
+                    <p class="topproduct-price">
+                        [[#priceWithCurrency]][[ sellingPrice ]][[/priceWithCurrency]]
+                        [[#price]]
+                        [[#discountPercentage]]
+                        <span class="topproduct-original-price">
+                            [[#priceWithCurrency]][[ price ]][[/priceWithCurrency]]
+                        </span>
+                         [[/discountPercentage]]
+                        [[/price]]
+                        
+                        <br>
+                        [[#discountPercentage]]
+                        <span class="topproduct-item-discount">
+                               [[discountPercentage]]% off
+                        </span>
+                        [[/discountPercentage]]
+                        </p>
+                </div><!-- ending of topproduct-item-info -->
+            </a><!-- ending of topproduct-item-link -->
+
+
+{% comment %} 
+ <form action="/cart/add" method="post" class="add_to_cart_btn_jtpl">
+  <input type="hidden" name="id" value="{{ variant }}">
+  <input min="1" type="hidden" id="quantity" name="quantity" value="1">
+
+
+ <button 
+    type="submit" 
+    class="search-add-to-cart-jtpl"
+    name="add">
+    <span class="btn-text-jtpl">ADD TO CART</span>
+    
+  </button>
+</form> {% endcomment %}
+   [[#inStock]]
+        <form action="/cart/add" method="post" class="add_to_cart_btn_jtpl">
+        <input type="hidden" name="id" value="[[variantId]]">
+        <input min="1" type="hidden" id="quantity" name="quantity" value="1">
+
+        <button
+            type="submit"
+            class="search-add-to-cart-jtpl"
+            name="add">
+            <span class="btn-text-jtpl">ADD TO CART</span>
+        </button>
+        </form>
+        [[/inStock]]
+
+        [[^inStock]]
+        <div class="add_to_cart_btn_jtpl">
+        <button
+            type="button"
+            class="search-add-to-cart-jtpl search-sold-out-jtpl"
+            disabled>
+            <span class="btn-text-jtpl">SOLD OUT</span>
+        </button>
+        </div>
+        [[/inStock]]
+
+
+            </li><!-- ending of topproduct-item -->
+
+            [[/products]]
+        </ul><!-- ending of autocomplete-top-products -->
+        
+    </div><!-- ending of top-products -->
+</script>

@@ -1,0 +1,126 @@
+
+{% assign gifting_banners = product.metafields.custom.gifting_season_banners.value %}
+
+{% if gifting_banners != blank %}
+  <section id="GiftingBanners-{{ section.id }}" class="gifting-season-banners">
+    <div class="page-width section">
+      {% for banner in gifting_banners %}
+        {% assign desktop_image = banner.desktop_banner.value %}
+        {% assign mobile_image = banner.mobile_banner.value %}
+
+        {% if desktop_image != blank or mobile_image != blank %}
+          <div class="gifting-season-banners__item">
+            {% if desktop_image != blank %}
+              <picture>
+                {% if mobile_image != blank %}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="
+                      {{ mobile_image | image_url: width: 400 }} 400w,
+                      {{ mobile_image | image_url: width: 600 }} 600w,
+                      {{ mobile_image | image_url: width: 800 }} 800w,
+                      {{ mobile_image | image_url: width: 1200 }} 1200w
+                    "
+                    sizes="100vw"
+                  >
+                {% endif %}
+
+                {{
+                  desktop_image
+                  | image_url: width: 2000
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '400, 600, 800, 1000, 1200, 1600, 2000',
+                    sizes: '(min-width: 1200px) 800px, (min-width: 750px) 80vw, 100vw',
+                    alt: desktop_image.alt
+                }}
+              </picture>
+            {% elsif mobile_image != blank %}
+              {{
+                mobile_image
+                | image_url: width: 1200
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '400, 600, 800, 1200',
+                  sizes: '100vw',
+                  alt: mobile_image.alt
+              }}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<style>
+  #GiftingBanners-{{ section.id }} {
+    width: 100%;
+  }
+
+  #GiftingBanners-{{ section.id }} .page-width {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: {{ section.settings.image_gap }}px;
+  }
+
+  #GiftingBanners-{{ section.id }} .gifting-season-banners__item {
+    width: 100%;
+    max-width: {{ section.settings.desktop_image_width }}px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  #GiftingBanners-{{ section.id }} picture,
+  #GiftingBanners-{{ section.id }} .gifting-season-banners__item img {
+    display: block;
+    width: 100%;
+  }
+
+  #GiftingBanners-{{ section.id }} .gifting-season-banners__item img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media screen and (max-width: 749px) {
+    #GiftingBanners-{{ section.id }} .gifting-season-banners__item {
+      max-width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Gifting season banners",
+  "tag": "section",
+  "class": "section-gifting-season-banners",
+  "settings": [
+    {
+      "type": "range",
+      "id": "desktop_image_width",
+      "label": "Desktop image width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "label": "Image spacing",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gifting season banners"
+    }
+  ]
+}
+{% endschema %}

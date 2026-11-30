@@ -1,0 +1,17 @@
+<script type="text/javascript" src="{{ 'wizzyCustom.js' | asset_url  }}" defer></script>
+<script type="text/javascript" src="{{ 'custom.js.liquid' | asset_url  }}" defer></script>
+<script src="https://storage.googleapis.com/gsf-scripts/global-remarketing/vahdamindia.js" defer></script>
+
+{% render 'wizzy-search-results-product' %}
+{% render 'wizzy-autocomplete-topproducts' %}
+{% render 'wizzy-common-select' %}
+{% render 'wizzy-grid-facet-block' %}
+{% render 'wizzy-search-wrapper' %}
+{% render 'wizzy-search-empty-results' %}
+{% render 'wizzy-facet-item-common' %}
+{% render 'wizzy-search-pagination' %}
+
+<script>
+  if (typeof window.wizzyLazyAssets != "undefined") { window.wizzyLazyAssets = window.wizzyLazyAssets ?
+  window.wizzyLazyAssets : []; window.wizzyLazyAssets.push("{{ 'wizzyFrontend.min.js' | asset_url }}",'scripts'); }
+</script>

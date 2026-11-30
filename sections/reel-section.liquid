@@ -1,0 +1,200 @@
+{% if section.blocks.size > 0 %}
+<style>
+section.section.reels-section{
+  padding: 48px 16px !important;
+}
+
+@media only screen and (min-width: 700px){
+  section.section.reels-section{
+  padding: 120px 80px !important;
+}
+   .reels-step-text{
+    color: #AB8744;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 27px;
+     text-transform: uppercase;
+  }
+}
+
+</style>
+{% if template.suffix == 'ashwagandha-coffe-new-pg' %}
+  <style>
+    .reels-section{
+      display: none !important;
+    }
+    .reels-section-container .left-container{
+       align-items: center;
+     }
+    @media only screen and (min-width: 700px){
+    .reels-section-container .reels-section-text h1, section.section.reels-section .reels-section-container .carousel-container .carousel-item .steps h3{
+        color:#AB8744
+      }
+    .reels-section-container .reels-section-text{
+      gap: 32px !important;
+    }
+    .reels-section{
+      display: block !important;
+    }
+    }
+  </style>
+{% endif %}
+
+<div class="reels-section-container">
+  <div class="reels-section-text">
+    <p>{{ section.settings.sub_heading }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+  </div>
+  <div class="carousel-container">
+    <div class="carousel" id="carousel">
+
+      {%- for block in section.blocks -%}
+        {% if block.settings.image != blank %}
+        <div class="carousel-item">
+          <p class="reels-step-text">{{ block.settings.step-count }}</p>
+          <div class="thumbnail thumbnail-gif" data-gif-src="/cdn/shop/{{ block.settings.image }}">
+            {% if block.settings.video != blank %}
+              <button class="play-pause-button" onclick="showVideo(this)">
+                <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="33.9168" cy="33.5384" r="33.5164" fill="white" fill-opacity="0.38"></circle>
+                  <path d="M26.8881 26.3418C26.8678 24.7613 28.5661 23.7515 29.9451 24.5243L42.4307 31.521C43.8096 32.2938 43.8349 34.2694 42.4763 35.0772L30.1741 42.3917C28.8154 43.1995 27.0918 42.2336 27.0715 40.6531L26.8881 26.3418Z" fill="#AB8744"></path>
+                </svg>
+              </button>
+            {% endif %}
+          </div>
+          {% if block.settings.video != blank %}
+            <div class="video-container">
+              <video src="{{ block.settings.video.sources[1].url }}" loading="lazy" controls=""></video>
+            </div>
+          {% endif %}
+          <div class="steps">
+            <h3>{{ block.settings.steps-heading }}</h3>
+            <p>{{ block.settings.steps-subheading }}</p>
+          </div>
+        </div>
+           {% endif %}
+      {% endfor %}     
+    </div>
+  </div>
+</div>
+
+<script>
+  function showVideo(element) { // reels
+    var carouselItem = element.closest('.carousel-item');
+    var thumbnail = carouselItem.querySelector('.thumbnail');
+    var videoContainer = carouselItem.querySelector('.video-container');
+    var video = carouselItem.querySelector('video');
+
+    thumbnail.style.display = 'none';
+    videoContainer.style.display = 'block';
+    video.play();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var loaded = false;
+
+    function loadLazyVideo() {
+      if (loaded) return;
+      loaded = true;
+
+      // Select all review-videos divs
+      var wrappers = document.querySelectorAll(".thumbnail-gif");
+      wrappers.forEach(function(wrapper) {
+        var videoSrc = wrapper.getAttribute("data-gif-src");
+        if(videoSrc) {
+          wrapper.innerHTML = `
+          <img src="${videoSrc}"
+           loading="lazy"
+           alt="Thumbnail" 
+           width="100%" 
+           height="100%">
+          `;
+        }
+      });
+
+      // Remove event listeners
+      interactionEvents.forEach(event =>
+        window.removeEventListener(event, loadLazyVideo)
+      );
+    }
+
+    const interactionEvents = ['scroll', 'mousemove', 'touchstart', 'keydown'];
+    interactionEvents.forEach(event =>
+      window.addEventListener(event, loadLazyVideo, { once: true })
+    );
+  });
+</script>
+{% else %}
+  <style>
+    #shopify-section-{{ section.id }}{
+       padding: 0;
+     }
+  </style>
+{% endif %}
+{% schema %}
+{
+  "name": "Reels Image Custom",
+  "class": "section shopify-section--reels-section reels-section",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Content",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "step-count",
+          "label": "Step Number"
+        },
+        {
+          "type": "text",
+          "id": "steps-heading",
+          "label": "Steps"
+        },
+        {
+          "type": "text",
+          "id": "steps-subheading",
+          "label": "process"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Sub Heading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reels Image Custom",
+      "blocks": [
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

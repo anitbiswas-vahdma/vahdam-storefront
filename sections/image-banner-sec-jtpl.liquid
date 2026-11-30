@@ -1,0 +1,217 @@
+
+{% assign banner_slides = product.metafields.custom.banner_images.value %}
+
+{% if banner_slides != blank %}
+  {% assign total_images = banner_slides.size %}
+
+  <section id="BannerImages-{{ section.id }}" class="banner-images-section">
+    <div class="page-width section">
+      <x-slideshow
+        class="slideshow slideshow--multiple-slides"
+        {% if section.settings.autoplay and total_images > 1 %}
+          autoplay
+          autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+        {% endif %}
+      >
+        <slideshow-carousel
+          id="banner-slideshow-{{ section.id }}"
+          class="slideshow__carousel"
+          selector=".slideshow__slide"
+          transition="fade"
+          role="region"
+          aria-label="Seasonal banners"
+          {% if section.settings.autoplay and total_images > 1 %}
+            autoplay="3"
+          {% endif %}
+        >
+          {% for slide in banner_slides %}
+            {% assign desktop_image = slide.desktop_banner.value %}
+            {% assign mobile_image = slide.mobile_banner.value %}
+
+            <div
+              id="BannerSlide-{{ section.id }}-{{ forloop.index }}"
+              class="slideshow__slide {% if forloop.first %}is-selected{% endif %}"
+              role="group"
+              aria-label="Slide {{ forloop.index }} of {{ total_images }}"
+            >
+              <div class="banner-images-item">
+                {% if desktop_image != blank %}
+                  <picture>
+                    {% if mobile_image != blank %}
+                      <source
+                        media="(max-width: 749px)"
+                        srcset="
+                          {{ mobile_image | image_url: width: 400, format: 'webp' }} 400w,
+                          {{ mobile_image | image_url: width: 800, format: 'webp' }} 800w,
+                          {{ mobile_image | image_url: width: 1200, format: 'webp' }} 1200w
+                        "
+                        sizes="100vw"
+                      >
+                    {% endif %}
+
+                    {{
+                      desktop_image
+                      | image_url: width: 4000
+                      | image_tag:
+                        loading: 'lazy',
+                        widths: '1200, 1600, 2000, 2400, 3000, 4000',
+                        sizes: '100vw',
+                        alt: desktop_image.alt
+                    }}
+                  </picture>
+                {% elsif mobile_image != blank %}
+                  {{
+                    mobile_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      loading: 'lazy',
+                      widths: '400, 600, 800, 1000, 1200',
+                      sizes: '100vw',
+                      alt: mobile_image.alt
+                  }}
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+
+          {% if section.settings.show_arrows and total_images > 1 %}
+            <div class="slideshow__controls">
+              <div class="prev-next-buttons">
+                <button
+                  is="prev-button"
+                  aria-controls="banner-slideshow-{{ section.id }}"
+                  class="circle-button circle-button--lg circle-button--bordered group"
+                  type="button"
+                >
+                  <span class="sr-only">Previous slide</span>
+                  <span class="animated-arrow animated-arrow--reverse"></span>
+                </button>
+
+                <button
+                  is="next-button"
+                  aria-controls="banner-slideshow-{{ section.id }}"
+                  class="circle-button circle-button--lg circle-button--bordered group"
+                  type="button"
+                >
+                  <span class="sr-only">Next slide</span>
+                  <span class="animated-arrow"></span>
+                </button>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.show_dots and total_images > 1 %}
+            <page-dots
+              class="stretching-dots banner-images-dots"
+              aria-controls="banner-slideshow-{{ section.id }}"
+            >
+              {% for slide in banner_slides %}
+                <button
+                  type="button"
+                  class="tap-area"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  <span class="sr-only">Go to slide {{ forloop.index }}</span>
+                </button>
+              {% endfor %}
+            </page-dots>
+          {% endif %}
+        </slideshow-carousel>
+      </x-slideshow>
+    </div>
+  </section>
+{% endif %}
+
+<style>
+  #BannerImages-{{ section.id }} {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  #BannerImages-{{ section.id }} .slideshow,
+  #BannerImages-{{ section.id }} slideshow-carousel {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #BannerImages-{{ section.id }} .slideshow__carousel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #BannerImages-{{ section.id }} .slideshow__slide {
+    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #BannerImages-{{ section.id }} .banner-images-item,
+  #BannerImages-{{ section.id }} .banner-images-item picture {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #BannerImages-{{ section.id }} .banner-images-item img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  #BannerImages-{{ section.id }} .banner-images-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Banner images slider",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Enable slider arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Enable slider dots",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable autoplay",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "autoplay_speed",
+      "label": "Autoplay interval",
+      "options": [
+        { "value": "3", "label": "3 seconds" },
+        { "value": "5", "label": "5 seconds" },
+        { "value": "7", "label": "7 seconds" },
+        { "value": "10", "label": "10 seconds" }
+      ],
+      "default": "3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner images slider"
+    }
+  ]
+}
+{% endschema %}

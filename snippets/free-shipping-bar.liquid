@@ -1,0 +1,317 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+FREE SHIPPING BAR
+----------------------------------------------------------------------------------------------------------------------
+
+Renders the free shipping bar component. It is used on cart page and cart drawer to render the remaining amount before
+being eligible for free shipping.
+
+********************************************
+Supported variables
+********************************************
+
+* size: accept the value "sm"
+{%- endcomment -%}
+
+{%- liquid
+  assign calculated_total_price = 0
+
+  for line_item in cart.items
+    if line_item.requires_shipping
+      assign calculated_total_price = calculated_total_price | plus: line_item.final_line_price
+    endif
+  endfor
+
+  # We have to remove the cart level discount from the calculated amount
+
+  assign total_cart_discount = 0
+
+  for discount_application in cart.cart_level_discount_applications
+    assign total_cart_discount = total_cart_discount | plus: discount_application.total_allocated_amount
+  endfor
+
+  assign calculated_total_price = calculated_total_price | minus: total_cart_discount
+-%}
+
+{%- if cart.requires_shipping -%}
+
+  {% if settings.cart_show_milestone_threshold == true %}
+    <style>
+      .tgl-progress-bar-container {
+          position: relative;
+          width: 100%;
+          height: auto;
+          margin: 22px 0 70px;
+      }
+      .tgl-progress-bar {
+          position: relative;
+          width: 100%;
+          height: 6px;
+          background-color: #FBF5EA;
+          border-radius: 63px;
+      }
+      .tgl-progress-fill {
+          position: absolute;
+          height: 100%;
+          background-color: #AB8744;
+          width: 0%;
+          border-radius: 63px;
+      }
+      .tgl-milestone {
+          position: absolute;
+          top: -13px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+      }
+      .tgl-milestone img {
+          width: auto;
+          height: 32px;
+          max-width: unset;
+      }
+      #tgl-milestone-1 {
+        {% if settings.cart_free_goal_4_threshold != blank %}
+          left: 8%;
+        {% elsif settings.cart_free_goal_3_threshold != blank %}
+          left: 10%;
+          {% elsif settings.cart_free_goal_2_threshold != blank %}
+          left: 42%;
+        {% else %}
+          left: 80%;
+        {% endif %}
+      }
+      #tgl-milestone-2 {
+        {% if settings.cart_free_goal_4_threshold != blank %}
+          left: 29%;
+        {% elsif settings.cart_free_goal_3_threshold != blank %}
+          left: 40%;
+        {% else %}
+          left: 80%;
+        {% endif %}
+      }
+      #tgl-milestone-3 {
+        {% if settings.cart_free_goal_4_threshold != blank %}
+          left: 54%;
+        {% else %}
+          left: 75%;
+        {% endif %}
+      }
+      #tgl-milestone-4 {
+        left: 78%;
+      }
+      .message {
+        /* font-family: Proxima Nova Rg !important; */
+        font-size: 14px;
+        line-height: 20px;
+        color: #ab8744;
+      }
+      .cart-drawer__top {
+        gap: 5px !important;
+      }
+      .cart-drawer__top>.items-center>.h-stack>p.h5 {
+        color: #161616;
+        font-size: 14px;
+        line-height: 22px;
+        letter-spacing: 1.4px;
+      }
+      p.save-more {
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 22px;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+      }
+      p.milestone-text {
+        color: #ab8744;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: normal;
+        text-transform: uppercase;
+        margin-top: 10px;
+        max-width: 110px;
+      }
+      @media screen and (max-width: 699px) {
+        #tgl-milestone-1 {
+          {% if settings.cart_free_goal_4_threshold != blank %}
+            left: 7%;
+          {% elsif settings.cart_free_goal_3_threshold != blank %}
+            left: 10%;
+          {% elsif settings.cart_free_goal_2_threshold != blank %}
+            left: 38%;
+          {% else %}
+            left: 80%;
+          {% endif %}
+        }
+        #tgl-milestone-2 {
+          {% if settings.cart_free_goal_4_threshold != blank %}
+           left: 28%;
+          {% elsif settings.cart_free_goal_3_threshold != blank %}
+            left: 38%;
+          {% else %}
+            left: 80%;
+          {% endif %}
+        }
+        #tgl-milestone-3 {
+          {% if settings.cart_free_goal_4_threshold != blank %}
+            left: 53%;
+          {% else %}
+            left: 80%;
+          {% endif %}
+        }
+        #tgl-milestone-4 {
+            left: 78%;
+        }
+      }
+      @media screen and (max-width: 421px) {
+        p.milestone-text {
+          font-size: 10px;
+        }
+      }
+    </style>
+    <p class="save-more">Buy More, Save More</p>
+    <div class="message" id="progress-message"></div>
+    <div class="tgl-progress-bar-container">
+      <div class="tgl-progress-bar">
+          <div class="tgl-progress-fill" id="tgl-progress-fill"></div>
+      </div>
+      <div class="tgl-milestone" id="tgl-milestone-1">
+          <img id="milestone1-img" src="/cdn/shop/{{ settings.cart_goal_1_icon }}" alt="Goal 1">
+          <p class="milestone-text">{{ settings.cart_goal_1_text }}</p>
+      </div>
+      {% if settings.cart_free_goal_2_threshold != blank %}
+        <div class="tgl-milestone" id="tgl-milestone-2">
+            <img id="milestone2-img" src="/cdn/shop/{{ settings.cart_goal_2_icon }}" alt="Goal 2">
+            <p class="milestone-text">{{ settings.cart_goal_2_text }}</p>
+        </div>
+      {% endif %}
+      {% if settings.cart_free_goal_3_threshold != blank %}
+        <div class="tgl-milestone" id="tgl-milestone-3">
+          <img id="milestone3-img" src="/cdn/shop/{{ settings.cart_goal_3_icon }}" alt="Goal 3">
+          <p class="milestone-text">{{ settings.cart_goal_3_text }}</p>
+        </div>
+      {% endif %}
+      {% if settings.cart_free_goal_4_threshold != blank %}
+        <div class="tgl-milestone" id="tgl-milestone-4">
+          <img id="milestone4-img" src="/cdn/shop/{{ settings.cart_goal_4_icon }}" alt="Goal 4">
+          <p class="milestone-text">{{ settings.cart_goal_4_text }}</p>
+        </div>
+      {% endif %}
+    </div>
+    <script>
+      $(document).ready(function() {
+          var lastCartTotal = 0;
+      
+          function updateProgressBar() {
+              $.getJSON('/cart.js', function(cart) {
+                  var cartTotal = cart.items_subtotal_price / 100; // Convert cents to currency
+      
+                  // Always update the progress bar regardless of cart total change
+                  lastCartTotal = cartTotal;
+      
+                  var milestone1Value = {{ settings.cart_free_goal_1_threshold }};
+                  var milestone2Value = {% if settings.cart_free_goal_2_threshold != blank %}{{ settings.cart_free_goal_2_threshold }}{% else %}0{% endif %};
+                  var milestone3Value = {% if settings.cart_free_goal_3_threshold != blank %}{{ settings.cart_free_goal_3_threshold }}{% else %}0{% endif %};
+                  var milestone4Value = {% if settings.cart_free_goal_4_threshold != blank %}{{ settings.cart_free_goal_4_threshold }}{% else %}0{% endif %};
+
+                  var progressFill = $('#tgl-progress-fill');
+                  var progressMessage = $('#progress-message');
+                  var milestone1Img = $('#milestone1-img');
+                  var milestone2Img = $('#milestone2-img');
+                  var milestone3Img = $('#milestone3-img');
+                  var milestone4Img = $('#milestone4-img');
+      
+                  var progressPercentage = 5; // Initial progress
+                  var message = "Add items to your cart to reach milestones!"; // Default message
+      
+                  if (milestone4Value !== 0 && cartTotal >= milestone4Value) {
+                      progressPercentage = 100;
+                      message = "Congrats, you have unlocked maximum savings!";
+                      milestone4Img.attr('src', '/cdn/shop/{{ settings.cart_goal_4_reached_icon }}');
+                      milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_reached_icon }}');
+                      milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                      milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                  } else if (milestone3Value !== 0 && cartTotal >= milestone3Value) {
+                      if (milestone4Value == 0) {
+                        progressPercentage = 100;
+                        message = "Congrats, you have unlocked maximum savings!";
+                        milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_reached_icon }}');
+                        milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      } else{
+                        progressPercentage = 80;
+                        var amountToMilestone4 = milestone4Value - cartTotal;
+                        message = "You are $" + Math.floor(amountToMilestone4 * 100) / 100 + " away from {{ settings.cart_goal_4_text }}!";
+                        milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_reached_icon }}');
+                        milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      }
+                  } else if (milestone2Value !== 0 && cartTotal >= milestone2Value) {
+                       if (milestone3Value == 0) {
+                        progressPercentage = 100;
+                        message = "Congrats, you have unlocked maximum savings!";
+                        milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      } else {
+                        if (milestone4Value != 0) {
+                          progressPercentage = 54;
+                        }else{
+                          progressPercentage = 65;
+                        }
+                        var amountToMilestone3 = milestone3Value - cartTotal;
+                        message = "You are $" + Math.floor(amountToMilestone3 * 100) / 100 + " away from {{ settings.cart_goal_3_text }}!";
+                        milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_icon }}');
+                        milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_reached_icon }}');
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      }
+                  } else if (cartTotal >= milestone1Value) {
+                      if (milestone2Value == 0) {
+                        progressPercentage = 100;
+                        message = "Congrats, you have unlocked maximum savings!";
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      }else if (milestone3Value == 0) {
+                        progressPercentage = 70;
+                        var amountToMilestone2 = milestone2Value - cartTotal;
+                        message = "You are $" + Math.floor(amountToMilestone2 * 100) / 100 + " away from {{ settings.cart_goal_2_text }}!";
+                        milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_icon }}');
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      } else {
+                        progressPercentage = 25;
+                        var amountToMilestone2 = milestone2Value - cartTotal;
+                        message = "You are $" + Math.floor(amountToMilestone2 * 100) / 100 + " away from {{ settings.cart_goal_2_text }}!";
+                        milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_icon }}');
+                        milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_icon }}');
+                        milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_reached_icon }}');
+                      }
+                  } else {
+                      var amountToMilestone1 = milestone1Value - cartTotal;
+                      message = "You are $" + Math.floor(amountToMilestone1 * 100) / 100 + " away from {{ settings.cart_goal_1_text }}!";
+                      milestone3Img.attr('src', '/cdn/shop/{{ settings.cart_goal_3_icon }}');
+                      milestone2Img.attr('src', '/cdn/shop/{{ settings.cart_goal_2_icon }}');
+                      milestone1Img.attr('src', '/cdn/shop/{{ settings.cart_goal_1_icon }}');
+                  }
+      
+                  progressFill.css('width', progressPercentage + '%');
+                  message = message.replace(/<[^>]*>/g, ' '); // to replace html tags with white-spaces
+                  progressMessage.text(message);
+              }).fail(function() {
+                  console.log("Failed to fetch cart data"); // Debugging line
+              });
+          }
+      
+          // Initial load
+          updateProgressBar();
+      
+          // Polling approach with slightly reduced interval for consistency
+          setInterval(updateProgressBar, 2000); // Check every 2 seconds
+      });
+
+    </script>
+  {% else %}
+    <free-shipping-bar class="free-shipping-bar" threshold="{{ settings.cart_free_shipping_threshold | times: 100.0 }}" total-price="{{ calculated_total_price }}" reached-message="{{ 'cart.free_shipping_bar.limit_reached_html' | t | escape }}" unreached-message="{{ 'cart.free_shipping_bar.limit_unreached_html' | t | escape }}">
+      {%- comment -%}The span below is the placeholder where the content will be inserted in JS{%- endcomment -%}
+      <span>&nbsp;</span>
+  
+      <progress-bar class="progress-bar" role="progressbar" aria-valuemin="0" style="--progress: 0"></progress-bar>
+    </free-shipping-bar>
+  {% endif %}
+{%- endif -%}

@@ -1,0 +1,132 @@
+<style>
+  .shopify-section--meet-the-team .section-header {
+    padding: 52px 32px;
+  }
+  .shopify-section--meet-the-team .section-header .prose {
+    display: grid;
+    gap: 32px;
+    text-align: center;
+  }
+  .shopify-section--meet-the-team .section-header .prose h2 span {
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 45px;
+  }
+  .shopify-section--meet-the-team .section-header .prose p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 23px;
+  }
+  .shopify-section--meet-the-team .section-header {
+    background: #004A2B;
+    color: #FFFFFF;
+  }
+  
+  @media screen and (min-width: 700px) {
+    .shopify-section--meet-the-team .section-header {
+      grid-template-columns: 100%;
+      padding: 48px 120px;
+    }
+    .shopify-section--meet-the-team .section-header .prose {
+      gap: 0;
+      text-align: left;
+      width: 100%;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      align-items: center;
+    }
+    .shopify-section--meet-the-team .section-header .prose h2 span {
+      font-size: 45px;
+    }
+    .shopify-section--meet-the-team .section-header .prose p {
+      font-size: 18px;
+    }
+  }
+</style>
+{%- render 'section-header', heading: section.settings.title, heading_color: '#FFFFFF', content: section.settings.content -%}
+
+  <div {% render 'section-properties' %}>
+    {%- capture class -%}collection-banner content-over-media content-over-media--{{ section.settings.image_size }}{%- endcapture -%}
+
+    <image-banner reveal-on-scroll="true" {% if section.settings.enable_parallax %}parallax="0.3"{% endif %} {% render 'surface', class: class, text_color: section.settings.text_color %}>
+      {%- assign desktop_image = section.settings.image_desk -%}
+      {%- capture default_size -%}{% if section.settings.enable_parallax %}130vw{% else %}100vw{% endif %}{%- endcapture -%}
+      {%- capture sizes -%}{% if section.settings.full_width %}{{ default_size }}{% else %}(max-width: 740px) calc({{ default_size }} - 40px), (max-width: 999px) calc({{ default_size }} - 64px), min({{ settings.page_width | times: 1.3 }}px, {{ default_size }} - 96px){% endif %}{%- endcapture -%}
+
+      <picture>
+        {%- if section.settings.image_mobile != blank -%}
+          <source
+            media="(max-width: 699px)"
+            srcset="{{ section.settings.image_mobile | image_url: width: '400x' }} 400w, {{ section.settings.image_mobile | image_url: width: '600x' }} 600w, {{ section.settings.image_mobile | image_url: width: '800x' }} 800w, {{ section.settings.image_mobile | image_url: width: '1000x' }} 1000w, {{ section.settings.image_mobile | image_url: width: '1200x' }} 1200w"
+            width="{{ section.settings.image_mobile.width }}"
+            height="{{ section.settings.image_mobile.height }}"
+          >
+        {%- endif -%}
+
+        {{- desktop_image | image_url: width: desktop_image.width | image_tag: fetchpriority: 'high', sizes: sizes, widths: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
+      </picture>
+    </image-banner>
+  </div>
+  
+{% schema %}
+{
+  "name": "Meet the Team",
+  "class": "shopify-section shopify-section--collection-banner shopify-section--meet-the-team",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desk",
+      "label": "desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "mobile image"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Meet the Team"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+<script>
+(function () {
+  if (window.__dcTrackingLoaded) return;
+  window.__dcTrackingLoaded = true;
+
+  var lastFired = 0;
+  var currency = {{ cart.currency.iso_code | json }};
+  var market = {{ localization.market.handle | json }};
+  var pageType = {{ request.page_type | json }};
+
+  {% if template.name == 'product' %}
+  var productInfo = { id: {{ product.id | json }}, title: {{ product.title | json }} };
+  var variantPrices = {
+    {%- for v in product.variants -%}
+      "{{ v.id }}": {{ v.price | divided_by: 100.0 }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  };
+  {% endif %}
+
+  {% if template.name == 'cart' %}
+  var cartInfo = { value: {{ cart.total_price | divided_by: 100.0 }}, items: {{ cart.item_count }} };
+  {% endif %}
+
+  document.addEventListener('click', function (e) {
+    var path = e.composedPath ? e.composedPath() : [];
+    var wallet = null;
+    var form = null;
+
+    for (var i = 0; i < path.length; i++) {
+      var tag = path[i].tagName ? path[i].tagName.toLowerCase() : '';
+      if (tag === 'shop-pay-wallet-button') wallet = 'shop_pay';
+      else if (!wallet && (tag === 'shopify-accelerated-checkout' || tag === 'shopify-accelerated-checkout-cart')) wallet = 'dynamic_checkout';
+      if (tag === 'form' && !form) form = path[i];
+    }
+    if (!wallet) return;
+
+    var now = Date.now();
+    if (now - lastFired < 1000) return;
+    lastFired = now;
+
+    var params = { wallet: wallet, page_type: pageType, currency: currency, market: market };
+
+    {% if template.name == 'product' %}
+    var idInput = form ? form.querySelector('input[name="id"]') : null;
+    var variantId = idInput ? idInput.value : null;
+    params.product_id = productInfo.id;
+    params.product_title = productInfo.title;
+    params.variant_id = variantId;
+    if (variantId && variantPrices[variantId] !== undefined) params.value = variantPrices[variantId];
+    {% endif %}
+
+    {% if template.name == 'cart' %}
+    params.value = cartInfo.value;
+    params.cart_items = cartInfo.items;
+    {% endif %}
+
+    if (typeof window.gtag === 'function') window.gtag('event', 'dynamic_checkout_click', params);
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: 'dynamic_checkout_click' }, params));
+
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'DynamicCheckoutClick', params);
+  }, true);
+})();
+</script>

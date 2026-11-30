@@ -1,0 +1,434 @@
+{%- render 'section-spacing-collapsing' -%}
+
+<style>
+  .shopify-section--reels .carousel-container {
+    /* display: flex; */
+    overflow-x: auto;
+    /* -webkit-overflow-scrolling: touch; */
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+    width: 100%;
+    justify-content: center;
+  }
+  .shopify-section--reels .carousel {
+    display: flex;
+  }
+  .shopify-section--reels .carousel-container::-webkit-scrollbar, .shopify-section--reels .carousel::-webkit-scrollbar {
+    display: none;
+  }
+  .shopify-section--reels .carousel-item {
+    flex: 0 0 auto;
+    width: 200px;
+    position: relative;
+    box-sizing: border-box;
+  }
+  .shopify-section--reels .carousel-item:first-child {
+    margin-left: 21px;
+  }
+  .shopify-section--reels .carousel-item:last-child {
+    margin-right: 21px;
+  }
+  .shopify-section--reels .thumbnail, .shopify-section--reels .video-container {
+    width: 200px;
+    height: auto;
+    display: block;
+    position: relative;
+  }
+  .shopify-section--reels .video-container {
+    {% comment %} display: none; {% endcomment %}
+  }
+  .shopify-section--reels .video-container video {
+    border-radius: 12.3px;
+  }
+  .shopify-section--reels .thumbnail img {
+    width: 100%;
+    cursor: pointer;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 12.3px;
+  }
+  .shopify-section--reels .play-pause-button {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .shopify-section--reels .text-below h3 {
+    margin: 13px 0 7px;
+    font-size: 14px;
+    color: #AB8744;
+    line-height: 20px;
+  }
+  .shopify-section--reels .text-below p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .shopify-section--reels .text-below p.handle {
+    margin-bottom: 14px;
+  }
+  .shopify-section--reels .carousel {
+    column-gap: 21px;
+  }
+
+    #shopify-section-{{ section.id }} {
+        justify-items: center;
+        background: transparent !important;
+    }
+    #shopify-section-{{ section.id }} .section {
+        padding: 40px 16px;
+    }
+    #shopify-section-{{ section.id }} .section-stack {
+        max-width: unset;
+    }
+    #shopify-section-{{ section.id }} .carousel-container {
+        display: flex;
+        justify-content: unset;
+        width: unset;
+        margin: 0 -16px;
+        padding: 0 16px;
+    }
+    #shopify-section-{{ section.id }} .carousel {
+        gap: 24px;
+    }
+    #shopify-section-{{ section.id }} .carousel-item {
+        margin: unset !important;
+        max-width: unset !important;
+        width: 308px !important;
+    }
+    #shopify-section-{{ section.id }} .carousel-item .thumbnail {
+        height: 513px !important;
+    }
+    #shopify-section-{{ section.id }} .carousel-item .thumbnail img {
+        width: 100% !important;
+        min-height: unset !important;
+        height: 100% !important;
+        border-radius: 12px;
+    }
+    #shopify-section-{{ section.id }} .play-pause-button {
+        top: 50% !important;
+    }
+    #shopify-section-{{ section.id }} .play-pause-button svg path {
+        fill: #fff;
+    }
+    #shopify-section-{{ section.id }} .carousel-item .video-container {
+        width: 100% !important;
+        height: 513px !important;
+    }
+    #shopify-section-{{ section.id }} .carousel-item .video-container video {
+        border-radius: 12px;
+        max-width: unset !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+    #shopify-section-{{ section.id }} .video-product-info {
+        display: flex;
+        gap: 12px;
+        padding: 16px 0 0;
+        align-items: flex-end;
+        align-self: stretch;
+    }
+    #shopify-section-{{ section.id }} .video-product-info .prod-featured-img {
+        width: 100%;
+        height: auto;
+        max-width: 55px;
+    }
+    #shopify-section-{{ section.id }} .video-product-info .right-content-avs {
+        display: flex;
+    }
+    #shopify-section-{{ section.id }} .video-product-info .left-content-avs {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    #shopify-section-{{ section.id }} .video-product-info .left-content-avs .prod-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        align-self: stretch;
+        overflow: hidden;
+        color: #004A2B;
+        font-size: 14px;
+        line-height: 1;
+    }
+    #shopify-section-{{ section.id }} .video-product-info .left-content-avs .prod-subtitle {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        align-self: stretch;
+        overflow: hidden;
+        color: #ab8744;
+        font-size: 12px;
+        line-height: 1;
+    }
+    #shopify-section-{{ section.id }} .video-product-info .left-content-avs .prod-price {
+        display: flex;
+        font-size: 18px;
+        line-height: 1;
+    }
+    #shopify-section-{{ section.id }} .sound-on-off {
+        position: absolute;
+        top: 34px;
+        left: 26px;
+    }
+
+  
+  @media screen and (min-width: 700px) {
+    .shopify-section--reels .carousel-item, .shopify-section--reels .thumbnail, .shopify-section--reels .video-container {
+      width: 285px;
+    }
+    .shopify-section--reels .carousel {
+      column-gap: 48px;
+    }
+    .shopify-section--reels .carousel-item:first-child {
+      margin-left: unset;
+    }
+    .shopify-section--reels .carousel-item:last-child {
+      margin-right: unset;
+    }
+    .shopify-section--reels .text-below h3 {
+      margin: 24px 0 0;
+      font-size: 18px;
+      line-height: 23px;
+    }
+    .shopify-section--reels .text-below p {
+      font-size: 18px;
+      line-height: 23px;
+    }
+    .shopify-section--reels .text-below p.handle {
+      margin-bottom: 8px;
+    }
+    #shopify-section-{{ section.id }} .section {
+        padding: 80px;
+    }
+    #shopify-section-{{ section.id }} .carousel-container {
+        margin: 0 -80px;
+        padding: 0 80px;
+    }
+
+  }
+
+  @media screen and (min-width: 1440px) {
+    .shopify-section--reels .carousel-container {
+      display: grid;
+    }
+  }
+</style>
+<script>
+
+  // Attach play/pause toggle to every video on the page
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('.carousel-item video').forEach(video => {
+      video.addEventListener('click', function (e) {
+        e.stopPropagation(); // prevent bubbling to card navigation
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    });
+  });
+
+
+  function showVideo(element) {
+    var carouselItem = element.closest('.carousel-item');
+    var thumbnail = carouselItem.querySelector('.thumbnail');
+    var videoContainer = carouselItem.querySelector('.video-container');
+    var video = carouselItem.querySelector('video');
+
+    thumbnail.style.display = 'none';
+    videoContainer.style.display = 'block';
+    video.play();
+  }
+
+
+  window.toggleSound = function (e, el) {
+    // don’t let the click bubble to .video-card (which navigates)
+    if (e) { e.stopPropagation(); e.preventDefault(); }
+
+    const card  = el.closest('.video-container');
+    const video = card && card.querySelector('video');
+    if (!video) return;
+
+    // toggle mute
+    video.muted = !video.muted;
+    const muted = video.muted;
+
+    // make sure audio actually starts after unmuting (iOS needs a gesture)
+    if (!muted && video.paused) {
+      try { video.play(); } catch (_) {}
+    }
+
+    // optional state classes for styling the icon
+    el.classList.toggle('is-muted',  muted);
+    el.classList.toggle('is-unmuted', !muted);
+
+    // optional a11y labels
+    el.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    el.setAttribute('title',      muted ? 'Unmute' : 'Mute');
+  };
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const sliderContainer = document.querySelector('.carousel-container');
+        const middleSlideIndex = Math.floor(sliderContainer.children.length / 2);
+        const middleSlide = sliderContainer.children[middleSlideIndex];
+        
+        // Scroll to the middle slide on page load
+        sliderContainer.scrollLeft = middleSlide.offsetLeft - (sliderContainer.offsetWidth - middleSlide.offsetWidth) / 2;
+    });
+</script>
+<div {% render 'section-properties' %}>
+  <div class="section-stack">
+    {%- render 'section-header', subheading: section.settings.subtitle, heading: section.settings.title -%}
+
+    <div class="carousel-container">
+        <div class="carousel" id="carousel">
+          {% for block in section.blocks %}
+            <div class="carousel-item">
+                {% comment %} <div class="thumbnail">
+                    <img src="/cdn/shop/{{ block.settings.thumbnail }}" alt="Thumbnail 1" onclick="showVideo(this)">
+                    <button class="play-pause-button" onclick="showVideo(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="73" height="73" viewBox="0 0 73 73" fill="none">
+                            <ellipse cx="36.5" cy="36.7629" rx="36.5" ry="36" fill="white" fill-opacity="0.38"/>
+                            <path d="M26.672 24.2759C26.6543 22.8904 28.143 22.0052 29.3518 22.6826L50.5126 34.5408C51.7214 35.2182 51.7436 36.9501 50.5526 37.6582L29.7027 50.0549C28.5117 50.7631 27.0007 49.9163 26.9829 48.5308L26.672 24.2759Z" fill="white"/>
+                        </svg>
+                    </button>
+                </div> {% endcomment %}
+                <div class="video-container video-inner" data-video="{{ block.settings.video.sources[1].url }}">
+                    <svg class="sound-on-off" onclick="toggleSound(event, this)" role="button" tabindex="0" aria-label="Unmute" xmlns="http://www.w3.org/2000/svg" width="22" height="19" viewBox="0 0 22 19" fill="none">
+                        <path d="M13.0507 11.3347C13.0507 14.6765 13.0507 17.2117 12.1247 17.6276C11.1988 18.0435 10.109 16.862 7.92944 14.499C6.80065 13.2753 6.15675 13.0042 4.55076 13.0042C3.43867 13.0042 2.07826 13.1608 1.38784 12.0405C1.05078 11.4937 1.05078 10.7324 1.05078 9.20973C1.05078 7.68706 1.05078 6.92576 1.38784 6.37887C2.07826 5.25863 3.43867 5.41522 4.55076 5.41522C5.658 5.41522 6.40765 5.42584 7.01074 4.91723M13.0507 6.55348C13.0507 3.21171 13.0767 1.20769 12.1507 0.791868C11.3799 0.445673 8.54304 3.2906 7.01074 4.91872" stroke="white" stroke-width="1.5"/>
+                        <path d="M15.9824 7.08472C16.5718 7.95864 16.8698 8.98859 16.7685 10.0613C16.7241 10.531 16.6061 10.9782 16.4251 11.3954" stroke="white" stroke-width="1.5"/>
+                        <path d="M19.0508 4.70972C20.3016 6.03525 21.0508 7.72323 21.0508 9.56118C21.0508 11.0882 20.5337 12.5116 19.6414 13.7097" stroke="white" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                {% if block.settings.selected_product %}
+                    {% assign product = block.settings.selected_product %}
+                    <a class="video-product-info" href="{{ product.url }}">
+                        <div class="prod-featured-img">
+                            {{- product.featured_media | image_url: width: product.featured_media.width | image_tag: class: 'prod-thumbnail' -}}
+                        </div>
+                        <div class="left-content-avs">
+                            <span class="prod-title">{{ product.title }}</span>
+                            <span class="prod-subtitle">{{ product.metafields.custom.subtitle }}</span>
+                            <span class="prod-price">{{ product.price | money_without_trailing_zeros }}</span>
+                        </div>
+                        <div class="right-content-avs">
+                            <svg width="38" height="39" viewBox="0 0 38 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect y="0.762939" width="38" height="38" rx="4" fill="#AB8744"/>
+                                <path d="M15.3164 13.8521L25.2436 13.5998L24.9921 23.5278" stroke="white"/>
+                                <path d="M25.0234 13.7625L12.0234 26.7625" stroke="white"/>
+                            </svg>
+                        </div>
+                    </a>
+                {% endif %}
+              </div>
+          {% endfor %}      
+        </div>
+    </div>
+  </div>
+</div>                       
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var loaded = false;
+
+  function loadLazyVideo() {
+    if (loaded) return;
+    loaded = true;
+
+    // Select all review-videos divs
+    var wrappers = document.querySelectorAll(".video-inner");
+    wrappers.forEach(function(wrapper) {
+      var videoSrc = wrapper.getAttribute("data-video");
+      if(videoSrc) {
+        wrapper.insertAdjacentHTML('afterbegin', `
+          <video 
+            src="${videoSrc}" 
+            srclang="en" 
+            loop
+            muted
+            autoplay
+            playsinline>
+          </video>
+        `);
+      }
+    });
+
+    // Remove event listeners
+    interactionEvents.forEach(event =>
+      window.removeEventListener(event, loadLazyVideo)
+    );
+  }
+
+  const interactionEvents = ['scroll', 'mousemove', 'touchstart', 'keydown'];
+  interactionEvents.forEach(event =>
+    window.addEventListener(event, loadLazyVideo, { once: true })
+  );
+});
+</script>
+
+{% schema %}
+{
+  "name": "Product Video Embeds",
+  "class": "shopify-section--reels shopify-section--product-video-embeds",
+  "tag": "section",
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "thumbnail",
+          "label": "Thumbnail"
+        },
+        {
+          "type": "product",
+          "id": "selected_product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Video Embeds",
+      "blocks": [
+        {
+          "type": "video"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

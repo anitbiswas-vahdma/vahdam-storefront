@@ -1,43 +1,375 @@
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing this theme as much as we did for
+  developing it. We have put a lot of work to make this theme as developer friendly as possible by offering you
+  hooks to integrate into critical parts of the theme. You will find the complete technical documentation (including
+  all events, dependencies...) in the "documentation.txt" file, located in the Assets folder.
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
   <head>
-    {% # Inlined CSS Variables %}
-    {% render 'css-variables' %}
 
-    {% comment %}
-      Font preloading:
-      1. Preconnect to font CDN for faster connection
-      2. Preload only the critical font variant (base weight)
-      3. Additional variants load on-demand via @font-face
-    {% endcomment %}
-    {% unless settings.type_primary_font.system? %}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="{{ settings.header_background }}">
 
-      {% comment %} Preload the base font variant for initial page render {% endcomment %}
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
+    <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
 
-    {% # Load and preload the critical CSS %}
-    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
-    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
 
-    {% # Social, title, etc. %}
-    {% render 'meta-tags' %}
+    <link rel="canonical" href="{{ canonical_url }}">
 
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+    {%- endif -%}
+
+    {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+
+    {% comment %} Tectonic custom code starts {% endcomment %}
+   {% comment %} {% unless template contains 'product' %}
+     <script type="module" src="{{ 'tt_heimdall.js' | asset_url }}" defer></script>
+    {% endunless %} {% endcomment %}
+    {% comment %} Tectonic custom code ends {% endcomment %}
+
+    {%- if settings.lao_mn_font == true -%}
+      <style data-custom-fonts>
+          @font-face {
+            font-family: 'Lao MN';
+            src: url('https://cdn.shopify.com/s/files/1/2675/9476/files/lao-mn_fa804dde-1f44-41ce-89d3-92810f36da7d.ttf?v=1718730577') format('truetype');
+          }
+          h1, h3, h4, span.text-custom, p.h2 {
+              font-family: Lao MN !important;
+          }
+      </style>
+    {%- else -%}
+      <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endif -%}
+
+    {%- if settings.proxima_nova_font == true -%}
+      <style data-custom-fonts>
+          @font-face {
+            font-family: 'Proxima Nova Rgg';
+            src: url('https://cdn.shopify.com/s/files/1/2675/9476/files/Mark_Simonson_Proxima_Nova_Regular.otf?v=1716363863') format('opentype');
+          }
+          @font-face {
+            font-family: 'Proxima Nova Rg';
+            src: url('https://cdn.shopify.com/s/files/1/2675/9476/files/ProximaNova-Regular.woff2?v=1720788867') format('woff2');
+          }
+          @font-face {
+              font-family: 'Proxima Nova Sb';
+              src: url('https://cdn.shopify.com/s/files/1/2675/9476/files/Mark_Simonson_-_Proxima_Nova_Semibold-webfont.woff2?v=1720002715') format('woff2');
+          }
+          @font-face {
+              font-family: 'Proxima Nova Lt';
+              src: url('https://cdn.shopify.com/s/files/1/2675/9476/files/ProximaNova-Light.woff2?v=1720787205') format('woff2');
+          }
+
+          h2, h5, h6, p, a, input, legend, label, button, summary, select, option, small, span, div {
+              font-family: Proxima Nova Rg !important;
+          }
+      </style>
+    {%- else -%}
+      <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endif -%}
+
+    {%- render 'social-meta-tags' -%}
+    {%- render 'microdata-schema' -%}
+    {%- render 'css-variables' -%}
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'custom.js' | asset_url }}" defer></script>
+    <script type="module" src="{{ 'sections.js' | asset_url }}"></script>
+
+    {% assign urls_to_remove = 'https:\/\/cdn.attn.tv\/vahdamteas\/dtag.js?shop=vahdamusa.myshopify.com,https:\/\/static.shareasale.com\/json\/shopify\/shareasale-tracking.js?sasmid=57171\u0026ssmtid=19038\u0026shop=vahdamusa.myshopify.com,
+      https:\/\/d217z8zw4dqir.cloudfront.net\/script_tags\/loop_snippets?shop=vahdamusa.myshopify.com,https:\/\/cdn.shopify.com\/s\/files\/1\/2675\/9476\/t\/561\/assets\/instant-pixel.js?v=1750991300\u0026shop=vahdamusa.myshopify.com,https:\/\/dr4qe3ddw9y32.cloudfront.net\/awin-shopify-integration-code.js?aid=58505\u0026v=shopifyApp_5.4.1\u0026ts=1787839111179\u0026shop=vahdamusa.myshopify.com,
+      https:\/\/pc-quiz.s3.us-east-2.amazonaws.com\/current\/quiz-loader.min.js?shop=vahdamusa.myshopify.com,https:\/\/cdn.pushowl.com\/latest\/sdks\/pushowl-shopify.js?subdomain=vahdamusa\u0026environment=production\u0026guid=dd2b15bc-eac9-4ccc-aba7-50ac69b0fc1c\u0026shop=vahdamusa.myshopify.com'
+     | strip_newlines | replace: ' ', ''  | split: ','  %}
+
+     {% for url in urls_to_remove %}
+      {% assign content_for_header = content_for_header | remove: url %}
+     {% endfor %}
+     
     {{ content_for_header }}
-  </head>
+    
+    {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'custom.css' | asset_url | stylesheet_tag: preload: true -}}
+    {{- 'country-based-popup.css' | asset_url | stylesheet_tag -}}
+    {% if page.handle == 'ashwagandha-coffee-landing-page' %}
+    {{- 'coffee-landing-page.css' | asset_url | stylesheet_tag: preload: true -}}
+    {% endif %}
+  
+{% include 'store-credit-launcher' %}
 
-  <body>
-    {% block 'container', tag: 'div' %}
-      {% block 'header' -%}{%- endblock %}
-    {% endblock %}
+      {% comment %} <script type="text/javascript" id="loop-subscription-script" src="{{ 'loop-widget.min.js' | asset_url }}" defer></script> {% endcomment %}
+    
 
-    <main>
+       {% render 'csmt-hreflang.liquid' %} 
+
+       <meta name="google-site-verification" content="nzwy3ORwYMw5BXsBTuz02WZAd_jEe_z378n-NSRnbi8" />
+
+
+</head>
+
+    <style class="loop-style"> {% render 'loop-widget.css' %} </style>
+    
+  <body class="template-{{template.name}} template-{{template.suffix}} {% if template.suffix contains "new-pdp" %} template-new-pdp {% endif %} {% if settings.show_page_transition %}page-transition{% endif %} {% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVZ3RKK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    {%- render 'js-variables' -%}
+    {%- render 'shadow-dom-templates' -%}
+
+    <a href="#main" class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {%- if request.page_type != 'password' -%}
+      {%- sections 'header-group' -%}
+      {%- sections 'overlay-group' -%}
+
+      {%- if settings.cart_type == 'popover' -%}
+        <cart-notification-drawer open-from="bottom" class="quick-buy-drawer drawer"></cart-notification-drawer>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if request.page_type == 'customers/account' or request.page_type == 'customers/order' or request.page_type == 'customers/addresses' -%}
+      {%- section 'account-banner' -%}
+    {%- endif -%}
+
+    <main role="main" id="main" class="anchor">
+
+    {%- if request.path contains 'loop_subscriptions/bundle' -%}
+      {% render 'loop_loader' %}
+    {%- endif -%}
+  
       {{ content_for_layout }}
-    </main>
 
-    {% block 'container', tag: 'div' %}
-      {% block 'footer' -%}{%- endblock %}
-    {% endblock %}
-  </body>
+      {%- comment -%}
+      IMPLEMENTATION NOTE: due to the very complex logic of margin/padding collapsing in Impact, the footer group is
+      added into the main element to ensure that dynamic sections added into the footer group are properly laid out.
+      {%- endcomment -%}
+      {%- if request.page_type != 'password' -%}
+        {%- sections 'footer-group' -%}
+      {%- endif -%}
+      <script type="text/javascript" src="https://static.klaviyo.com/onsite/js/NPYp6V/klaviyo.js" defer></script>
+    </main>
+  
+{% include 'store-credit-launcher' %}
+  {% render "country-based-popup" %}
+
+  {%- render 'wizzy.search.filters.scripts' -%}
+  {%- render 'wizzy.search.filters.styles' -%}
+
+   <script>
+    {% assign urls_to_remove = 'https:\/\/cdn.attn.tv\/vahdamteas\/dtag.js?shop=vahdamusa.myshopify.com,https:\/\/static.shareasale.com\/json\/shopify\/shareasale-tracking.js?sasmid=57171\u0026ssmtid=19038\u0026shop=vahdamusa.myshopify.com,
+      https:\/\/d217z8zw4dqir.cloudfront.net\/script_tags\/loop_snippets?shop=vahdamusa.myshopify.com,https:\/\/cdn.shopify.com\/s\/files\/1\/2675\/9476\/t\/561\/assets\/instant-pixel.js?v=1750991300\u0026shop=vahdamusa.myshopify.com,https:\/\/dr4qe3ddw9y32.cloudfront.net\/awin-shopify-integration-code.js?aid=58505\u0026v=shopifyApp_5.4.1\u0026ts=1787839111179\u0026shop=vahdamusa.myshopify.com,
+      https:\/\/pc-quiz.s3.us-east-2.amazonaws.com\/current\/quiz-loader.min.js?shop=vahdamusa.myshopify.com,https:\/\/cdn.pushowl.com\/latest\/sdks\/pushowl-shopify.js?subdomain=vahdamusa\u0026environment=production\u0026guid=dd2b15bc-eac9-4ccc-aba7-50ac69b0fc1c\u0026shop=vahdamusa.myshopify.com,'
+    | strip_newlines | replace: ' ', ''  | split: ','   %}
+
+    let scriptUrls = {{ urls_to_remove | json }};
+    let countScript = 0;
+      const injectScripts = (urls) => {
+    if(countScript == 0){
+        console.log('injectScripts ran');
+        console.log({ scriptUrls });
+        urls.forEach(scriptUrl => {
+          console.log('inside forEach');
+          const script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.defer = 'defer';
+          script.src = scriptUrl.replaceAll('\\/', '/').replaceAll('\\u0026', '&');
+          document.head.appendChild(script);
+        });
+        scriptUrls.length = 0;
+    countScript++;
+    }
+      }
+    // Add event listeners for click, scroll, and keydown
+    document.addEventListener('click', () => injectScripts(scriptUrls));
+    window.addEventListener('scroll', () => injectScripts(scriptUrls));
+    document.addEventListener('keydown', () => injectScripts(scriptUrls)); 
+    </script>
+    <script>
+    (function() {
+      var gtmLoaded = false;
+      var loadGTM = function() {
+        if (gtmLoaded) return;
+        gtmLoaded = true;
+
+        (function(w,d,s,l,i){
+          w[l]=w[l]||[];
+          w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],
+              j=d.createElement(s),
+              dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;
+          j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+          f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WVZ3RKK');
+      };
+
+      // Trigger GTM load on first interaction
+      ['click','scroll','mousemove','keyup','touchstart', 'load'].forEach(function(evt){
+        window.addEventListener(evt, loadGTM, { once: true });
+      });
+    })();
+    (function () {
+    document.addEventListener('click', function (e) {
+        const btn = e.target.closest('button.upgrade-btn');
+        if (!btn) return;
+
+        window.dataLayer = window.dataLayer || [];
+
+        window.dataLayer.push({
+            event: 'swap_button_click',
+            button_text: btn.textContent.trim()
+        });
+    }, true);
+})();
+
+    </script>
+    <script>
+(function() {
+  function loadLoopWidget() {
+    var script = document.createElement('script');
+    script.src = "{{ 'loop-widget.min.js' | asset_url }}";
+    script.id = "loop-subscription-script";
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+  ['click','scroll','mousemove','keyup','touchstart'].forEach(function(evt){
+    window.addEventListener(evt, loadLoopWidget, { once: true });
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var _fetch = window.fetch;
+
+  window.fetch = function(url, options) {
+    var urlStr = (url || '').toString();
+
+    if (urlStr.includes('/cart/add')) {
+
+      var addQty = 1;
+      var variantId = null;
+
+      try {
+        if (options && options.body) {
+          var bodyStr = typeof options.body === 'string'
+            ? options.body
+            : new URLSearchParams(options.body).toString();
+          try {
+            var parsed = JSON.parse(bodyStr);
+            addQty = parseInt(parsed.quantity) || 1;
+            variantId = String(parsed.id || (parsed.items && parsed.items[0] && parsed.items[0].id));
+          } catch(e) {
+            var idMatch = bodyStr.match(/(?:^|&)id=(\d+)/);
+            var qtyMatch = bodyStr.match(/(?:^|&)quantity=(\d+)/);
+            addQty = qtyMatch ? parseInt(qtyMatch[1]) : 1;
+            variantId = idMatch ? idMatch[1] : null;
+          }
+        }
+      } catch(e) {}
+
+      if (!variantId) return _fetch(url, options);
+
+      
+      var pathParts = window.location.pathname.split('/');
+      var productIndex = pathParts.indexOf('products');
+      var productHandle = productIndex !== -1 ? pathParts[productIndex + 1] : null;
+
+      if (!productHandle) return _fetch(url, options);
+
+     
+      return _fetch('/products/' + productHandle + '?t=' + Date.now())
+        .then(function(r) { return r.text(); })
+        .then(function(html) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(html, 'text/html');
+          var el = doc.querySelector('[data-product-id][data-max-qty]');
+
+          var maxQty = el ? parseInt(el.getAttribute('data-max-qty')) : null;
+          var productId = el ? el.getAttribute('data-product-id') : null;
+
+          console.log('[VAHDAM LIVE] productId:', productId, '| maxQty:', maxQty);
+
+          if (!maxQty || !productId) return _fetch(url, options);
+
+          return _fetch('/cart.js')
+            .then(function(r) { return r.json(); })
+            .then(function(cart) {
+
+              var cartQty = 0;
+              cart.items.forEach(function(item) {
+                if (String(item.product_id) === String(productId)) {
+                  cartQty += item.quantity;
+                }
+              });
+
+              var totalQty = cartQty + addQty;
+              console.log('[VAHDAM LIVE] cartQty:', cartQty, '| adding:', addQty, '| total:', totalQty, '| max:', maxQty);
+
+              if (totalQty > maxQty) {
+                showError('Maximum ' + maxQty + ' quantity allowed for this product per order.');
+                return new Response(
+                  JSON.stringify({ status: 422, description: 'Maximum quantity allowed for this product per order' }),
+                  { status: 422, headers: { 'Content-Type': 'application/json' } }
+                );
+              }
+
+              return _fetch(url, options);
+            });
+        })
+        .catch(function() {
+          return _fetch(url, options);
+        });
+    }
+
+    return _fetch(url, options);
+  };
+
+  function showError(msg) {
+    var old = document.getElementById('vahdam-max-qty-err');
+    if (old) old.remove();
+    var d = document.createElement('div');
+    d.id = 'vahdam-max-qty-err';
+    d.textContent = msg;
+    d.style.cssText = [
+      'position:fixed',
+      'top:20px',
+      'left:50%',
+      'transform:translateX(-50%)',
+      'background:#c0392b',
+      'color:#fff',
+      'padding:14px 28px',
+      'border-radius:6px',
+      'font-size:15px',
+      'font-weight:600',
+      'z-index:999999',
+      'text-align:center',
+      'max-width:90vw',
+      'box-shadow:0 4px 12px rgba(0,0,0,0.3)'
+    ].join(';');
+    document.body.appendChild(d);
+    setTimeout(function() { if (d && d.parentNode) d.remove(); }, 4000);
+  }
+
+})();
+</script>
+
+{% render 'dynamic-checkout-tracking' %}
+
+</body>
 </html>
